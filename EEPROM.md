@@ -1,4 +1,4 @@
-MiP has a built-in electrically erasable programmable read-only memory (EEPROM) which can be read from or written to.  The EEPROM provides up to eight bytes of accessible memory.
+MiP has a built-in electrically erasable programmable read-only memory (EEPROM) which can be read from or written to.  The EEPROM provides up to 16 bytes of accessible memory.  MiP's internal memory addresses are 0x20-0x2F.  To implement these functions, only an offset need be provided as in 0x00-0x0F.
 
 * [setUserData()](#setUserData)
 * [getUserData()](#getUserData)
