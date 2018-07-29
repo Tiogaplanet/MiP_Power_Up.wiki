@@ -200,6 +200,7 @@ Infrared        | [enableMiPDetectionMode()](https://github.com/Tiogaplanet/MiP_
 <br>            | [readIRDongleCode()](https://github.com/Tiogaplanet/MiP_ESP8266_Library/wiki/Infrared#readIRDongleCode)
 
 ## Examples
+* [BareMinimum](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/BareMinimum/BareMinimum.ino): This is the bare minimum sketch you need to get MiP connected to wifi.
 * [ChestLED](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/ChestLED/ChestLED.ino): Take control of the RGB LED in the chest of the MiP.
 * [Clap](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/Clap/Clap.ino): Send descriptive messages to the Arduino IDE about each clap event deteced by the MiP robot.
 * [ContinuousDrive](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/ContinuousDrive/ContinuousDrive.ino): You want to control the motion of the MiP in real time? This is the example for you.
