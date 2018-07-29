@@ -1,6 +1,107 @@
 Welcome to the MiP_ESP8266_Library wiki!
 
-Here you will find all documentation for the MiP_ESP8266_Library.  This is a guide to all functions calls in the API.  Functions calls are organized into 17 groups identified in the table below and explained in separate pages listed to the right.  Below are links to various [examples](#examples) which demonstrate how to use each function in the library. 
+Here you will find all documentation for the MiP_ESP8266_Library.  This is a guide to install the required hardware and software and describe all function calls in the API.  Functions calls are organized into 17 groups identified in the table below and explained in separate pages listed to the right.  Below are links to various [examples](#examples) which demonstrate how to use each function in the library. 
+
+## Requirements
+
+### Hardware
+* [4-pin ZH JST connector](https://www.amazon.com/gp/product/B06XYNBPN5/ref=oh_aui_search_detailpage?ie=UTF8&psc=1).
+* The [Wemos D1 mini](https://wiki.wemos.cc/products:d1:d1_mini) or a compatible board.
+
+## Software
+* [Arduino IDE](https://www.arduino.cc/en/Main/Software).
+* The esp8266 [Arduino](https://github.com/esp8266/Arduino) library.
+* JoaoLopes' [RemoteDebug](https://github.com/JoaoLopesF/RemoteDebug) library.
+* [Python](https://www.python.org/) - The guide provided by esp8266 will walk you through the process of installing Python and [performing over-the-air (OTA) updates](https://github.com/esp8266/Arduino/tree/master/doc/ota_updates).
+
+## Connecting the hardware
+
+There are a few excellent guides available on opening MiP and tapping its UART port.  
+
+* SparkFun's [Hacking the MiP](https://learn.sparkfun.com/tutorials/hacking-the-mip---proto-pack) - No need to create a hole in MiP's body (step 6).  The D1 mini will fit entirely inside MiP's otherwise empty head once it's connected.
+* Macetech's [Quick tear-down guide](http://macetech.com/blog/node/126).
+* Adamgreen's post, [What's inside my MiP](https://github.com/adamgreen/MiP#whats-inside-my-mip).
+
+MiP's operating voltage ranges from 4.8 volts using the [recharge kit](http://store.wowwee.com/mip-recharge-kit.html) or rechargeable AAA batteries up to 6 volts using standard alkaline AAA batteries.  The D1 mini operates at 3.3 volts.  Fortunately, there is an [ME6211](https://datasheet.lcsc.com/szlcsc/ME6211C33M5G-N_C82942.pdf) onboard that can regulate voltage from a rated maximum of 6 volts down to the 3.3 volts the D1 mini requires.  If you are concerned that 6 volts is too high, consider placing a power resistor between the MiP and the D1 mini.  I use NiMh rechargeable batteries which keep the voltage at a safe maximum of 4.8 volts.
+
+Using the 4-pin JST connector, connect the MiP and D1 mini using the following table.  Be sure to note that MiP's transmit line needs to be connected to the D1 mini's receive line and vice versa.
+
+MiP UART | D1 mini or compatible
+---------|----------------------
+GND | GND
+RX | TX
+TX | RX
+VCC6V | 5V
+
+Until OTA updates are enabled, leave the D1 mini outside MiP's case.  This is done for two reasons: First, we need to program the D1 mini using the USB port and second, the RX and TX lines need to be disconnected each time the D1 mini is programmed otherwise the Arduino IDE can't find the board to program it.  During development I leave an arm off and pass the JST cable through the arm hole.  Once OTA updates are enabled you can tuck the D1 mini into MiP's head, but be careful! OTA support needs to be included with every sketch you upload to MiP.  The first time you forget to include the OTA code, you'll need to open MiP again and re-program the D1 mini using it's USB connector.
+
+![My MiP connected to the D1 mini.](https://github.com/Tiogaplanet/Experimenting-with-the-MiP/raw/master/images/IMG-1832.jpg)
+
+## Blink
+Now that the hardware is connected to MiP, connect the D1 mini to your development workstation using a micro USB cable.  Launch Arduino IDE, make sure the port number for the D1 mini is selected from `Tools->Port` and upload the blink sketch from Arduino IDE's examples.
+
+```
+void setup() {
+  // initialize digital pin LED_BUILTIN as an output.
+  pinMode(LED_BUILTIN, OUTPUT);
+}
+
+// the loop function runs over and over again forever
+void loop() {
+  digitalWrite(LED_BUILTIN, HIGH);   // turn the LED on (HIGH is the voltage level)
+  delay(1000);                       // wait for a second
+  digitalWrite(LED_BUILTIN, LOW);    // turn the LED off by making the voltage LOW
+  delay(1000);                       // wait for a second
+}
+```
+
+Working?  Great!  Now we do the fun stuff.  Let's modify the blink sketch to enable Internet-connectivity.  While esp8266's guide offers a robust implementation for performing OTA, presented here is the bare minimum sketch to connect MiP to wifi.    Remember, before sending this sketch to the D1 mini, disconnect the RX/TX pair between the D1 mini and MiP.  Launch the serial monitor prior to programming the D1 mini so that we can observe the results of the next sketch.
+
+```
+#include <ESP8266WiFi.h> // These three headers are necessary to enable wifi
+#include <ESP8266mDNS.h>
+#include <WiFiUdp.h>
+
+#include <ArduinoOTA.h> // This header enables OTA
+
+const char* ssid = "............."; // Fill in the SSID for your wifi network
+const char* password = "............."; // Fill in the password for your wifi network
+
+// the setup function runs once when you press reset or power the board
+void setup() {
+  // initialize digital pin LED_BUILTIN as an output.
+  pinMode(LED_BUILTIN, OUTPUT);
+
+  Serial.begin(115200);
+
+  WiFi.mode(WIFI_STA);
+  WiFi.begin(ssid, password);
+  while (WiFi.waitForConnectResult() != WL_CONNECTED) {
+    Serial.println("Connection Failed! Rebooting...");
+    delay(5000);
+    ESP.restart();
+  }
+
+  ArduinoOTA.begin();
+  Serial.println("Ready");
+  Serial.print("IP address: ");
+  Serial.println(WiFi.localIP());
+}
+
+// the loop function runs over and over again forever
+void loop() {
+  ArduinoOTA.handle();
+  
+  digitalWrite(LED_BUILTIN, HIGH);   // turn the LED on (HIGH is the voltage level)
+  delay(1000);                       // wait for a second
+  digitalWrite(LED_BUILTIN, LOW);    // turn the LED off by making the voltage LOW
+  delay(1000);                       // wait for a second
+}
+```
+
+If everything works the serial monitor will show the IP address assigned to MiP.  If you have access to your wifi router, check your DHCP assignments.  You should see the IP address that was reported in the serial monitor assigned to a device with a name like "ESP_9337DA."
+
+That's it!  MiP is not a cloud-connected robot.  Now it's time to start reviewing the examples provided below and reading the documentation for the API.  Good luck!
 
 ## Functions
 Group | Function
