@@ -2,6 +2,15 @@ Welcome to the MiP_ESP8266_Library wiki!
 
 Here you will find all documentation for the MiP_ESP8266_Library.  This is a guide to install the required hardware and software and describe all function calls in the API.  Functions calls are organized into 17 groups identified in the table below and explained in separate pages listed to the right.  Below are links to various [examples](#examples) which demonstrate how to use each function in the library. 
 
+Table of contents
+1. [Requirements](#requirements)
+2. [Limitations](#limitations)
+3. [Connecting the hardware](#connecting-the-hardware)
+4. [Blink](#blink)
+5. [Next steps](#next-steps)
+6. [Functions](#functions)
+7. [Examples](#examples)
+
 ## Requirements
 
 ### Hardware
@@ -13,6 +22,9 @@ Here you will find all documentation for the MiP_ESP8266_Library.  This is a gui
 * The esp8266 [Arduino](https://github.com/esp8266/Arduino) library.
 * JoaoLopes' [RemoteDebug](https://github.com/JoaoLopesF/RemoteDebug) library.
 * [Python](https://www.python.org/) - The guide provided by esp8266 will walk you through the process of installing Python and [performing over-the-air (OTA) updates](https://github.com/esp8266/Arduino/tree/master/doc/ota_updates).
+
+## Limitations
+MiP is a unique robot in that it must expend energy just to stay upright.  This unique quality can at times make it difficult to program and debug, especially while it's moving around.  With this project enabling MiP to connect to the cloud, printing informational and error messages to the serial port using `Serial.print()` and Serial.println()` are not supported.  Instead, debugging MiP is enabled using JoaoLopesF's [RemoteDebug](https://github.com/JoaoLopesF/RemoteDebug) library which in turn has the limitation of only being able to print messages from the Arduino `loop()` function.
 
 ## Connecting the hardware
 
@@ -100,6 +112,8 @@ void loop() {
 ```
 
 If everything works the serial monitor will show the IP address assigned to MiP.  If you have access to your wifi router, check your DHCP assignments.  You should see the IP address that was reported in the serial monitor assigned to a device with a name like "ESP_9337DA."
+
+## Next steps
 
 That's it!  MiP is not a cloud-connected robot.  Now it's time to start reviewing the examples provided below and reading the documentation for the API.  Good luck!
 
