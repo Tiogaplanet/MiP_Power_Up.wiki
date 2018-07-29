@@ -115,7 +115,7 @@ If everything works the serial monitor will show the IP address assigned to MiP.
 
 ## Next steps
 
-That's it!  MiP is not a cloud-connected robot.  Now it's time to start reviewing the examples provided below and reading the documentation for the API.  Good luck!
+That's it!  MiP is not a cloud-connected robot.  Now it's time to start reviewing the [examples](#examples) provided below, especial the [BareMinimum](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/BareMinimum/BareMinimum.ino) example, and reading the documentation for the API.  Good luck!
 
 ## Functions
 Group | Function
