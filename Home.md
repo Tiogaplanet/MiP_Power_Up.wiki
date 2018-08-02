@@ -24,10 +24,9 @@ Table of contents
 * [Python](https://www.python.org/) - The guide provided by esp8266 will walk you through the process of installing Python and [performing over-the-air (OTA) updates](https://github.com/esp8266/Arduino/tree/master/doc/ota_updates).
 
 ## Limitations
-MiP is a unique robot in that it must expend energy just to stay upright.  This unique quality can at times make it difficult to program and debug, especially while it's moving around.  With this project enabling MiP to connect to the cloud, printing informational and error messages to the serial port using `Serial.print()` and Serial.println()` are not supported.  Instead, debugging MiP is enabled using JoaoLopesF's [RemoteDebug](https://github.com/JoaoLopesF/RemoteDebug) library which in turn has the limitation of only being able to print messages from the Arduino `loop()` function.
+MiP is a unique robot in that it must expend energy just to stay upright.  This unique quality can at times make it difficult to program and debug via serial cable, especially while it is moving around.  Therefore, in addition to providing debugging over serial line, the API requires JoaoLopesF's [RemoteDebug](https://github.com/JoaoLopesF/RemoteDebug) library which enables debugging over wireless telnet.  However, the RemoteDebug library in turn is limited to offering debug output from the Arduino `loop()` function only.  Judiciously using both serial and telnet debugging will aid in the development of your sketch.
 
 ## Connecting the hardware
-
 There are a few excellent guides available on opening MiP and tapping its UART port.  
 
 * SparkFun's [Hacking the MiP](https://learn.sparkfun.com/tutorials/hacking-the-mip---proto-pack) - No need to create a hole in MiP's body (step 6).  The D1 mini will fit entirely inside MiP's otherwise empty head once it's connected.
@@ -41,9 +40,11 @@ Using the 4-pin JST connector, connect the MiP and D1 mini using the following t
 MiP UART | D1 mini or compatible
 ---------|----------------------
 GND | GND
-RX | TX
-TX | RX
+RX | D8 (TXD2)
+TX | D7 (RXD2)
 VCC6V | 5V
+
+**Note**: _You may be wondering why we don't connect MiP to the RX and TX pins.  They are shared with the USB port which we  want to use for programming and debugging.  The API uses `Serial.swap()` to send commands to MiP_.
 
 Until OTA updates are enabled, leave the D1 mini outside MiP's case.  This is done for two reasons: First, we need to program the D1 mini using the USB port and second, the RX and TX lines need to be disconnected each time the D1 mini is programmed otherwise the Arduino IDE can't find the board to program it.  During development I leave an arm off and pass the JST cable through the arm hole.  Once OTA updates are enabled you can tuck the D1 mini into MiP's head, but be careful! OTA support needs to be included with every sketch you upload to MiP.  The first time you forget to include the OTA code, you'll need to open MiP again and re-program the D1 mini using it's USB connector.
 
@@ -115,7 +116,7 @@ If everything works the serial monitor will show the IP address assigned to MiP.
 
 ## Next steps
 
-That's it!  MiP is not a cloud-connected robot.  Now it's time to start reviewing the [examples](#examples) provided below, especial the [BareMinimum](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/BareMinimum/BareMinimum.ino) example, and reading the documentation for the API.  Good luck!
+That's it!  MiP is now a cloud-connected robot.  Next it is time to start reviewing the [examples](#examples) provided below, especially the [BareMinimum](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/BareMinimum/BareMinimum.ino) example, and reading the documentation for the API.  Good luck!
 
 ## Functions
 Group | Function
@@ -190,14 +191,16 @@ Game modes      | [enableAppMode()](https://github.com/Tiogaplanet/MiP_ESP8266_L
 <br>            | [isStackModeEnabled()](https://github.com/Tiogaplanet/MiP_ESP8266_Library/wiki/Game-modes#isstackmodeenabled)
 <br>            | [isTrickModeEnabled()](https://github.com/Tiogaplanet/MiP_ESP8266_Library/wiki/Game-modes#istrickmodeenabled)
 <br>            | [isRoamModeEnabled()](https://github.com/Tiogaplanet/MiP_ESP8266_Library/wiki/Game-modes#isroammodeenabled)
-EEPROM          | [setUserData()](https://github.com/Tiogaplanet/MiP_ESP8266_Library/wiki/EEPROM#setUserData)
-<br>            | [getUserData()](https://github.com/Tiogaplanet/MiP_ESP8266_Library/wiki/EEPROM#getUserData)
-Infrared        | [enableMiPDetectionMode()](https://github.com/Tiogaplanet/MiP_ESP8266_Library/wiki/Infrared#enableMiPDetectionMode)
-<br>            | [disableMiPDetectionMode()](https://github.com/Tiogaplanet/MiP_ESP8266_Library/wiki/Infrared#disableMiPDetectionMode)
-<br>            | [isMiPDetectionModeEnabled()](https://github.com/Tiogaplanet/MiP_ESP8266_Library/wiki/Infrared#isMiPDetectionModeEnabled)
-<br>            | [readDetectedMiP()](https://github.com/Tiogaplanet/MiP_ESP8266_Library/wiki/Infrared#readDetectedMiP)
-<br>            | [sendIRDongleCode()](https://github.com/Tiogaplanet/MiP_ESP8266_Library/wiki/Infrared#sendIRDongleCode)
-<br>            | [readIRDongleCode()](https://github.com/Tiogaplanet/MiP_ESP8266_Library/wiki/Infrared#readIRDongleCode)
+EEPROM          | [setUserData()](https://github.com/Tiogaplanet/MiP_ESP8266_Library/wiki/EEPROM#setuserdata)
+<br>            | [getUserData()](https://github.com/Tiogaplanet/MiP_ESP8266_Library/wiki/EEPROM#getuserdata)
+Infrared        | [enableMiPDetectionMode()](https://github.com/Tiogaplanet/MiP_ESP8266_Library/wiki/Infrared#enablemipdetectionmode)
+<br>            | [disableMiPDetectionMode()](https://github.com/Tiogaplanet/MiP_ESP8266_Library/wiki/Infrared#disablemipdetectionmode)
+<br>            | [isMiPDetectionModeEnabled()](https://github.com/Tiogaplanet/MiP_ESP8266_Library/wiki/Infrared#ismipdetectionmodeenabled)
+<br>            | [readDetectedMiP()](https://github.com/Tiogaplanet/MiP_ESP8266_Library/wiki/Infrared#readdetectedmip)
+<br>            | [availableDetectedMiPEvents()](https://github.com/Tiogaplanet/MiP_ESP8266_Library/wiki/Infrared#availabledetectedmipevents)
+<br>            | [sendIRDongleCode()](https://github.com/Tiogaplanet/MiP_ESP8266_Library/wiki/Infrared#sendirdonglecode)
+<br>            | [readIRDongleCode()](https://github.com/Tiogaplanet/MiP_ESP8266_Library/wiki/Infrared#readirdonglecode)
+<br>            | [availableIRCodeEvents()](https://github.com/Tiogaplanet/MiP_ESP8266_Library/wiki/Infrared#availableircodeevents)
 
 ## Examples
 * [BareMinimum](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/BareMinimum/BareMinimum.ino): This is the bare minimum sketch you need to get MiP connected to wifi.
