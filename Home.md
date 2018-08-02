@@ -10,6 +10,8 @@ Table of contents
 5. [Next steps](#next-steps)
 6. [Functions](#functions)
 7. [Examples](#examples)
+   1. [Offline examples](#offline-examples)
+   2. [Online examples](#online-examples)
 
 ## Requirements
 
@@ -203,7 +205,9 @@ Infrared        | [enableMiPDetectionMode()](https://github.com/Tiogaplanet/MiP_
 <br>            | [availableIRCodeEvents()](https://github.com/Tiogaplanet/MiP_ESP8266_Library/wiki/Infrared#availableircodeevents)
 
 ## Examples
-* [BareMinimum](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/BareMinimum/BareMinimum.ino): This is the bare minimum sketch you need to get MiP connected to wifi.
+These examples are organized into two sections.  The first section contains the original, "offline" examples take from the original ProMini Pack library.  The second section contains examples illustrating how to employ the wifi capabilities of the D1 mini.
+
+### Offline examples
 * [ChestLED](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/ChestLED/ChestLED.ino): Take control of the RGB LED in the chest of the MiP.
 * [Clap](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/Clap/Clap.ino): Send descriptive messages to the Arduino IDE about each clap event deteced by the MiP robot.
 * [ContinuousDrive](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/ContinuousDrive/ContinuousDrive.ino): You want to control the motion of the MiP in real time? This is the example for you.
@@ -232,5 +236,7 @@ Infrared        | [enableMiPDetectionMode()](https://github.com/Tiogaplanet/MiP_
 * [TurnLeftRight](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/TurnLeftRight/TurnLeftRight.ino): Tell MiP exactly how many degrees to turn and forget about it.
 * [Volume](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/Volume/Volume.ino): MiP is too loud? Turn down the volume with this example.
 * [Weight](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/Weight/Weight.ino): Detect weight changes in what MiP is carrying and report them.
-* [ZeroEeprom](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/ZeroEeprom/ZeroEeprom.ino): Write zeroes to each available byte in EEPROM. See also [ReadWriteEeprom](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/ReadWriteEeprom/ReadWriteEeprom.ino).
+* [ZeroEeprom](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/ZeroEeprom/ZeroEeprom.ino): Write zeroes to each available byte in EEPROM. See also [ReadWriteEeprom].(https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/ReadWriteEeprom/ReadWriteEeprom.ino).
 
+### Online examples
+* [BareMinimumWifi](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/BareMinimumWifi/BareMinimumWifi.ino): This is the bare minimum sketch you need to get MiP connected to wifi.
