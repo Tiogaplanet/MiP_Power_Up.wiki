@@ -205,9 +205,10 @@ Infrared        | [enableMiPDetectionMode()](https://github.com/Tiogaplanet/MiP_
 <br>            | [availableIRCodeEvents()](https://github.com/Tiogaplanet/MiP_ESP8266_Library/wiki/Infrared#availableircodeevents)
 
 ## Examples
-These examples are organized into two sections.  The first section contains the original, "offline" examples take from the original ProMini Pack library.  The second section contains examples illustrating how to employ the wifi capabilities of the D1 mini.
+These examples are organized into two sections.  The first section contains the original, "offline" examples taken from the original ProMini Pack library.  The second section contains examples illustrating how to employ the wifi capabilities of the D1 mini.
 
 ### Offline examples
+Try the examples below in any order to learn how to use the API.
 * [ChestLED](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/ChestLED/ChestLED.ino): Take control of the RGB LED in the chest of the MiP.
 * [Clap](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/Clap/Clap.ino): Send descriptive messages to the Arduino IDE about each clap event deteced by the MiP robot.
 * [ContinuousDrive](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/ContinuousDrive/ContinuousDrive.ino): You want to control the motion of the MiP in real time? This is the example for you.
@@ -239,4 +240,6 @@ These examples are organized into two sections.  The first section contains the 
 * [ZeroEeprom](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/ZeroEeprom/ZeroEeprom.ino): Write zeroes to each available byte in EEPROM. See also [ReadWriteEeprom].(https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/ReadWriteEeprom/ReadWriteEeprom.ino).
 
 ### Online examples
-* [BareMinimumWifi](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/BareMinimumWifi/BareMinimumWifi.ino): This is the bare minimum sketch you need to get MiP connected to wifi.
+These examples are designed to walk you through connecting MiP to the cloud.  I recommend following them in order.
+1. [BareMinimumWifi](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/BareMinimumWifi/BareMinimumWifi.ino): This is the bare minimum sketch you need to get MiP connected to wifi.  There is a lot going on in this example but it's all necessary to get connected.
+2. [TelnetDebug](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/TelnetDebug/TelnetDebug): Learn how to debug your wifi sketches using serial and telnet.  This sketch requires that you have [RemoteDebug](https://github.com/JoaoLopesF/RemoteDebug) installed on your workstation.
