@@ -70,7 +70,7 @@ void loop() {
 }
 ```
 
-Working?  Great!  Now we do the fun stuff.  Let's modify the blink sketch to enable Internet-connectivity.  While esp8266's guide offers a robust implementation for performing OTA, presented here is the bare minimum sketch to connect MiP to wifi.    Remember, before sending this sketch to the D1 mini, disconnect the RX/TX pair between the D1 mini and MiP.  Launch the serial monitor prior to programming the D1 mini so that we can observe the results of the next sketch.
+Working?  Great!  Now we do the fun stuff.  Let's modify the blink sketch to enable Internet-connectivity.  While esp8266's guide offers a robust implementation for performing OTA, presented here is the bare minimum sketch to connect MiP to wifi.  Launch the serial monitor prior to programming the D1 mini so that we can observe the results of the next sketch.
 
 ```
 #include <ESP8266WiFi.h> // These three headers are necessary to enable wifi
