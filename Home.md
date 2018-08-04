@@ -48,7 +48,7 @@ VCC6V | 5V
 
 **Note**: _You may be wondering why we don't connect MiP to the RX and TX pins.  They are shared with the USB port which we  want to use for programming and debugging.  The API uses `Serial.swap()` to send commands to MiP_.
 
-Until OTA updates are enabled, leave the D1 mini outside MiP's case.  This is done for two reasons: First, we need to program the D1 mini using the USB port and second, the RX and TX lines need to be disconnected each time the D1 mini is programmed otherwise the Arduino IDE can't find the board to program it.  During development I leave an arm off and pass the JST cable through the arm hole.  Once OTA updates are enabled you can tuck the D1 mini into MiP's head, but be careful! OTA support needs to be included with every sketch you upload to MiP.  The first time you forget to include the OTA code, you'll need to open MiP again and re-program the D1 mini using it's USB connector.
+Until OTA updates are enabled, leave the D1 mini outside MiP's case to program the D1 mini using the USB port.  During development I leave an arm off and pass the JST cable through the arm hole.  Once OTA updates are enabled you can tuck the D1 mini into MiP's head, but be careful! OTA support needs to be included with every sketch you upload to MiP.  The first time you forget to include the OTA code, you'll need to open MiP again and re-program the D1 mini using its USB connector.
 
 ![My MiP connected to the D1 mini.](https://github.com/Tiogaplanet/Experimenting-with-the-MiP/raw/master/images/166A83E1-D20F-445A-853B-09B11270237E.jpeg)
 
