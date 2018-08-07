@@ -33,7 +33,7 @@ public:
 Nothing
 
 #### Notes
-* The 4 head LEDs are numbered from left to right, with led1 being the leftmost and led4 being the rightmost.
+* The four head LEDs are numbered from left to right, with led1 being the leftmost and led4 being the rightmost.
 
 #### Example
 ```c++
