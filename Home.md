@@ -18,12 +18,14 @@ Table of contents
 ### Hardware
 * [4-pin ZH JST connector](https://www.amazon.com/gp/product/B06XYNBPN5/ref=oh_aui_search_detailpage?ie=UTF8&psc=1).
 * The [Wemos D1 mini](https://wiki.wemos.cc/products:d1:d1_mini) or a compatible board.
+* An FTDI adapter.
 
 ## Software
 * [Arduino IDE](https://www.arduino.cc/en/Main/Software).
 * The esp8266 [Arduino](https://github.com/esp8266/Arduino) library.
 * JoaoLopes' [RemoteDebug](https://github.com/JoaoLopesF/RemoteDebug) library.
 * [Python](https://www.python.org/) - The guide provided by esp8266 will walk you through the process of installing Python and [performing over-the-air (OTA) updates](https://github.com/esp8266/Arduino/tree/master/doc/ota_updates).
+* Your favorite telnet program.
 
 ## Limitations
 MiP is a unique robot in that it must expend energy just to stay upright.  This unique quality can at times make it difficult to program and debug via serial cable, especially while it is moving around.  Therefore, in addition to providing debugging over serial line, the API requires JoaoLopesF's [RemoteDebug](https://github.com/JoaoLopesF/RemoteDebug) library which enables debugging over wireless telnet.  However, the RemoteDebug library in turn is limited to offering debug output from the Arduino `loop()` function only.  Judiciously using both serial and telnet debugging will aid in the development of your sketch.
@@ -35,9 +37,9 @@ There are a few excellent guides available on opening MiP and tapping its UART p
 * Macetech's [Quick tear-down guide](http://macetech.com/blog/node/126).
 * Adamgreen's post, [What's inside my MiP](https://github.com/adamgreen/MiP#whats-inside-my-mip).
 
-MiP's operating voltage ranges from 4.8 volts using the [recharge kit](http://store.wowwee.com/mip-recharge-kit.html) or rechargeable AAA batteries up to 6 volts using standard alkaline AAA batteries.  The D1 mini operates at 3.3 volts.  Fortunately, there is an [ME6211](https://datasheet.lcsc.com/szlcsc/ME6211C33M5G-N_C82942.pdf) onboard that can regulate voltage from a rated maximum of 6 volts down to the 3.3 volts the D1 mini requires.  If you are concerned that 6 volts is too high, consider placing a power resistor between the MiP and the D1 mini.  I use NiMh rechargeable batteries which keep the voltage at a safe maximum of 4.8 volts.
+MiP's operating voltage ranges from 4.8 volts using the [recharge kit](http://store.wowwee.com/mip-recharge-kit.html) or rechargeable AAA batteries or up to 6 volts using standard alkaline AAA batteries.  The D1 mini operates at 3.3 volts.  Fortunately, there is an [ME6211](https://datasheet.lcsc.com/szlcsc/ME6211C33M5G-N_C82942.pdf) onboard that can regulate voltage from a rated maximum of 6 volts down to the 3.3 volts the D1 mini requires.  If you are concerned that 6 volts is too high, consider placing a power resistor between MiP and the D1 mini.  I use NiMh rechargeable batteries which keep the voltage at a safe maximum of 4.8 volts.
 
-Using the 4-pin JST connector, connect the MiP and D1 mini using the following table.  Be sure to note that MiP's transmit line needs to be connected to the D1 mini's receive line and vice versa.
+Using the 4-pin JST connector, connect MiP and the D1 mini using the following table.  Be sure to note that MiP's transmit line needs to be connected to the D1 mini's receive line and vice versa.
 
 MiP UART | D1 mini or compatible
 ---------|----------------------
@@ -46,11 +48,18 @@ RX | D8 (TXD2)
 TX | D7 (RXD2)
 VCC6V | 5V
 
-**Note**: _You may be wondering why we don't connect MiP to the RX and TX pins.  They are shared with the USB port which we  want to use for programming and debugging.  The API uses `Serial.swap()` to send commands to MiP_.
+**Note**: _You may be wondering why we don't connect MiP to the RX and TX pins.  They are shared with the USB port which we  want to use for programming and power.  The API uses `Serial.swap()` to send commands to and receive responses from MiP using RXD2 and TXD2_.
 
 Until OTA updates are enabled, leave the D1 mini outside MiP's case to program the D1 mini using the USB port.  During development I leave an arm off and pass the JST cable through the arm hole.  Once OTA updates are enabled you can tuck the D1 mini into MiP's head, but be careful! OTA support needs to be included with every sketch you upload to MiP.  The first time you forget to include the OTA code, you'll need to open MiP again and re-program the D1 mini using its USB connector.
 
-![My MiP connected to the D1 mini.](https://github.com/Tiogaplanet/Experimenting-with-the-MiP/raw/master/images/166A83E1-D20F-445A-853B-09B11270237E.jpeg)
+We'll need a way to read MiP's debug output.  The D1 mini provides one full UART which we've already connected to MiP.  It also provides the transmit-only half of another UART which is intended for debugging.  We'll use it for such here and connect an FTDI adapter to read the output back to your workstation.
+
+FTDI | D1 mini or compatible
+---------|----------------------
+GND | GND
+RX | D4
+
+![My MiP connected to the D1 mini.](https://github.com/Tiogaplanet/Experimenting-with-the-MiP/raw/master/images/IMG_1858.JPG)
 
 ## Blink
 Now that the hardware is connected to MiP, connect the D1 mini to your development workstation using a micro USB cable.  Launch Arduino IDE, make sure the port number for the D1 mini is selected from `Tools->Port` and upload the blink sketch from Arduino IDE's examples.
@@ -118,7 +127,7 @@ If everything works the serial monitor will show the IP address assigned to MiP.
 
 ## Next steps
 
-That's it!  MiP is now a cloud-connected robot.  Next it is time to start reviewing the [examples](#examples) provided below, especially the [BareMinimumWifi](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/BareMinimumWifi/BareMinimumWifi.ino) example, and reading the documentation for the API.  Good luck!
+That's it!  MiP is now a cloud-connected robot.  Next it is time to start reviewing the [examples](#examples) provided below, especially the [BareMinimumWifi](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/BareMinimumWifi/BareMinimumWifi.ino) example which is tailored to configure MiP for our environment and is a good place to start your own sketch.  Be sure to read the documentation for the API.  Good luck!
 
 ## Functions
 Group | Function
@@ -205,7 +214,7 @@ Infrared        | [enableMiPDetectionMode()](https://github.com/Tiogaplanet/MiP_
 <br>            | [availableIRCodeEvents()](https://github.com/Tiogaplanet/MiP_ESP8266_Library/wiki/Infrared#availableircodeevents)
 
 ## Examples
-These examples are organized into two sections.  The first section contains the original, "offline" examples taken from the original ProMini Pack library.  The second section contains examples illustrating how to employ the wifi capabilities of the D1 mini.
+These examples are organized into two sections.  The first section contains the original, "offline" examples taken from the original ProMini Pack library and describe how to use the API.  The second section contains examples illustrating how to employ the wifi capabilities of the D1 mini.
 
 ### Offline examples
 Try the examples below in any order to learn how to use the API.
@@ -242,4 +251,5 @@ Try the examples below in any order to learn how to use the API.
 ### Online examples
 These examples are designed to walk you through connecting MiP to the cloud.  I recommend following them in order.
 1. [BareMinimumWifi](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/BareMinimumWifi/BareMinimumWifi.ino): This is the bare minimum sketch you need to get MiP connected to wifi.  There is a lot going on in this example but it's all necessary to get connected.
-2. [TelnetDebug](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/TelnetDebug/TelnetDebug): Learn how to debug your wifi sketches using serial and telnet.  This sketch requires that you have [RemoteDebug](https://github.com/JoaoLopesF/RemoteDebug) installed on your workstation.
+2. [TelnetDebug](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/TelnetDebug/TelnetDebug.ino): Learn how to debug your wifi sketches using serial and telnet.  This sketch requires that you have [RemoteDebug](https://github.com/JoaoLopesF/RemoteDebug) installed on your workstation.
+3. [TimeWifi](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/TimeWifi/TimeWifi.ino): Turn MiP into a clock! After reading Network Time Protocol (NTP), MiP flashes the time, one digit at a time, using its head LEDs.
