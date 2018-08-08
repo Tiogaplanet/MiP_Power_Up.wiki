@@ -27,12 +27,12 @@ Table of contents
 ## Software
 * [Arduino IDE](https://www.arduino.cc/en/Main/Software).
 * The esp8266 [Arduino](https://github.com/esp8266/Arduino) library.
-* JoaoLopes' [RemoteDebug](https://github.com/JoaoLopesF/RemoteDebug) library.
+* Optional: JoaoLopes' [RemoteDebug](https://github.com/JoaoLopesF/RemoteDebug) library.
 * [Python](https://www.python.org/) - The guide provided by esp8266 will walk you through the process of installing Python and [performing over-the-air (OTA) updates](https://github.com/esp8266/Arduino/tree/master/doc/ota_updates).
 * Your favorite telnet program.
 
 ## Limitations
-MiP is a unique robot in that it must expend energy just to stay upright.  This unique quality can at times make it difficult to program and debug via serial cable, especially while it is moving around.  Therefore, in addition to providing debugging over serial line, the API requires JoaoLopesF's [RemoteDebug](https://github.com/JoaoLopesF/RemoteDebug) library which enables debugging over wireless telnet.  However, the RemoteDebug library in turn is limited to offering debug output from the Arduino `loop()` function only.  Judiciously using both serial and telnet debugging will aid in the development of your sketch.
+MiP is a unique robot in that it must expend energy just to stay upright.  This unique quality can at times make it difficult to program and debug via serial cable, especially while it is moving around.  Therefore, in addition to providing debugging over serial line, I recommend JoaoLopesF's [RemoteDebug](https://github.com/JoaoLopesF/RemoteDebug) library which enables debugging over wireless telnet.  However, the RemoteDebug library in turn is limited to offering debug output from the Arduino `loop()` function only.  Judiciously using both serial and telnet debugging will aid in the development of your sketch.  An [example](#online-examples) is provided for using RemoteDebug.
 
 ## Connecting the hardware
 There are a few excellent guides available on opening MiP and tapping its UART port.  
