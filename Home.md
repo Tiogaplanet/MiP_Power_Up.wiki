@@ -16,8 +16,12 @@ Table of contents
 ## Requirements
 
 ### Hardware
-* [4-pin ZH JST connector](https://www.amazon.com/gp/product/B06XYNBPN5/ref=oh_aui_search_detailpage?ie=UTF8&psc=1).
+* [4-pin ZH JST pig tail](https://www.amazon.com/gp/product/B06XYNBPN5/ref=oh_aui_search_detailpage?ie=UTF8&psc=1).
 * The [Wemos D1 mini](https://wiki.wemos.cc/products:d1:d1_mini) or a compatible board.
+* Optional: The [D1 mini Pack](https://github.com/Tiogaplanet/MiP_D1-mini-Pack) unless you intend to put the D1 mini in MiP's head.
+   * 4-pin ZH JST female connector.
+   * 2x machined female header, 8-pin.
+   * Right-angle female pin header, 2-pin.
 * An FTDI adapter.
 
 ## Software
