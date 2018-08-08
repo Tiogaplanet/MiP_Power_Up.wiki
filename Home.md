@@ -16,11 +16,11 @@ Table of contents
 ## Requirements
 
 ### Hardware
-* [4-pin ZH JST pig tail](https://www.amazon.com/gp/product/B06XYNBPN5/ref=oh_aui_search_detailpage?ie=UTF8&psc=1).
+* [4-pin ZH JST connector with wires](https://www.amazon.com/gp/product/B06XYNBPN5/ref=oh_aui_search_detailpage?ie=UTF8&psc=1).
 * The [Wemos D1 mini](https://wiki.wemos.cc/products:d1:d1_mini) or a compatible board.
 * Optional: The [D1 mini Pack](https://github.com/Tiogaplanet/MiP_D1-mini-Pack) unless you intend to put the D1 mini in MiP's head.
-   * 4-pin ZH JST female connector.
-   * 2x machined female header, 8-pin.
+   * 4-pin ZH JST female connector (these come with the JST wires linked above).
+   * 2x machined female headers, 8-pin.
    * Right-angle female pin header, 2-pin.
 * An FTDI adapter.
 
@@ -41,9 +41,11 @@ There are a few excellent guides available on opening MiP and tapping its UART p
 * Macetech's [Quick tear-down guide](http://macetech.com/blog/node/126).
 * Adamgreen's post, [What's inside my MiP](https://github.com/adamgreen/MiP#whats-inside-my-mip).
 
+The [MiP D1 mini Pack](https://github.com/Tiogaplanet/MiP_D1-mini-Pack) makes outfitting MiP with a D1 mini a snap.  If you are going to use it, follow the directions provided to install it.  If you are going to simply pop the D1 mini into MiP's head, read on.
+
 MiP's operating voltage ranges from 4.8 volts using the [recharge kit](http://store.wowwee.com/mip-recharge-kit.html) or rechargeable AAA batteries or up to 6 volts using standard alkaline AAA batteries.  The D1 mini operates at 3.3 volts.  Fortunately, there is an [ME6211](https://datasheet.lcsc.com/szlcsc/ME6211C33M5G-N_C82942.pdf) onboard that can regulate voltage from a rated maximum of 6 volts down to the 3.3 volts the D1 mini requires.  If you are concerned that 6 volts is too high, consider placing a power resistor between MiP and the D1 mini.  I use NiMh rechargeable batteries which keep the voltage at a safe maximum of 4.8 volts.
 
-Using the 4-pin JST connector, connect MiP and the D1 mini using the following table.  Be sure to note that MiP's transmit line needs to be connected to the D1 mini's receive line and vice versa.
+Using the 4-pin JST connector, connect MiP and the D1 mini using the following table.  Be sure to note that MiP's transmit line needs to be connected to the D1 mini's receive line and vice versa.  Connection on the D1 mini end can be made using solder or pin headers.
 
 MiP UART | D1 mini or compatible
 ---------|----------------------
@@ -54,19 +56,21 @@ VCC6V | 5V
 
 **Note**: _You may be wondering why we don't connect MiP to the RX and TX pins.  They are shared with the USB port which we  want to use for programming and power.  The API uses `Serial.swap()` to send commands to and receive responses from MiP using RXD2 and TXD2_.
 
-Until OTA updates are enabled, leave the D1 mini outside MiP's case to program the D1 mini using the USB port.  During development I leave an arm off and pass the JST cable through the arm hole.  Once OTA updates are enabled you can tuck the D1 mini into MiP's head, but be careful! OTA support needs to be included with every sketch you upload to MiP.  The first time you forget to include the OTA code, you'll need to open MiP again and re-program the D1 mini using its USB connector.
+Until OTA updates are enabled, leave the D1 mini outside MiP's case to program the D1 mini using the USB port.  During development I leave an arm off and pass the JST cable through the arm hole.  Once OTA updates are enabled you can tuck the D1 mini into MiP's head and reassemble MiP, but be careful! OTA support needs to be included with every sketch you upload to MiP.  The first time you forget to include the OTA code, you'll need to open MiP again and re-program the D1 mini using its USB connector.
 
-We'll need a way to read MiP's debug output.  The D1 mini provides one full UART which we've already connected to MiP.  It also provides the transmit-only half of another UART which is intended for debugging.  We'll use it for such here and connect an FTDI adapter to read the output back to your workstation.
+We'll need a way to read MiP's debug output.  The D1 mini provides one full UART which we've already connected to MiP.  It also provides the transmit-only half of another UART which is intended for debugging.  We'll use it for such here and connect an FTDI adapter to read the output back to your workstation.  Consider leaving a pigtail loose through the hole you cut in the battery compartment as described in SparkFun's MiP hacking guide.  If you don't, you can still debug MiP but it will be a little more challenging.  You won't be able to observe any debug output in `setup()` and what you observe in `loop()` will be via telnet only.
 
 FTDI | D1 mini or compatible
 ---------|----------------------
 GND | GND
 RX | D4
 
+Now that the hardware is connected to MiP, connect the D1 mini to your development workstation using a micro USB cable.
+
 ![My MiP connected to the D1 mini.](https://github.com/Tiogaplanet/Experimenting-with-the-MiP/raw/master/images/IMG_1858.JPG)
 
 ## Blink
-Now that the hardware is connected to MiP, connect the D1 mini to your development workstation using a micro USB cable.  Launch Arduino IDE, make sure the port number for the D1 mini is selected from `Tools->Port` and upload the blink sketch from Arduino IDE's examples.
+We're all set to program the D1 mini.  Launch Arduino IDE, make sure the port number for the D1 mini is selected from `Tools->Port` and upload the blink sketch from Arduino IDE's examples.
 
 ```
 void setup() {
@@ -83,7 +87,7 @@ void loop() {
 }
 ```
 
-Working?  Great!  Now we do the fun stuff.  Let's modify the blink sketch to enable Internet-connectivity.  While esp8266's guide offers a robust implementation for performing OTA, presented here is the bare minimum sketch to connect MiP to wifi.  Launch the serial monitor prior to programming the D1 mini so that we can observe the results of the next sketch.
+Working?  Great!  Now we do the fun stuff.  Let's modify the blink sketch to enable Internet-connectivity.  While esp8266's guide offers a robust implementation for performing OTA, presented here is the bare minimum sketch to connect MiP to wifi.  Be sure to edit the sketch with the access point and password for the network you will connect to.  Launch the serial monitor using the COM port for the FTDI adapter that's connected to the D1 mini's debug port prior to programming it so that we can observe the results of the next sketch.
 
 ```
 #include <ESP8266WiFi.h> // These three headers are necessary to enable wifi
@@ -100,20 +104,20 @@ void setup() {
   // initialize digital pin LED_BUILTIN as an output.
   pinMode(LED_BUILTIN, OUTPUT);
 
-  Serial.begin(115200);
+  Serial1.begin(74880);
 
   WiFi.mode(WIFI_STA);
   WiFi.begin(ssid, password);
   while (WiFi.waitForConnectResult() != WL_CONNECTED) {
-    Serial.println("Connection Failed! Rebooting...");
+    Serial1.println(F("Connection Failed! Rebooting..."));
     delay(5000);
     ESP.restart();
   }
 
   ArduinoOTA.begin();
-  Serial.println("Ready");
-  Serial.print("IP address: ");
-  Serial.println(WiFi.localIP());
+  Serial1.println(F("Ready"));
+  Serial1.print(F("IP address: "));
+  Serial1.println(WiFi.localIP());
 }
 
 // the loop function runs over and over again forever
