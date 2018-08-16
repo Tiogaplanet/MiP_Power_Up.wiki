@@ -27,12 +27,11 @@ Table of contents
 ## Software
 * [Arduino IDE](https://www.arduino.cc/en/Main/Software).
 * The esp8266 [Arduino](https://github.com/esp8266/Arduino) library.
-* Optional: JoaoLopes' [RemoteDebug](https://github.com/JoaoLopesF/RemoteDebug) library.
 * [Python](https://www.python.org/) - The guide provided by esp8266 will walk you through the process of installing Python and [performing over-the-air (OTA) updates](https://github.com/esp8266/Arduino/tree/master/doc/ota_updates).
 * Your favorite telnet program.
 
 ## Limitations
-MiP is a unique robot in that it must expend energy just to stay upright.  This unique quality can at times make it difficult to program and debug via serial cable, especially while it is moving around.  Therefore, in addition to providing debugging over serial line, I recommend JoaoLopesF's [RemoteDebug](https://github.com/JoaoLopesF/RemoteDebug) library which enables debugging over wireless telnet.  However, the RemoteDebug library in turn is limited to offering debug output from the Arduino `loop()` function only.  Judiciously using both serial and telnet debugging will aid in the development of your sketch.  An [example](#online-examples) is provided for using RemoteDebug.
+MiP is a unique robot in that it must expend energy to stay upright.  This unique quality can at times make it difficult to program and debug via serial cable, especially while MiP is moving around.  Therefore, in addition to providing debugging over serial line, I have integrated JoaoLopesF's [RemoteDebug](https://github.com/JoaoLopesF/RemoteDebug) library which enables debugging over wireless telnet.  However, the debugging library in turn is limited to offering output from the Arduino `loop()` function only.  Judiciously using both serial and telnet debugging will aid in the development of your sketch.  An [example](#online-examples) is provided for debugging using telnet.
 
 ## Connecting the hardware
 There are a few excellent guides available on opening MiP and tapping its UART port.  
@@ -58,7 +57,7 @@ VCC6V | 5V
 
 Until OTA updates are enabled, leave the D1 mini outside MiP's case to program the D1 mini using the USB port.  During development I leave an arm off and pass the JST cable through the arm hole.  Once OTA updates are enabled you can tuck the D1 mini into MiP's head and reassemble MiP, but be careful! OTA support needs to be included with every sketch you upload to MiP.  The first time you forget to include the OTA code, you'll need to open MiP again and re-program the D1 mini using its USB connector.
 
-We'll need a way to read MiP's debug output.  The D1 mini provides one full UART which we've already connected to MiP.  It also provides the transmit-only half of another UART which is intended for debugging.  We'll use it for such here and connect an FTDI adapter to read the output back to your workstation.  Consider leaving a pigtail loose through the hole you cut in the battery compartment as described in SparkFun's MiP hacking guide.  If you don't, you can still debug MiP but it will be a little more challenging.  You won't be able to observe any debug output in `setup()` and what you observe in `loop()` will be via telnet only.
+We'll need a way to read MiP's debug output via serial port.  The D1 mini provides one full UART which we've already connected to MiP.  It also provides the transmit-only half of another UART which is intended for debugging.  We'll use it for such here and connect an FTDI adapter to read the output back to your workstation.  Consider leaving a pigtail loose through the hole you cut in the battery compartment as described in SparkFun's MiP hacking guide.  If you don't, you can still debug MiP but it will be a little more challenging.  You won't be able to observe any debug output in `setup()` and what you observe in `loop()` will be via telnet only.
 
 FTDI | D1 mini or compatible
 ---------|----------------------
@@ -87,7 +86,7 @@ void loop() {
 }
 ```
 
-Working?  Great!  Now we do the fun stuff.  Let's modify the blink sketch to enable Internet-connectivity.  While esp8266's guide offers a robust implementation for performing OTA, presented here is the bare minimum sketch to connect MiP to wifi.  Be sure to edit the sketch with the access point and password for the network you will connect to.  Launch the serial monitor using the COM port for the FTDI adapter that's connected to the D1 mini's debug port prior to programming it so that we can observe the results of the next sketch.
+Working?  Great!  Now we do the fun stuff.  Let's modify the blink sketch to enable Internet-connectivity.  While esp8266's guide offers a robust implementation for performing OTA, presented here is the bare minimum sketch to connect MiP to wifi.  Be sure to edit the sketch with the access point and password for the network you will connect to.  Launch the serial monitor using the COM port for the FTDI adapter that is connected to the D1 mini's debug port prior to programming it so that we can observe the results of the next sketch.
 
 ```
 #include <ESP8266WiFi.h> // These three headers are necessary to enable wifi
