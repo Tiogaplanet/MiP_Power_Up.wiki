@@ -1,6 +1,6 @@
 Welcome to the MiP_ESP8266_Library wiki!
 
-Here you will find all documentation for the MiP_ESP8266_Library.  This is a guide to install the required hardware and software and describe all function calls in the API.  Functions calls are organized into 17 groups identified in the table below and explained in separate pages listed to the right.  Below are links to various [examples](#examples) which demonstrate how to use each function in the library. 
+Here you will find all documentation for the MiP_ESP8266_Library.  This is a guide to install the required hardware and software and describe all function calls in the API.  Function calls are organized into 17 groups identified in the table below and explained in separate pages listed to the right.  Below are links to various [examples](#examples) which demonstrate how to use each function in the library. 
 
 Table of contents
 1. [Requirements](#requirements)
@@ -36,7 +36,7 @@ MiP is a unique robot in that it must expend energy to stay upright.  This uniqu
 ## Connecting the hardware
 There are a few excellent guides available on opening MiP and tapping its UART port.  
 
-* SparkFun's [Hacking the MiP](https://learn.sparkfun.com/tutorials/hacking-the-mip---proto-pack) - No need to create a hole in MiP's body (step 6).  The D1 mini will fit entirely inside MiP's otherwise empty head once it's connected.
+* SparkFun's [Hacking the MiP](https://learn.sparkfun.com/tutorials/hacking-the-mip---proto-pack) - No need to create a hole in MiP's body (step 6).  The D1 mini will fit entirely inside MiP's otherwise empty head once it is connected.
 * Macetech's [Quick tear-down guide](http://macetech.com/blog/node/126).
 * Adamgreen's post, [What's inside my MiP](https://github.com/adamgreen/MiP#whats-inside-my-mip).
 
