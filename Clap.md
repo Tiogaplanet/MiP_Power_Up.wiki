@@ -12,7 +12,7 @@ Interact with and control MiP using claps.
 ### enableClapEvents()
 ```void enableClapEvents()```
 #### Description
-Enable the MiP robot to detect user claps. Once this is enabled, your code can call [availableClapEvents()](#availableclapevents) and [readClapEvent](#readclapevent) to determine when clap events have been detected by the MiP.
+Enable MiP to detect user claps. Once this is enabled, your code can call [availableClapEvents()](#availableclapevents) and [readClapEvent()](#readclapevent) to determine when clap events have been detected by MiP.
 
 #### Parameters
 None
@@ -21,7 +21,7 @@ None
 Nothing
 
 #### Notes
-* The MiP robot defaults to having the clap detection feature disabled after the ProMini Pack attaches.
+* MiP defaults to having the clap detection feature disabled after the ESP8266 attaches.
 
 #### Example
 ```c++
@@ -83,7 +83,7 @@ void loop() {
 ### disableClapEvents()
 ```void disableClapEvents()```
 #### Description
-Disables the MiP robot's ability to detect user claps.
+Disables MiP's ability to detect user claps.
 
 #### Parameters
 None
@@ -92,7 +92,7 @@ None
 Nothing
 
 #### Notes
-* The MiP robot defaults to having the clap detection feature disabled after the ProMini Pack attaches.
+* MiP defaults to having the clap detection feature disabled after the ESP8266 attaches.
 
 #### Example
 ```c++
@@ -154,13 +154,13 @@ void loop() {
 ### areClapEventsEnabled()
 ```bool areClapEventsEnabled()```
 #### Description
-Returns whether the MiP robot's clap detection feature is currently enabled.
+Returns whether MiP's clap detection feature is currently enabled.
 
 #### Parameters
 None
 
 #### Returns
-* **true** if the MiP robot was successfully placed in clap detection mode with a previous call to [enableClapEvents()](#enableclapevents).
+* **true** if MiP was successfully placed in clap detection mode with a previous call to [enableClapEvents()](#enableclapevents).
 * **false** if it is not in clap detection mode.
 
 #### Example
@@ -233,7 +233,7 @@ Nothing
 
 #### Notes
 * *I don't know what the units are for this setting.  Maybe milliseconds?*
-* The MiP defaults to having the clap delay set to 500 after the application first connects.
+* MiP defaults to having the clap delay set to 500 after the application first connects.
 
 #### Example
 ```c++
@@ -363,7 +363,7 @@ void loop() {
 ### availableClapEvents()
 ```uint8_t  availableClapEvents()```
 #### Description
-Returns the number of clap detection events that the library currently has sitting in its queue, ready to be read by calling [readClapEvent()](#readclapevent). The MiP robot must have already been placed in clap detection mode via a call to [enableClapEvents()](#enableclapevents) for new clap detection events to be added to this queue.
+Returns the number of clap detection events that the library currently has sitting in its queue, ready to be read by calling [readClapEvent()](#readclapevent). MiP must have already been placed in clap detection mode via a call to [enableClapEvents()](#enableclapevents) for new clap detection events to be added to this queue.
 
 #### Parameters
 None
@@ -435,7 +435,7 @@ void loop() {
 ### readClapEvent()
 ```uint8_t  readClapEvent()```
 #### Description
-Returns a clap detection event from the library's queue. They will be returned in the order that the MiP robot detected them. The MiP robot must have already been placed in clap detection mode via a call to [enableClapEvents()](#enableclapevents) for new clap detection events to be added to this queue.
+Returns a clap detection event from the library's queue. They will be returned in the order that MiP detected them. MiP must have already been placed in clap detection mode via a call to [enableClapEvents()](#enableclapevents) for new clap detection events to be added to this queue.
 
 #### Parameters
 None
