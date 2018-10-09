@@ -11,7 +11,7 @@
 ### readPosition()
 ```MiPPosition readPosition()```
 #### Description
-Read the MiP robot's current position.
+Read MiP's current position.
 
 #### Parameters
 None
@@ -30,12 +30,12 @@ One of the values from the following table:
 | MIP_POSITION_ON_BACK_WITH_KICKSTAND |
 
 #### Notes
-* The MiP robot status updates, which include the position, may be lost if you are spending too much time sending output back to the Arduino IDE's serial monitor. See [Limitations](#limitations) section above.
-* These status updates are usually sent every 30 seconds or earlier if the MiP detects a change in position.
+* MiP's status updates, which include the position, may be lost if you are spending too much time sending output to a  serial monitor. See [Limitations](#limitations) section above.
+* These status updates are usually sent every 30 seconds or earlier if MiP detects a change in position.
 
 #### Example
 ```c++
-#include <mip.h>
+#include <mip_esp8266.h>
 
 MiP     mip;
 
@@ -46,7 +46,7 @@ void setup() {
     return;
   }
 
-  Serial.println(F("Status.ino - Display MiP status as it changes."));
+  Serial.println(F("Status.ino - Display MiP's status as it changes."));
 }
 
 void loop() {
@@ -96,22 +96,22 @@ void loop() {
 ### isOnBack()
 ```bool  isOnBack()```
 #### Description
-Is the MiP robot currently lying on its back?
+Is MiP currently lying on its back?
 
 #### Parameters
 None
 
 #### Returns
-* **true** if the MiP robot is currently lying on its back.
+* **true** if MiP is currently lying on its back.
 * **false** otherwise.
 
 #### Notes
-* The MiP robot status updates, which include the position, may be lost if you are spending too much time sending output back to the Arduino IDE's serial monitor. See [Limitations](#limitations) section above.
-* These status updates are usually sent every 30 seconds or earlier if the MiP detects a change in position.
+* MiP status updates, which include the position, may be lost if you are spending too much time sending output back to a serial monitor. See [Limitations](#limitations) section above.
+* These status updates are usually sent every 30 seconds or earlier if MiP detects a change in position.
 
 #### Example
 ```c++
-#include <mip.h>
+#include <mip_esp8266.h>
 
 MiP     mip;
 
@@ -172,22 +172,22 @@ void loop() {
 ### isFaceDown()
 ```bool  isFaceDown()```
 #### Description
-Is the MiP robot currently lying on its front?
+Is MiP currently lying on its front?
 
 #### Parameters
 None
 
 #### Returns
-* **true** if the MiP robot is currently lying on its front.
+* **true** if MiP is currently lying on its front.
 * **false** otherwise.
 
 #### Notes
-* The MiP robot status updates, which include the position, may be lost if you are spending too much time sending output back to the Arduino IDE's serial monitor. See [Limitations](#limitations) section above.
-* These status updates are usually sent every 30 seconds or earlier if the MiP detects a change in position.
+* MiP's status updates, which include the position, may be lost if you are spending too much time sending output back to a serial monitor. See [Limitations](#limitations) section above.
+* These status updates are usually sent every 30 seconds or earlier if MiP detects a change in position.
 
 #### Example
 ```c++
-#include <mip.h>
+#include <mip_esp8266.h>
 
 MiP     mip;
 
@@ -248,22 +248,22 @@ void loop() {
 ### isUpright()
 ```bool  isUpright()```
 #### Description
-Is the MiP robot currently standing upright and self-balancing?
+Is MiP currently standing upright and self-balancing?
 
 #### Parameters
 None
 
 #### Returns
-* **true** if the MiP robot is currently standing up right and self-balancing.
+* **true** if MiP is currently standing up right and self-balancing.
 * **false** otherwise.
 
 #### Notes
-* The MiP robot status updates, which include the position, may be lost if you are spending too much time sending output back to the Arduino IDE's serial monitor. See [Limitations](#limitations) section above.
-* These status updates are usually sent every 30 seconds or earlier if the MiP detects a change in position.
+* MiP's status updates, which include the position, may be lost if you are spending too much time sending output back to a serial monitor. See [Limitations](#limitations) section above.
+* These status updates are usually sent every 30 seconds or earlier if MiP detects a change in position.
 
 #### Example
 ```c++
-#include <mip.h>
+#include <mip_esp8266.h>
 
 MiP     mip;
 
@@ -324,22 +324,22 @@ void loop() {
 ### isPickedUp()
 ```bool  isPickedUp()```
 #### Description
-Has the user picked the MiP robot up?
+Has the user picked up MiP?
 
 #### Parameters
 None
 
 #### Returns
-* **true** if the MiP robot has been picked up by the user.
+* **true** if MiP has been picked up by the user.
 * **false** otherwise.
 
 #### Notes
-* The MiP robot status updates, which include the position, may be lost if you are spending too much time sending output back to the Arduino IDE's serial monitor. See [Limitations](#limitations) section above.
-* These status updates are usually sent every 30 seconds or earlier if the MiP detects a change in position.
+* MiP's status updates, which include the position, may be lost if you are spending too much time sending output back to a serial monitor. See [Limitations](#limitations) section above.
+* These status updates are usually sent every 30 seconds or earlier if MiP detects a change in position.
 
 #### Example
 ```c++
-#include <mip.h>
+#include <mip_esp8266.h>
 
 MiP     mip;
 
@@ -400,22 +400,22 @@ void loop() {
 ### isHandStanding()
 ```bool  isHandStanding()```
 #### Description
-Is the MiP robot currently in a hand stand pose?
+Is MiP currently in a hand stand pose?
 
 #### Parameters
 None
 
 #### Returns
-* **true** if the MiP robot is currently in a hand stand pose.
+* **true** if MiP is currently in a hand stand pose.
 * **false** otherwise.
 
 #### Notes
-* The MiP robot status updates, which include the position, may be lost if you are spending too much time sending output back to the Arduino IDE's serial monitor. See [Limitations](#limitations) section above.
-* These status updates are usually sent every 30 seconds or earlier if the MiP detects a change in position.
+* MiP's status updates, which include the position, may be lost if you are spending too much time sending output back to a serial monitor. See [Limitations](#limitations) section above.
+* These status updates are usually sent every 30 seconds or earlier if MiP detects a change in position.
 
 #### Example
 ```c++
-#include <mip.h>
+#include <mip_esp8266.h>
 
 MiP     mip;
 
@@ -476,22 +476,22 @@ void loop() {
 ### isFaceDownOnTray()
 ```bool  isFaceDownOnTray()```
 #### Description
-Is the MiP robot currently face down on the tray?
+Is MiP currently face down on the tray?
 
 #### Parameters
 None
 
 #### Returns
-* **true** if the MiP robot is currently face down on the tray.
+* **true** if MiP is currently face down on the tray.
 * **false** otherwise.
 
 #### Notes
-* The MiP robot status updates, which include the position, may be lost if you are spending too much time sending output back to the Arduino IDE's serial monitor. See [Limitations](#limitations) section above.
-* These status updates are usually sent every 30 seconds or earlier if the MiP detects a change in position.
+* MiP's status updates, which include the position, may be lost if you are spending too much time sending output back to a serial monitor. See [Limitations](#limitations) section above.
+* These status updates are usually sent every 30 seconds or earlier if MiP detects a change in position.
 
 #### Example
 ```c++
-#include <mip.h>
+#include <mip_esp8266.h>
 
 MiP     mip;
 
@@ -552,22 +552,22 @@ void loop() {
 ### isOnBackWithKickstand()
 ```bool  isOnBackWithKickstand()```
 #### Description
-Is the MiP robot currently laying back on its kickstand?
+Is MiP currently laying back on its kickstand?
 
 #### Parameters
 None
 
 #### Returns
-* **true** if the MiP robot is currently laying back on its kickstand.
+* **true** if MiP is currently laying back on its kickstand.
 * **false** otherwise.
 
 #### Notes
-* The MiP robot status updates, which include the position, may be lost if you are spending too much time sending output back to the Arduino IDE's serial monitor. See [Limitations](#limitations) section above.
-* These status updates are usually sent every 30 seconds or earlier if the MiP detects a change in position.
+* MiP's status updates, which include the position, may be lost if you are spending too much time sending output back to a serial monitor. See [Limitations](#limitations) section above.
+* These status updates are usually sent every 30 seconds or earlier if MiP detects a change in position.
 
 #### Example
 ```c++
-#include <mip.h>
+#include <mip_esp8266.h>
 
 MiP     mip;
 
