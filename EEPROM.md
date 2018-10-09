@@ -18,7 +18,7 @@ Nothing
 
 #### Example
 ```c++
-#include <mip.h>
+#include <mip_esp8266.h>
 
 MiP           mip;
 
@@ -30,7 +30,7 @@ const uint8_t eepromAddressOffset = 0x00;
 uint8_t       secretPassword = 0x0D;
 
 void setup() {
-  // First need to initialize the serial connection with the MiP.
+  // First need to initialize the serial connection with MiP.
   bool connectResult = mip.begin();
   if (!connectResult) {
     Serial.println(F("Failed connecting to MiP!"));
@@ -42,7 +42,7 @@ void setup() {
   Serial.print(F("Original password: "));
   Serial.println(secretPassword, HEX);
 
-  // Power-off the MiP, comment out this line, recompile and load to the ProMini-Pack to see EEPROM
+  // Power-off MiP, comment out this line, recompile and load to the ProMini-Pack to see EEPROM
   // data preserved across power cycles.
   mip.setUserData(eepromAddressOffset, secretPassword);
 
@@ -75,7 +75,7 @@ Reads one byte of user data from the address offset specified.  Valid addresses 
 
 #### Example
 ```c++
-#include <mip.h>
+#include <mip_esp8266.h>
 
 MiP           mip;
 
@@ -87,7 +87,7 @@ const uint8_t eepromAddressOffset = 0x00;
 uint8_t       secretPassword = 0x0D;
 
 void setup() {
-  // First need to initialize the serial connection with the MiP.
+  // First need to initialize the serial connection with MiP.
   bool connectResult = mip.begin();
   if (!connectResult) {
     Serial.println(F("Failed connecting to MiP!"));
@@ -99,7 +99,7 @@ void setup() {
   Serial.print(F("Original password: "));
   Serial.println(secretPassword, HEX);
 
-  // Power-off the MiP, comment out this line, recompile and load to the ProMini-Pack to see EEPROM
+  // Power-off MiP, comment out this line, recompile and load to the ProMini-Pack to see EEPROM
   // data preserved across power cycles.
   mip.setUserData(eepromAddressOffset, secretPassword);
 
