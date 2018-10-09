@@ -10,7 +10,7 @@ Use these functions to employ MiP's radar.
 ### enableRadarMode()
 ```void enableRadarMode()```
 #### Description
-Switches the MiP robot's head mounted IR sensors into radar mode. Once this mode is enabled, your code can call [readRadar()](#readradar) to read the radar measurements.
+Switches MiP's head mounted IR sensors into radar mode. Once this mode is enabled, your code can call [readRadar()](#readradar) to read the radar measurements.
 
 #### Parameters
 None
@@ -23,7 +23,7 @@ Nothing
 
 #### Example
 ```c++
-#include <mip.h>
+#include <mip_esp8266.h>
 
 MiP     mip;
 
@@ -36,7 +36,7 @@ void setup() {
 
   Serial.println(F("Radar.ino - Display current radar readings to user."));
 
-  Serial.println(F("Waiting for robot to be standing upright."));
+  Serial.println(F("Waiting for MiP to be standing upright."));
   while (!mip.isUpright()) {
     // Waiting
   }
@@ -72,7 +72,7 @@ void loop() {
 ### disableRadarMode()
 ```void disableRadarMode()```
 #### Description
-Switches the MiP robot's head mounted IR sensors out of radar mode.
+Switches MiP's head mounted IR sensors out of radar mode.
 
 #### Parameters
 None
@@ -85,7 +85,7 @@ Nothing
 
 #### Example
 ```c++
-#include <mip.h>
+#include <mip_esp8266.h>
 
 MiP     mip;
 
@@ -153,18 +153,18 @@ void loop() {
 ### isRadarModeEnabled()
 ```bool isRadarModeEnabled()```
 #### Description
-Returns whether the MiP robot's head mounted IR sensors are in radar mode.
+Returns whether MiP's head mounted IR sensors are in radar mode.
 
 #### Parameters
 None
 
 #### Returns
-* **true** if the MiP robot was successfully placed in radar mode with a previous call to [enableRadarMode()](#enableradarmode).
+* **true** if MiP was successfully placed in radar mode with a previous call to [enableRadarMode()](#enableradarmode).
 * **false** if it is not in radar mode.
 
 #### Example
 ```c++
-#include <mip.h>
+#include <mip_esp8266.h>
 
 MiP     mip;
 
@@ -232,18 +232,18 @@ void loop() {
 ### areGestureAndRadarModesDisabled()
 ```bool areGestureAndRadarModesDisabled()```
 #### Description
-Returns whether the MiP robot's head mounted IR sensors are inactive, not performing radar measurements or gesture detection.
+Returns whether MiP's head mounted IR sensors are inactive, not performing radar measurements or gesture detection.
 
 #### Parameters
 None
 
 #### Returns
-* **true** if the MiP robot is not in gesture detection or radar measurement mode.
-* **false** if it is in gesture detection or radar measurement mode.
+* **true** if MiP is not in gesture detection or radar measurement mode.
+* **false** if MiP is in gesture detection or radar measurement mode.
 
 #### Example
 ```c++
-#include <mip.h>
+#include <mip_esp8266.h>
 
 MiP     mip;
 
@@ -311,27 +311,27 @@ void loop() {
 ### readRadar()
 ```MiPRadar readRadar()```
 #### Description
-Reads the current radar measurement from the MiP robot's head mounted IR sensors. The MiP robot must have already been placed in radar mode via a call to [enableRadarMode()](#enableradarmode).
+Reads the current radar measurement from MiP's head mounted IR sensors. MiP must have already been placed in radar mode via a call to [enableRadarMode()](#enableradarmode).
 
 #### Parameters
 None
 
 #### Returns
-* **MIP_RADAR_NONE** if no object has been detected in front of the MiP's head.
-* **MIP_RADAR_10CM_30CM** if an object has been detected between 10cm and 30cm in front of the MiP's head.
-* **MIP_RADAR_0CM_10CM** if an object has been detected at less than 10cm in front of the MiP's head.
-* **MIP_RADAR_INVALID** if the MiP robot hasn't sent back a radar measurement. This could happen for a few reasons:
-  * You just called enableRadarMode() and the MiP robot hasn't had a chance to make its first reading yet.
-  * The MiP robot isn't currently in radar mode. Call enableRadarMode() to let it know that it should start taking these measurements.
-  * You are spending so much time sending output back to the serial monitor in the Arduino IDE that the MiP's radar measurements are getting dropped. See [Limitations](#limitations) section above.
+* **MIP_RADAR_NONE** if no object has been detected in front of MiP's head.
+* **MIP_RADAR_10CM_30CM** if an object has been detected between 10cm and 30cm in front of MiP's head.
+* **MIP_RADAR_0CM_10CM** if an object has been detected at less than 10cm in front of MiP's head.
+* **MIP_RADAR_INVALID** if MiP hasn't sent back a radar measurement. This could happen for a few reasons:
+  * You just called enableRadarMode() and MiP hasn't had a chance to make its first reading yet.
+  * MiP isn't currently in radar mode. Call enableRadarMode() to let it know that it should start taking these measurements.
+  * You are spending so much time sending output back to a serial monitor that MiP's radar measurements are getting dropped. See [Limitations](#limitations) section above.
 
 #### Notes
-* These radar measurements will be suppressed while the MiP is executing long running commands. Shorter commands like mipContinuousDrive() do allow the MiP to make the measurements.
-* These radar measurements will only be sent when the MiP is actively balancing. They will be suppressed if the MiP is laying back on its kickstand for example.
+* These radar measurements will be suppressed while MiP is executing long running commands. Shorter commands like mipContinuousDrive() do allow MiP to make the measurements.
+* These radar measurements will only be sent when MiP is actively balancing. They will be suppressed if MiP is laying back on its kickstand for example.
 
 #### Example
 ```c++
-#include <mip.h>
+#include <mip_esp8266.h>
 
 MiP     mip;
 
