@@ -131,7 +131,7 @@ Nothing
 
 #### Example
 ```c++
-#include <mip.h>
+#include <mip_esp8266.h>
 
 MiP     mip;
 
@@ -172,7 +172,7 @@ void loop() {
 ### beginSoundList()
 ```void beginSoundList()```
 #### Description
-Begins the process of having the MiP robot play sounds. After calling beginSoundList(), you can call [addEntryToSoundList()](#addentrytosoundlist) to queue up sounds to play and finally have the queued up sounds start to play by calling [playSoundList()](#playsoundlist).
+Begins the process of having MiP play sounds. After calling beginSoundList(), you can call [addEntryToSoundList()](#addentrytosoundlist) to queue up sounds to play and finally have the queued up sounds start to play by calling [playSoundList()](#playsoundlist).
 
 #### Parameters
 None
@@ -182,7 +182,7 @@ Nothing
 
 #### Example
 ```c++
-#include <mip.h>
+#include <mip_esp8266.h>
 
 MiP     mip;
 
@@ -229,7 +229,7 @@ Adds a sound or volume update entry to the sound list. Before calling addEntryTo
 
 #### Parameters
 * **sound** is used to specify the index of the sound to be played for this entry. The MiPSoundIndex enumeration is described below.
-* **delay** is an optional parameter used to specify the delay in milliseconds that the MiP should wait after playing this sound before playing the next sound (if any) in the sound list. The granularity of this delay is 30 milliseconds. This parameter defaults to a 0 millisecond delay.
+* **delay** is an optional parameter used to specify the delay in milliseconds that MiP should wait after playing this sound before playing the next sound (if any) in the sound list. The granularity of this delay is 30 milliseconds. This parameter defaults to a 0 millisecond delay.
 * **volume** is an optional parameter used to set the volume level to be used when playing this sound. If not specified, the volume will remain the same as it was for the previous sound in the list.
 
 | MiPSoundIndex |
@@ -346,7 +346,7 @@ Nothing
 
 #### Example
 ```c++
-#include <mip.h>
+#include <mip_esp8266.h>
 
 MiP     mip;
 
@@ -397,7 +397,7 @@ Nothing
 
 #### Example
 ```c++
-#include <mip.h>
+#include <mip_esp8266.h>
 
 MiP     mip;
 
@@ -438,7 +438,7 @@ void loop() {
 ### writeVolume()
 ```void writeVolume(uint8_t volume)```
 #### Description
-Set the MiP robot's volume level.
+Set MiP's volume level.
 
 #### Parameters
 * **volume** is the new volume level (0 - 7).  A level of 0 turns off the sound and 7 is the loudest setting.
@@ -448,7 +448,7 @@ Nothing
 
 #### Example
 ```c++
-#include <mip.h>
+#include <mip_esp8266.h>
 
 MiP     mip;
 
@@ -480,7 +480,7 @@ void loop() {
 ### readVolume()
 ```uint8_t readVolume()```
 #### Description
-Read the MiP robot's current volume level setting.
+Read MiP's current volume level setting.
 
 #### Parameters
 None
@@ -490,7 +490,7 @@ The current volume level (0 - 7).  A level of 0 means the sound is off and 7 is 
 
 #### Example
 ```c++
-#include <mip.h>
+#include <mip_esp8266.h>
 
 MiP     mip;
 
