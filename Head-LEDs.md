@@ -9,13 +9,13 @@ Take control of MiP's head LEDs.
 ```void writeHeadLEDs(MiPHeadLED led1, MiPHeadLED led2, MiPHeadLED led3, MiPHeadLED led4)```<br>
 ```void writeHeadLEDs(const MiPHeadLEDs& headLEDs)```<br>
 #### Description
-Sets the state of the four eye LEDs on the MiP robot's head.
+Sets the state of the four eye LEDs on MiP's head.
 
 #### Parameters
-* **led1** sets the state of led1 on the MiP robot's head. Valid states are **MIP_HEAD_LED_OFF**, **MIP_HEAD_LED_ON**, **MIP_HEAD_LED_BLINK_SLOW**, **MIP_HEAD_LED_BLINK_FAST**.
-* **led2** sets the state of led2 on the MiP robot's head. Valid states are **MIP_HEAD_LED_OFF**, **MIP_HEAD_LED_ON**, **MIP_HEAD_LED_BLINK_SLOW**, **MIP_HEAD_LED_BLINK_FAST**.
-* **led3** sets the state of led3 on the MiP robot's head. Valid states are **MIP_HEAD_LED_OFF**, **MIP_HEAD_LED_ON**, **MIP_HEAD_LED_BLINK_SLOW**, **MIP_HEAD_LED_BLINK_FAST**.
-* **led4** sets the state of led4 on the MiP robot's head. Valid states are **MIP_HEAD_LED_OFF**, **MIP_HEAD_LED_ON**, **MIP_HEAD_LED_BLINK_SLOW**, **MIP_HEAD_LED_BLINK_FAST**.
+* **led1** sets the state of led1 on MiP's head. Valid states are **MIP_HEAD_LED_OFF**, **MIP_HEAD_LED_ON**, **MIP_HEAD_LED_BLINK_SLOW**, **MIP_HEAD_LED_BLINK_FAST**.
+* **led2** sets the state of led2 on MiP's head. Valid states are **MIP_HEAD_LED_OFF**, **MIP_HEAD_LED_ON**, **MIP_HEAD_LED_BLINK_SLOW**, **MIP_HEAD_LED_BLINK_FAST**.
+* **led3** sets the state of led3 on MiP's head. Valid states are **MIP_HEAD_LED_OFF**, **MIP_HEAD_LED_ON**, **MIP_HEAD_LED_BLINK_SLOW**, **MIP_HEAD_LED_BLINK_FAST**.
+* **led4** sets the state of led4 on MiP's head. Valid states are **MIP_HEAD_LED_OFF**, **MIP_HEAD_LED_ON**, **MIP_HEAD_LED_BLINK_SLOW**, **MIP_HEAD_LED_BLINK_FAST**.
 * **headLEDs** is an object which contains led1, led2, led3, and led4 fields for setting the state of all 4 LEDs.
 ```c++
 class MiPHeadLEDs
@@ -37,7 +37,7 @@ Nothing
 
 #### Example
 ```c++
-#include <mip.h>
+#include <mip_esp8266.h>
 
 MiP     mip;
 
@@ -103,7 +103,7 @@ void loop() {
 ### readHeadLEDs()
 ```void readHeadLEDs(MiPHeadLEDs& headLEDs)```
 #### Description
-Reads the current setting for the MiP robot's four head LEDs.
+Reads the current setting for MiP's four head LEDs.
 
 #### Parameters
 * **headLEDs** is an object which contains led1, led2, led3, and led4 fields to be filled in with the current state of all 4 LEDs.
@@ -127,7 +127,7 @@ Nothing
 
 #### Example
 ```c++
-#include <mip.h>
+#include <mip_esp8266.h>
 
 MiP     mip;
 
