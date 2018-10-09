@@ -6,7 +6,7 @@ It can be a touchy subject - ask for MiP's weight.
 ### readWeight()
 ```int8_t readWeight()```
 #### Description
-Read the MiP robot's current estimate of how much weight it is carrying.
+Read MiP's current estimate of how much weight it is carrying.
 
 #### Parameters
 None
@@ -15,11 +15,11 @@ None
 A signed integer representing how much it is tilted to keep its center of mass directly over the wheels. A positive value if it is front heavy and a negative value if it is back heavy.
 
 #### Notes
-* The MiP robot weight updates may be lost if you are spending too much time sending output back to the Arduino IDE's serial monitor. See [Limitations](#limitations) section above.
+* MiP's weight updates may be lost if you are spending too much time sending output back to a serial monitor. See [Limitations](#limitations) section above.
 
 #### Example
 ```c++
-#include <mip.h>
+#include <mip_esp8266.h>
 
 MiP     mip;
 
