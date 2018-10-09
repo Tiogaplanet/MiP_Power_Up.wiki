@@ -326,7 +326,7 @@ Returns a gesture detection event from the library's queue. They will be returne
 None
 
 #### Returns
-* **MIP_GESTURE_INVALID** if the gesture detection event queue is empty. [availableGestureEvents()](availablegestureevents) would return 0 in this scenario.
+* **MIP_GESTURE_INVALID** if the gesture detection event queue is empty. [availableGestureEvents()](#availablegestureevents) would return 0 in this scenario.
 
 | Other Valid Return Values       |
 | ------------------------------- |
