@@ -24,7 +24,7 @@ Nothing
 
 #### Example
 ```c++
-#include <mip.h>
+#include <mip_esp8266.h>
 
 MiP mip;
 
@@ -77,7 +77,7 @@ Nothing
 
 #### Example
 ```c++
-#include <mip.h>
+#include <mip_esp8266.h>
 
 MiP mip;
 
@@ -185,7 +185,7 @@ Zero is a valid identifier. Call [availableIRCodeEvents()](#availableircodeevent
 
 #### Example
 ```c++
-#include <mip.h>
+#include <mip_esp8266.h>
 
 MiP mip;
 
@@ -238,7 +238,7 @@ None
 
 #### Example
 ```c++
-#include <mip.h>
+#include <mip_esp8266.h>
 
 MiP mip;
 
@@ -292,7 +292,7 @@ Nothing
 
 #### Example
 ```c++
-#include <mip.h>
+#include <mip_esp8266.h>
 
 // Try different values for transmission power (0x01 - 0x78)
 #define MIP_IR_TX_POWER  0x78
@@ -348,7 +348,7 @@ None
 
 #### Example
 ```c++
-#include <mip.h>
+#include <mip_esp8266.h>
 
 MiP       mip;
 bool      connectResult;
@@ -399,7 +399,7 @@ None
 
 #### Example
 ```c++
-#include <mip.h>
+#include <mip_esp8266.h>
 
 MiP       mip;
 bool      connectResult;
