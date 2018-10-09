@@ -6,7 +6,7 @@ Here's a very useful function - read MiP's battery voltage.
 ### readBatteryVoltage()
 ```float readBatteryVoltage()```
 #### Description
-Read the MiP robot's current battery level.
+Read MiP’s current battery level.
 
 #### Parameters
 None
@@ -15,11 +15,11 @@ None
 The current battery voltage in Volts.
 
 #### Notes
-* These status updates are usually sent every 30 seconds or earlier if the MiP detects a change in position.
+* These status updates are usually sent every 30 seconds or earlier if MiP detects a change in position.
 
 #### Example
 ```c++
-#include <mip.h>
+#include <mip_esp8266.h>
 
 MiP     mip;
 
