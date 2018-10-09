@@ -17,7 +17,7 @@ These functions allow access to MiP's built-in game modes.
 ### enableAppMode()
 ```void enableAppMode()```
 #### Description
-Place MiP in app mode. The chest LED will turn green.  App mode allows the MiP to interface with applications running on either the UART port or via Bluetooth.
+Place MiP in app mode. The chest LED will turn green.  App mode allows MiP to interface with applications running on either the UART port or via Bluetooth.
 
 #### Parameters
 None
@@ -27,7 +27,7 @@ Nothing
 
 #### Example
 ```c++
-#include <mip.h>
+#include <mip_esp8266.h>
 
 MiP mip;
 
@@ -36,7 +36,7 @@ MiP mip;
 int delayPeriod = 10000;
 
 void setup() {
-  // First need to initialize the serial connection with the MiP.
+  // First need to initialize the serial connection with MiP.
   bool connectResult = mip.begin();
   if (!connectResult) {
     Serial.println(F("Failed connecting to MiP!"));
@@ -102,7 +102,7 @@ Nothing
 
 #### Example
 ```c++
-#include <mip.h>
+#include <mip_esp8266.h>
 
 MiP mip;
 
@@ -111,7 +111,7 @@ MiP mip;
 int delayPeriod = 10000;
 
 void setup() {
-  // First need to initialize the serial connection with the MiP.
+  // First need to initialize the serial connection with MiP.
   bool connectResult = mip.begin();
   if (!connectResult) {
     Serial.println(F("Failed connecting to MiP!"));
@@ -177,7 +177,7 @@ Nothing
 
 #### Example
 ```c++
-#include <mip.h>
+#include <mip_esp8266.h>
 
 MiP mip;
 
@@ -186,7 +186,7 @@ MiP mip;
 int delayPeriod = 10000;
 
 void setup() {
-  // First need to initialize the serial connection with the MiP.
+  // First need to initialize the serial connection with MiP.
   bool connectResult = mip.begin();
   if (!connectResult) {
     Serial.println(F("Failed connecting to MiP!"));
@@ -252,7 +252,7 @@ Nothing
 
 #### Example
 ```c++
-#include <mip.h>
+#include <mip_esp8266.h>
 
 MiP mip;
 
@@ -261,7 +261,7 @@ MiP mip;
 int delayPeriod = 10000;
 
 void setup() {
-  // First need to initialize the serial connection with the MiP.
+  // First need to initialize the serial connection with MiP.
   bool connectResult = mip.begin();
   if (!connectResult) {
     Serial.println(F("Failed connecting to MiP!"));
@@ -327,7 +327,7 @@ Nothing
 
 #### Example
 ```c++
-#include <mip.h>
+#include <mip_esp8266.h>
 
 MiP mip;
 
@@ -336,7 +336,7 @@ MiP mip;
 int delayPeriod = 10000;
 
 void setup() {
-  // First need to initialize the serial connection with the MiP.
+  // First need to initialize the serial connection with MiP.
   bool connectResult = mip.begin();
   if (!connectResult) {
     Serial.println(F("Failed connecting to MiP!"));
@@ -402,7 +402,7 @@ Nothing
 
 #### Example
 ```c++
-#include <mip.h>
+#include <mip_esp8266.h>
 
 MiP mip;
 
@@ -467,18 +467,18 @@ void loop() {
 ### isAppModeEnabled()
 ```bool isAppModeEnabled()```
 #### Description
-Returns whether the MiP is in app mode.
+Returns whether MiP is in app mode.
 
 #### Parameters
 None
 
 #### Returns
-* **true** if the MiP robot was successfully placed in app mode with a previous call to [enableAppMode()](#enableappmode).
-* **false** if it is not in app mode.
+* **true** if MiP was successfully placed in app mode with a previous call to [enableAppMode()](#enableappmode).
+* **false** if MiP is not in app mode.
 
 #### Example
 ```c++
-#include <mip.h>
+#include <mip_esp8266.h>
 
 MiP mip;
 
@@ -487,7 +487,7 @@ MiP mip;
 int delayPeriod = 10000;
 
 void setup() {
-  // First need to initialize the serial connection with the MiP.
+  // First need to initialize the serial connection with MiP.
   bool connectResult = mip.begin();
   if (!connectResult) {
     Serial.println(F("Failed connecting to MiP!"));
@@ -543,18 +543,18 @@ void loop() {
 ### isCageModeEnabled()
 ```bool isCageModeEnabled()```
 #### Description
-Returns whether the MiP is in cage mode.
+Returns whether MiP is in cage mode.
 
 #### Parameters
 None
 
 #### Returns
-* **true** if the MiP robot was successfully placed in cage mode with a previous call to [enableCageMode()](#enablecagemode).
-* **false** if it is not in cage mode.
+* **true** if MiP was successfully placed in cage mode with a previous call to [enableCageMode()](#enablecagemode).
+* **false** if MiP is not in cage mode.
 
 #### Example
 ```c++
-#include <mip.h>
+#include <mip_esp8266.h>
 
 MiP mip;
 
@@ -563,7 +563,7 @@ MiP mip;
 int delayPeriod = 10000;
 
 void setup() {
-  // First need to initialize the serial connection with the MiP.
+  // First need to initialize the serial connection with MiP.
   bool connectResult = mip.begin();
   if (!connectResult) {
     Serial.println(F("Failed connecting to MiP!"));
@@ -625,12 +625,12 @@ Returns whether the MiP is in dance mode.
 None
 
 #### Returns
-* **true** if the MiP robot was successfully placed in dance mode with a previous call to [enableDanceMode()](#enabledancemode).
-* **false** if it is not in dance mode.
+* **true** if MiP was successfully placed in dance mode with a previous call to [enableDanceMode()](#enabledancemode).
+* **false** if MiP is not in dance mode.
 
 #### Example
 ```c++
-#include <mip.h>
+#include <mip_esp8266.h>
 
 MiP mip;
 
@@ -639,7 +639,7 @@ MiP mip;
 int delayPeriod = 10000;
 
 void setup() {
-  // First need to initialize the serial connection with the MiP.
+  // First need to initialize the serial connection with MiP.
   bool connectResult = mip.begin();
   if (!connectResult) {
     Serial.println(F("Failed connecting to MiP!"));
@@ -694,18 +694,18 @@ void loop() {
 ### isStackModeEnabled()
 ```bool isStackModeEnabled()```
 #### Description
-Returns whether the MiP is in stack mode.
+Returns whether MiP is in stack mode.
 
 #### Parameters
 None
 
 #### Returns
-* **true** if the MiP robot was successfully placed in stack mode with a previous call to [enableStackMode()](#enablestackmode).
-* **false** if it is not in stack mode.
+* **true** if MiP was successfully placed in stack mode with a previous call to [enableStackMode()](#enablestackmode).
+* **false** if MiP is not in stack mode.
 
 #### Example
 ```c++
-#include <mip.h>
+#include <mip_esp8266.h>
 
 MiP mip;
 
@@ -714,7 +714,7 @@ MiP mip;
 int delayPeriod = 10000;
 
 void setup() {
-  // First need to initialize the serial connection with the MiP.
+  // First need to initialize the serial connection with MiP.
   bool connectResult = mip.begin();
   if (!connectResult) {
     Serial.println(F("Failed connecting to MiP!"));
@@ -770,18 +770,18 @@ void loop() {
 ### isTrickModeEnabled()
 ```bool isTrickModeEnabled()```
 #### Description
-Returns whether the MiP is in trick mode.
+Returns whether MiP is in trick mode.
 
 #### Parameters
 None
 
 #### Returns
-* **true** if the MiP robot was successfully placed in trick mode with a previous call to [enableTrickMode()](#enabletrickmode).
-* **false** if it is not in trick mode.
+* **true** if MiP was successfully placed in trick mode with a previous call to [enableTrickMode()](#enabletrickmode).
+* **false** if MiP is not in trick mode.
 
 #### Example
 ```c++
-#include <mip.h>
+#include <mip_esp8266.h>
 
 MiP mip;
 
@@ -790,7 +790,7 @@ MiP mip;
 int delayPeriod = 10000;
 
 void setup() {
-  // First need to initialize the serial connection with the MiP.
+  // First need to initialize the serial connection with MiP.
   bool connectResult = mip.begin();
   if (!connectResult) {
     Serial.println(F("Failed connecting to MiP!"));
@@ -846,18 +846,18 @@ void loop() {
 ### isRoamModeEnabled()
 ```bool isRoamModeEnabled()```
 #### Description
-Returns whether the MiP is in roam mode.
+Returns whether MiP is in roam mode.
 
 #### Parameters
 None
 
 #### Returns
-* **true** if the MiP robot was successfully placed in roam mode with a previous call to [enableRoamMode()](#enableroammode).
-* **false** if it is not in roam mode.
+* **true** if MiP was successfully placed in roam mode with a previous call to [enableRoamMode()](#enableroammode).
+* **false** if MiP is not in roam mode.
 
 #### Example
 ```c++
-#include <mip.h>
+#include <mip_esp8266.h>
 
 MiP mip;
 
@@ -866,7 +866,7 @@ MiP mip;
 int delayPeriod = 10000;
 
 void setup() {
-  // First need to initialize the serial connection with the MiP.
+  // First need to initialize the serial connection with MiP.
   bool connectResult = mip.begin();
   if (!connectResult) {
     Serial.println(F("Failed connecting to MiP!"));
