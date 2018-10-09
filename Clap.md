@@ -25,7 +25,7 @@ Nothing
 
 #### Example
 ```c++
-#include <mip.h>
+#include <mip_esp8266.h>
 
 MiP     mip;
 
@@ -165,7 +165,7 @@ None
 
 #### Example
 ```c++
-#include <mip.h>
+#include <mip_esp8266.h>
 
 MiP     mip;
 
@@ -237,7 +237,7 @@ Nothing
 
 #### Example
 ```c++
-#include <mip.h>
+#include <mip_esp8266.h>
 
 MiP     mip;
 
@@ -295,7 +295,7 @@ void loop() {
 ### readClapDelay()
 ```uint16_t readClapDelay()```
 #### Description
-Read the MiP robot's current clap delay.
+Read MiP’s current clap delay.
 
 #### Parameters
 None
@@ -305,7 +305,7 @@ The current setting of the delay expected between claps.  It defaults to 500.
 
 #### Example
 ```c++
-#include <mip.h>
+#include <mip_esp8266.h>
 
 MiP     mip;
 
@@ -377,7 +377,7 @@ None
 
 #### Example
 ```c++
-#include <mip.h>
+#include <mip_esp8266.h>
 
 MiP     mip;
 
@@ -450,7 +450,7 @@ None
 
 #### Example
 ```c++
-#include <mip.h>
+#include <mip_esp8266.h>
 
 MiP     mip;
 
