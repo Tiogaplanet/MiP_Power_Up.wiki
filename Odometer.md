@@ -16,12 +16,12 @@ None
 The distance travelled (in centimeters) since the last reset.
 
 #### Notes
-* The MiP robot's odometer is similar to that in a car.  It maintains the total tally of the distance travelled, even across power cycles.
+* MiP's odometer is similar to that in a car.  It maintains the total tally of the distance travelled, even across power cycles.
 * The [resetDistanceTravelled()](#resetdistancetravelled) function can be used to reset the odometer.
 
 #### Example
 ```c++
-#include <mip.h>
+#include <mip_esp8266.h>
 
 MiP     mip;
 
@@ -54,7 +54,7 @@ void loop() {
 ### resetDistanceTravelled()
 ```void  resetDistanceTravelled()```
 #### Description
-Reset the MiP robot's odometer. The current odometer distance measurement is available by calling the [readDistanceTravelled()](#readdistancetravelled) function.
+Reset MiP's odometer. The current odometer distance measurement is available by calling the [readDistanceTravelled()](#readdistancetravelled) function.
 
 #### Parameters
 None
@@ -63,12 +63,12 @@ None
 Nothing
 
 #### Notes
-* The MiP robot's odometer doesn't automatically reset during a power cycle.
+* MiP's odometer doesn't automatically reset during a power cycle.
 * You should call this function if you want to manually reset it.
 
 #### Example
 ```c++
-#include <mip.h>
+#include <mip_esp8266.h>
 
 MiP     mip;
 
