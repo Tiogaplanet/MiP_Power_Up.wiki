@@ -6,18 +6,18 @@ Read whether MiP has been shaken (robot abuse!).
 ### hasBeenShaken()
 ```bool hasBeenShaken()```
 #### Description
-Returns whether the MiP robot has been shaken since the previous call.
+Returns whether MiP has been shaken since the previous call.
 
 #### Parameters
 None
 
 #### Returns
-* **true** if the MiP robot has been shaken by the user since the previous call.
+* **true** if MiP has been shaken by the user since the previous call.
 * **false** otherwise.
 
 #### Example
 ```c++
-#include <mip.h>
+#include <mip_esp8266.h>
 
 MiP     mip;
 
