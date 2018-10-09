@@ -1,4 +1,4 @@
-Use these functions to initialize the MiP.
+Use these functions to initialize MiP.
 
 * [MiP()](#mip)
 * [begin()](#begin)
@@ -12,7 +12,7 @@ Use these functions to initialize the MiP.
 #### Description
 This MiP constructor is used to create an instance of a MiP object, whose name you need to provide as in the example below. Only one MiP object should be created in your sketch.
 
-You still need to call [begin()](#begin) to initialize communication with the MiP before calling any other MiP functions.
+You still need to call [begin()](#begin) to initialize communication with MiP before calling any other MiP functions.
 
 #### Parameters
 None
@@ -23,7 +23,7 @@ Nothing
 #### Example
 ```c++
 // Include the MiP library so that you can use its functions.
-#include <mip.h>
+#include <mip_esp8266.h>
 
 // Setup new MiP object.
 MiP     mip;
@@ -34,7 +34,7 @@ MiP     mip;
 ### begin()
 ```bool MiP::begin()```
 #### Description
-Initializes the MiP robot to be controlled by the Arduino instead of Bluetooth Low Energy. The LED on the chest of the MiP robot will switch from blue to green once this switch has been made. The MiP robot requires a power reset to switch out of serial mode and accept Bluetooth Low Energy connections again.
+Initializes MiP to be controlled by the ESP8266 instead of Bluetooth Low Energy. The LED on MiP's chest will switch from blue to green once communication between the ESP8266 and MiP is established.
 
 Calling another MiP function before begin() has successfully been called will typically generate an error message and your program will be halted so that you can diagnose and correct the problem.
 
@@ -44,13 +44,13 @@ Calling another MiP function before begin() has successfully been called will ty
 None
 
 #### Returns
-* **true** if the MiP robot was successfully initialized.
-* **false** if begin() failed to properly initialize the MiP robot.
+* **true** if MiP was successfully initialized.
+* **false** if begin() failed to properly initialize MiP.
 
 #### Example
 ```c++
 // Include the MiP library so that you can use its functions.
-#include <mip.h>
+#include <mip_esp8266.h>
 
 // Setup new MiP object.
 MiP     mip;
@@ -77,7 +77,7 @@ void loop() {
 ### end()
 ```void end()```
 #### Description
-Disconnects from the MiP, disables serial communication, and allows the Serial Rx/Tx pins and serialSelectPin to be used for general input/output.
+Disconnects from MiP, disables serial communication, and allows the Serial Rx/Tx pins to be used for general input/output.
 
 [isInitialized()](#isinitialized) will return false after end() has been called.
 
@@ -97,7 +97,7 @@ Nothing
 ### sleep()
 ```void sleep()```
 #### Description
-Puts the MiP to sleep. The MiP robot will need to be shut off and back on to wake it from this sleep. Calling [begin()](#begin) will not wake it.
+Puts MiP to sleep. MiP will need to be shut off and back on to wake from sleep. Calling [begin()](#begin) will not wake it.
 
 #### Parameters
 None
@@ -107,7 +107,7 @@ Nothing
 
 #### Example
 ```c++
-#include <mip.h>
+#include <mip_esp8266.h>
 
 MiP     mip;
 
@@ -153,8 +153,8 @@ Returns whether [begin()](#begin) has been called successfully yet or not.
 None
 
 #### Returns
-* **true** if the MiP robot was successfully initialized.<br>
-* **false** if begin() failed to properly initialize the MiP robot or [end()](#end) has been called since the successful begin().
+* **true** if MiP was successfully initialized.<br>
+* **false** if begin() failed to properly initialize MiP or [end()](#end) has been called since the successful begin().
 
 #### Example
 ```c++
