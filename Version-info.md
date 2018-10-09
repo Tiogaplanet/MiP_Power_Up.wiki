@@ -7,10 +7,10 @@ These functions report MiP's version numbers for hardware and software.
 ### readSoftwareVersion()
 ```void readSoftwareVersion(MiPSoftwareVersion& software)```
 #### Description
-Get the version information for the software in the MiP robot.
+Get the version information for MiP's software.
 
 #### Parameters
-* **software** is a MiPSoftwareVersion object to be filled in with the version information of the MiP robot software.
+* **software** is a MiPSoftwareVersion object to be filled in with MiP's software version information.
 ```c++
 class MiPSoftwareVersion
 {
@@ -29,7 +29,7 @@ Nothing
 
 #### Example
 ```c++
-#include <mip.h>
+#include <mip_esp8266.h>
 
 MiP     mip;
 
@@ -74,10 +74,10 @@ void loop() {
 ### readHardwareInfo()
 ```void readHardwareInfo(MiPHardwareInfo& hardware)```
 #### Description
-Get the version information for the hardware in the MiP robot.
+Get the version information for MiP's hardware.
 
 #### Parameters
-* **hardware** is a MiPHardwareInfo object to be filled in with the version information of the MiP  robot's hardware.
+* **hardware** is a MiPHardwareInfo object to be filled in with MiP's hardware version information.
 ```c++
 class MiPHardwareInfo
 {
@@ -93,7 +93,7 @@ Nothing
 
 #### Example
 ```c++
-#include <mip.h>
+#include <mip_esp8266.h>
 
 MiP     mip;
 
