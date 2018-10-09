@@ -9,12 +9,12 @@ Take control of MiP's chest LED.
 ```void writeChestLED(uint8_t red, uint8_t green, uint8_t blue, uint16_t onTime, uint16_t offTime)```<br>
 ```void writeChestLED(const MiPChestLED& chestLED)```
 #### Description
-Sets the colour and flashing period of the RGB LED in the MiP robot's chest.
+Sets the color and flashing period of the RGB LED in MiP’s chest.
 
 #### Parameters
 * **red** is the intensity of the red colour channel (0 - 255).
 * **green** is the intensity of the green colour channel (0 - 255).
-* **blue** is the intensity of the blue colour channel (0 - 255). The MiP robot actually clears the lower 2 bits of the blue colour channel to treat it as a 6-bit value.
+* **blue** is the intensity of the blue colour channel (0 - 255). MiP actually clears the lower 2 bits of the blue colour channel to treat it as a 6-bit value.
 * **onTime** is the time in milliseconds that the LED should remain on with the specified colour. This parameter can be set to a value between 0 and 5100 milliseconds.
 * **offTime** is the time in milliseconds that the LED should remain off before turning on again with the specified colour. This parameter can be set to a value between 0 and 5100 milliseconds.
 * **chestLED** is an object which contains red, green, blue, onTime, and offTime fields for setting the LED colour and flashing period.
@@ -34,12 +34,12 @@ class MiPChestLED
 Nothing
 
 #### Notes
-* The MiP only supports a granularity of 20 milliseconds for the onTime and offTime parameters.
+* MiP only supports a granularity of 20 milliseconds for the onTime and offTime parameters.
 * The ```void writeChestLED(uint8_t red, uint8_t green, uint8_t blue)``` version can only set the LED to a solid colour with no flashing.
 
 #### Example
 ```c++
-#include <mip.h>
+#include <mip_esp8266.h>
 
 MiP     mip;
 
@@ -114,7 +114,7 @@ static void printCurrentChestLEDSetting() {
 ### readChestLED()
 ```void readChestLED(MiPChestLED& chestLED)```
 #### Description
-Reads the current setting for the colour and flashing period of the RGB LED in the MiP robot's chest.
+Reads the current setting for the colour and flashing period of the RGB LED in MiP’s chest.
 
 #### Parameters
 * **chestLED** is an object which contains red, green, blue, onTime, and offTime fields to be filled in with the current LED colour and flashing period.
@@ -135,7 +135,7 @@ Nothing
 
 #### Example
 ```c++
-#include <mip.h>
+#include <mip_esp8266.h>
 
 MiP     mip;
 
