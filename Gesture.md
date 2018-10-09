@@ -11,7 +11,7 @@ These functions implement MiP's gesture mode.
 ### enableGestureMode()
 ```void enableGestureMode()```
 #### Description
-Switches the MiP robot's head mounted IR sensors into gesture detection mode. Once this mode is enabled, you can call [availableGestureEvents()](#availablegestureevents) and [readGestureEvent()](#readgestureevent) to read gesture events as the MiP detects them.
+Switches MiP's head mounted IR sensors into gesture detection mode. Once this mode is enabled, you can call [availableGestureEvents()](#availablegestureevents) and [readGestureEvent()](#readgestureevent) to read gesture events as MiP detects them.
 
 #### Parameters
 None
@@ -24,7 +24,7 @@ Nothing
 
 #### Example
 ```c++
-#include <mip.h>
+#include <mip_esp8266.h>
 
 MiP     mip;
 
@@ -84,7 +84,7 @@ void loop() {
 ### disableGestureMode()
 ```void disableGestureMode()```
 #### Description
-Switches the MiP robot's head mounted IR sensors out of gesture detection mode.
+Switches MiP's head mounted IR sensors out of gesture detection mode.
 
 #### Parameters
 None
@@ -97,7 +97,7 @@ Nothing
 
 #### Example
 ```c++
-#include <mip.h>
+#include <mip_esp8266.h>
 
 MiP     mip;
 
@@ -165,18 +165,18 @@ void loop() {
 ### isGestureModeEnabled()
 ```bool isGestureModeEnabled()```
 #### Description
-Returns whether the MiP robot's head mounted IR sensors are in gesture detection mode.
+Returns whether MiP's head mounted IR sensors are in gesture detection mode.
 
 #### Parameters
 None
 
 #### Returns
-* **true** if the MiP robot was successfully placed in gesture detection mode with a previous call to [enableGestureMode()](#enablegesturemode).
-* **false** if it is not in gesture detection mode.
+* **true** if MiP was successfully placed in gesture detection mode with a previous call to [enableGestureMode()](#enablegesturemode).
+* **false** if MiP is not in gesture detection mode.
 
 #### Example
 ```c++
-#include <mip.h>
+#include <mip_esp8266.h>
 
 MiP     mip;
 
@@ -244,7 +244,7 @@ void loop() {
 ### availableGestureEvents()
 ```uint8_t availableGestureEvents()```
 #### Description
-Returns the number of gesture detection events that the library currently has sitting in its queue, ready to be read by calling [readGestureEvent()](#readgestureevent). The MiP robot must have already been placed in gesture detection mode via a call to [enableGestureMode()](#enablegesturemode) for new gesture detection events to be added to this queue.
+Returns the number of gesture detection events that the library currently has sitting in its queue, ready to be read by calling [readGestureEvent()](#readgestureevent). MiP must have already been placed in gesture detection mode via a call to [enableGestureMode()](#enablegesturemode) for new gesture detection events to be added to this queue.
 
 #### Parameters
 None
@@ -254,13 +254,13 @@ None
 * **Non-zero** value indicates the number of readGestureEvent() calls that can be made and successfully return a valid gesture detection event.
 
 #### Notes
-* These gesture detection events will be suppressed while the MiP is executing long running commands. Shorter commands like mipContinuousDrive() do allow the MiP to make the gesture detections.
-* These gesture detection events will only be sent when the MiP is actively balancing. They will be suppressed if the MiP is laying back on its kickstand for example.
+* These gesture detection events will be suppressed while MiP is executing long running commands. Shorter commands like mipContinuousDrive() do allow MiP to make the gesture detections.
+* These gesture detection events will only be sent when MiP is actively balancing. They will be suppressed if MiP is laying back on its kickstand for example.
 * The maximum number of gesture detection events that can be queued up between calls to readGestureEvent() is 8. If this count is exceeded, the oldest events will be overwritten.
 
 #### Example
 ```c++
-#include <mip.h>
+#include <mip_esp8266.h>
 
 MiP     mip;
 
@@ -320,7 +320,7 @@ void loop() {
 ### readGestureEvent()
 ```MiPGesture readGestureEvent()```
 #### Description
-Returns a gesture detection event from the library's queue. They will be returned in the order that the MiP robot detected them. The MiP robot must have already been placed in gesture detection mode via a call to [enableGestureMode()](#enablegesturemode) for new gesture detection events to be added to this queue.
+Returns a gesture detection event from the library's queue. They will be returned in the order that MiP detected them. MiP must have already been placed in gesture detection mode via a call to [enableGestureMode()](#enablegesturemode) for new gesture detection events to be added to this queue.
 
 #### Parameters
 None
@@ -340,13 +340,13 @@ None
 
 
 #### Notes
-* These gesture detection events will be suppressed while the MiP is executing long running commands. Shorter commands like mipContinuousDrive() do allow the MiP to make the gesture detections.
-* These gesture detection events will only be sent when the MiP is actively balancing. They will be suppressed if the MiP is laying back on its kickstand for example.
+* These gesture detection events will be suppressed while MiP is executing long running commands. Shorter commands like mipContinuousDrive() do allow MiP to make the gesture detections.
+* These gesture detection events will only be sent when MiP is actively balancing. They will be suppressed if MiP is laying back on its kickstand for example.
 * The maximum number of gesture detection events that can be queued up between calls to readGestureEvent() is 8. If this count is exceeded, the oldest events will be overwritten.
 
 #### Example
 ```c++
-#include <mip.h>
+#include <mip_esp8266.h>
 
 MiP     mip;
 
