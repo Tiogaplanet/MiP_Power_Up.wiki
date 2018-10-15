@@ -227,12 +227,12 @@ These examples are organized into two sections.  The first section contains the 
 
 ### Offline examples
 Try the examples below in any order to learn how to use the API.
-* [ChestLED](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/ChestLED/ChestLED.ino): Take control of the RGB LED in the chest of the MiP.
-* [Clap](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/Clap/Clap.ino): Send descriptive messages to the Arduino IDE about each clap event deteced by the MiP robot.
-* [ContinuousDrive](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/ContinuousDrive/ContinuousDrive.ino): You want to control the motion of the MiP in real time? This is the example for you.
+* [ChestLED](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/ChestLED/ChestLED.ino): Take control of the RGB LED in MiP's chest.
+* [Clap](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/Clap/Clap.ino): Send descriptive messages to a serial monitor about each clap event MiP detects.
+* [ContinuousDrive](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/ContinuousDrive/ContinuousDrive.ino): You want to control the motion of MiP in real time? This is the example for you.
 * [DisconnectApp](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/DisconnectApp/DisconnectApp.ino): Disconnect all apps, including this sketch and any app that may be connected to Bluetooth.
-* [DistanceDrive](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/DistanceDrive/DistanceDrive.ino): Tell the MiP robot exactly how far to travel and forget about it.
-* [DriveForwardBackward](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/DriveForwardBackward/DriveForwardBackward.ino): Tell the MiP robot how long to drive forward/backward and forget about it.
+* [DistanceDrive](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/DistanceDrive/DistanceDrive.ino): Tell MiP exactly how far to travel and forget about it.
+* [DriveForwardBackward](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/DriveForwardBackward/DriveForwardBackward.ino): Tell MiP robot how long to drive forward/backward and forget about it.
 * [EnableGameMode](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/EnableGameMode/EnableGameMode.ino): Cycle through each of the game modes available.
 * [EnableMiPDetectionMode](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/EnableMiPDetectionMode/EnableMiPDetectionMode.ino): Allow your MiP to be discovered by others.
 * [FallDown](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/FallDown/FallDown.ino): Tired of standing around? Command MiP to fall flat on his face.
