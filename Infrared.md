@@ -1,12 +1,12 @@
 MiP's infrared sensors can not only detect obstructions and gestures, they can be used for interacting with other MiPs.
 
-* [enableMiPDetectionMode()](#enableMiPDetectionMode)
-* [disableMiPDetectionMode()](#disableMiPDetectionMode)
-* [isMiPDetectionModeEnabled()](#isMiPDetectionModeEnabled)
-* [readDetectedMiP()](#readDetectedMiP)
+* [enableMiPDetectionMode()](#enablemipdetectionmode)
+* [disableMiPDetectionMode()](#disablemipdetectionmode)
+* [isMiPDetectionModeEnabled()](#ismipdetectionmodeenabled)
+* [readDetectedMiP()](#readdetectedmip)
 * [availableDetectedMiPEvents()](#availabledetectedmipevents)
-* [sendIRDongleCode()](#sendIRDongleCode)
-* [readIRDongleCode()](#readIRDongleCode)
+* [sendIRDongleCode()](#sendirdonglecode)
+* [readIRDongleCode()](#readirdonglecode)
 * [availableIRCodeEvents()](#availableircodeevents)
 
 ---
