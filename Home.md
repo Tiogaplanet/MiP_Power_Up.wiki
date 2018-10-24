@@ -232,16 +232,16 @@ Try the examples below in any order to learn how to use the API.
 * [ContinuousDrive](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/ContinuousDrive/ContinuousDrive.ino): You want to control the motion of MiP in real time? This is the example for you.
 * [DisconnectApp](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/DisconnectApp/DisconnectApp.ino): Disconnect all apps, including this sketch and any app that may be connected to Bluetooth.
 * [DistanceDrive](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/DistanceDrive/DistanceDrive.ino): Tell MiP exactly how far to travel and forget about it.
-* [DriveForwardBackward](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/DriveForwardBackward/DriveForwardBackward.ino): Tell MiP robot how long to drive forward/backward and forget about it.
+* [DriveForwardBackward](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/DriveForwardBackward/DriveForwardBackward.ino): Tell MiP how long to drive forward/backward and forget about it.
 * [EnableGameMode](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/EnableGameMode/EnableGameMode.ino): Cycle through each of the game modes available.
-* [EnableMiPDetectionMode](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/EnableMiPDetectionMode/EnableMiPDetectionMode.ino): Allow your MiP to be discovered by others.
+* [EnableMiPDetectionMode](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/EnableMiPDetectionMode/EnableMiPDetectionMode.ino): Allow MiP to be discovered by others.
 * [FallDown](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/FallDown/FallDown.ino): Tired of standing around? Command MiP to fall flat on his face.
 * [Gesture](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/Gesture/Gesture.ino): Use your hand to make gestures to MiP. Send descriptive messages about each detected gesture.
 * [GestureRadarMode](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/GestureRadarMode/GestureRadarMode.ino): Want to learn more about how to enable/disable IR based gesture and radar measurements? Check out this example.
 * [GetUp](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/GetUp/GetUp.ino): If MiP falls down, learn how to have him try getting back up on his wheels.
 * [HeadLEDs](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/HeadLEDs/HeadLEDs.ino): Take control of the four individual eye LEDs in MiP's head.
 * [Odometer](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/Odometer/Odometer.ino): How far has MiP been traveling around your personal robot laboratory? This example shows you how to find out and reset its measurement.
-* [PlaySound](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/PlaySound/PlaySound.ino): Learn how to get MiP robot vocalizing under your control!
+* [PlaySound](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/PlaySound/PlaySound.ino): Learn how to get MiP vocalizing under your control!
 * [Radar](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/Radar/Radar.ino): Is there anything in front of MiP? This example sends descriptive messages when it detects changes in the obstacles around it.
 * [RawSendReceive](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/RawSendReceive/RawSendReceive.ino): You found a command in WowWee's protocol specification that isn't supported by this library? This example shows you how to experiment with these new commands.
 * [ReadWriteEeprom](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/ReadWriteEeprom/ReadWriteEeprom.ino): Read and write your own data to MiP's EEPROM. This is useful for storing data across power cycles. See also [ZeroEeprom](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/ZeroEeprom/ZeroEeprom.ino).
@@ -251,7 +251,7 @@ Try the examples below in any order to learn how to use the API.
 * [Shake](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/Shake/Shake.ino): Is someone shaking poor little MiP? This example shows you how to detect such rudeness and report it.
 * [SoftwareHardwareVersion](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/SoftwareHardwareVersion/SoftwareHardwareVersion.ino): This example shows you how to peek under the covers and see what hardware / software is running inside MiP.
 * [Status](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/Status/Status.ino): Detect changes in MiP's battery level or pose and report them.
-* [Stop](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/Stop/Stop.ino): Danger! Danger! Stop your MiP robot in its tracks before it gets itself into more trouble.
+* [Stop](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/Stop/Stop.ino): Danger! Danger! Stop MiP in his tracks before he gets itself into more trouble.
 * [TurnLeftRight](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/TurnLeftRight/TurnLeftRight.ino): Tell MiP exactly how many degrees to turn and forget about it.
 * [Volume](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/Volume/Volume.ino): MiP is too loud? Turn down the volume with this example.
 * [Weight](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/Weight/Weight.ino): Detect weight changes in what MiP is carrying and report them.
