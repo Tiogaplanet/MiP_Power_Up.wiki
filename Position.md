@@ -30,7 +30,6 @@ One of the values from the following table:
 | MIP_POSITION_ON_BACK_WITH_KICKSTAND |
 
 #### Notes
-* MiP's status updates, which include the position, may be lost if you are spending too much time sending output to a  serial monitor. See [Limitations](#limitations) section above.
 * These status updates are usually sent every 30 seconds or earlier if MiP detects a change in position.
 
 #### Example
@@ -106,7 +105,6 @@ None
 * **false** otherwise.
 
 #### Notes
-* MiP status updates, which include the position, may be lost if you are spending too much time sending output back to a serial monitor. See [Limitations](#limitations) section above.
 * These status updates are usually sent every 30 seconds or earlier if MiP detects a change in position.
 
 #### Example
@@ -182,7 +180,6 @@ None
 * **false** otherwise.
 
 #### Notes
-* MiP's status updates, which include the position, may be lost if you are spending too much time sending output back to a serial monitor. See [Limitations](#limitations) section above.
 * These status updates are usually sent every 30 seconds or earlier if MiP detects a change in position.
 
 #### Example
@@ -258,7 +255,6 @@ None
 * **false** otherwise.
 
 #### Notes
-* MiP's status updates, which include the position, may be lost if you are spending too much time sending output back to a serial monitor. See [Limitations](#limitations) section above.
 * These status updates are usually sent every 30 seconds or earlier if MiP detects a change in position.
 
 #### Example
@@ -334,7 +330,6 @@ None
 * **false** otherwise.
 
 #### Notes
-* MiP's status updates, which include the position, may be lost if you are spending too much time sending output back to a serial monitor. See [Limitations](#limitations) section above.
 * These status updates are usually sent every 30 seconds or earlier if MiP detects a change in position.
 
 #### Example
@@ -410,7 +405,6 @@ None
 * **false** otherwise.
 
 #### Notes
-* MiP's status updates, which include the position, may be lost if you are spending too much time sending output back to a serial monitor. See [Limitations](#limitations) section above.
 * These status updates are usually sent every 30 seconds or earlier if MiP detects a change in position.
 
 #### Example
@@ -486,7 +480,6 @@ None
 * **false** otherwise.
 
 #### Notes
-* MiP's status updates, which include the position, may be lost if you are spending too much time sending output back to a serial monitor. See [Limitations](#limitations) section above.
 * These status updates are usually sent every 30 seconds or earlier if MiP detects a change in position.
 
 #### Example
@@ -562,7 +555,6 @@ None
 * **false** otherwise.
 
 #### Notes
-* MiP's status updates, which include the position, may be lost if you are spending too much time sending output back to a serial monitor. See [Limitations](#limitations) section above.
 * These status updates are usually sent every 30 seconds or earlier if MiP detects a change in position.
 
 #### Example
