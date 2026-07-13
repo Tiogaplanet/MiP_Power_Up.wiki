@@ -216,7 +216,7 @@ Try the examples below in any order to learn how to use the API.
 * [TurnLeftRight](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/TurnLeftRight/TurnLeftRight.ino): Tell MiP exactly how many degrees to turn and forget about it.
 * [Volume](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/Volume/Volume.ino): MiP is too loud? Turn down the volume with this example.
 * [Weight](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/Weight/Weight.ino): Detect weight changes in what MiP is carrying and report them.
-* [ZeroEeprom](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/ZeroEeprom/ZeroEeprom.ino): Write zeroes to each available byte in EEPROM. See also [ReadWriteEeprom].(https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/ReadWriteEeprom/ReadWriteEeprom.ino).
+* [ZeroEeprom](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/ZeroEeprom/ZeroEeprom.ino): Write zeroes to each available byte in EEPROM. See also [ReadWriteEeprom](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/ReadWriteEeprom/ReadWriteEeprom.ino).
 
 ### Online examples
 These examples are designed to walk you through connecting MiP to the cloud.
