@@ -1,11 +1,9 @@
-Welcome to the MiP_ESP8266_Library wiki!
-
-Here you will find all documentation for the MiP_ESP8266_Library.  This is a guide to install the required hardware and software and describe all function calls in the API.  Function calls are organized into 17 groups identified in the table below and explained in separate pages listed to the right.  Below are links to various [examples](#examples) which demonstrate how to use each function in the library. 
+This guide describes all function calls in the application programming interface in the MiP Power Up: D1 mini library.  Function calls are organized into 17 groups identified in the table below and explained in separate pages listed to the right.  Below are links to various [examples](#examples) which demonstrate how to use each function in the library. 
 
 Table of contents
 1. [Requirements](#requirements)
 2. [Limitations](#limitations)
-3. [Connecting the hardware](#connecting-the-hardware)
+3. [Setup](#setup)
 4. [Blink](#blink)
 5. [Next steps](#next-steps)
 6. [Functions](#functions)
@@ -16,60 +14,22 @@ Table of contents
 ## Requirements
 
 ### Hardware
-* [4-pin ZH JST connector with wires](https://www.amazon.com/gp/product/B06XYNBPN5/ref=oh_aui_search_detailpage?ie=UTF8&psc=1).
-* The [Wemos D1 mini](https://wiki.wemos.cc/products:d1:d1_mini) or a compatible board.
-* Optional: The [D1 mini Pack](https://github.com/Tiogaplanet/MiP_D1-mini-Pack) unless you intend to put the D1 mini in MiP's head.
-   * 4-pin ZH JST female connector (these come with the JST wires linked above).
-   * 2x machined female headers, 8-pin.
-   * Right-angle female pin header, 2-pin.
-* An FTDI adapter.
+* The [MPU: D1 mini](https://github.com/Tiogaplanet/MPU_D1_mini).
+* An optional FTDI adapter to enable debugging over serial port.
 
-## Software
+### Software
 * [Arduino IDE](https://www.arduino.cc/en/Main/Software).
-* The esp8266 [Arduino](https://github.com/esp8266/Arduino) library.
-* [Python](https://www.python.org/) - The guide provided by esp8266 will walk you through the process of installing Python and [performing over-the-air (OTA) updates](https://github.com/esp8266/Arduino/tree/master/doc/ota_updates).
-* Your favorite telnet program.
+* The ESP8266 [Arduino](https://github.com/esp8266/Arduino) library.
+* Your favorite telnet program for reading the debugging port.
 
 ## Limitations
 MiP is a unique robot in that it must expend energy to stay upright.  This unique quality can at times make it difficult to program and debug via serial cable, especially while MiP is moving around.  Therefore, in addition to providing debugging over serial line, I have integrated JoaoLopesF's [RemoteDebug](https://github.com/JoaoLopesF/RemoteDebug) library which enables debugging over wireless telnet.  However, the debugging library in turn is limited to offering output from the Arduino `loop()` function only.  Judiciously using both serial and telnet debugging will aid in the development of your sketch.  An [example](#online-examples) is provided for debugging using telnet.
 
-## Connecting the hardware
-There are a few excellent guides available on opening MiP and tapping its UART port.  
-
-* SparkFun's [Hacking the MiP](https://learn.sparkfun.com/tutorials/hacking-the-mip---proto-pack) - No need to create a hole in MiP's body (step 6).  The D1 mini will fit entirely inside MiP's otherwise empty head once it is connected.
-* Macetech's [Quick tear-down guide](http://macetech.com/blog/node/126).
-* Adamgreen's post, [What's inside my MiP](https://github.com/adamgreen/MiP#whats-inside-my-mip).
-
-The [MiP D1 mini Pack](https://github.com/Tiogaplanet/MiP_D1-mini-Pack) makes outfitting MiP with a D1 mini a snap.  If you are going to use it, follow the directions provided to install it.  If you are going to simply pop the D1 mini into MiP's head, read on.
-
-MiP's operating voltage ranges from 4.8 volts using the [recharge kit](http://store.wowwee.com/mip-recharge-kit.html) or rechargeable AAA batteries or up to 6 volts using standard alkaline AAA batteries.  The D1 mini operates at 3.3 volts.  Fortunately, there is an [ME6211](https://datasheet.lcsc.com/szlcsc/ME6211C33M5G-N_C82942.pdf) onboard that can regulate voltage from a rated maximum of 6 volts down to the 3.3 volts the D1 mini requires.  If you are concerned that 6 volts is too high, consider placing a power resistor between MiP and the D1 mini.  I use NiMh rechargeable batteries which keep the voltage at a safe maximum of 4.8 volts.
-
-Using the 4-pin JST connector, connect MiP and the D1 mini using the following table.  Be sure to note that MiP's transmit line needs to be connected to the D1 mini's receive line and vice versa.  Connection on the D1 mini end can be made using solder or pin headers.
-
-MiP UART | D1 mini or compatible
----------|----------------------
-GND | GND
-RX | D8 (TXD2)
-TX | D7 (RXD2)
-VCC6V | 5V
-
-**Note**: _You may be wondering why we don't connect MiP to the RX and TX pins.  They are shared with the USB port which we  want to use for programming and power.  The API uses `Serial.swap()` to send commands to and receive responses from MiP using RXD2 and TXD2_.
-
-Until OTA updates are enabled, leave the D1 mini outside MiP's case to program the D1 mini using the USB port.  During development I leave an arm off and pass the JST cable through the arm hole.  Once OTA updates are enabled you can tuck the D1 mini into MiP's head and reassemble MiP, but be careful! OTA support needs to be included with every sketch you upload to MiP.  The first time you forget to include the OTA code, you'll need to open MiP again and re-program the D1 mini using its USB connector.
-
-We'll need a way to read MiP's debug output via serial port.  The D1 mini provides one full UART which we've already connected to MiP.  It also provides the transmit-only half of another UART which is intended for debugging.  We'll use it for such here and connect an FTDI adapter to read the output back to your workstation.  Consider leaving a pigtail loose through the hole you cut in the battery compartment as described in SparkFun's MiP hacking guide.  If you don't, you can still debug MiP but it will be a little more challenging.  You won't be able to observe any debug output in `setup()` and what you observe in `loop()` will be via telnet only.
-
-FTDI | D1 mini or compatible
----------|----------------------
-GND | GND
-RX | D4
-
-Now that the hardware is connected to MiP, connect the D1 mini to your development workstation using a micro USB cable.
-
-![My MiP connected to the D1 mini.](https://github.com/Tiogaplanet/Experimenting-with-the-MiP/raw/master/images/IMG_1858.JPG)
+## Setup
+Ensure the latest Arduino IDE (>2.x) is installed, along with the ESP8266 board package.  If you plan to use the hardware debug port on the MPU, install PuTTY or some other telnet-capable software.
 
 ## Blink
-We're all set to program the D1 mini.  Launch Arduino IDE, make sure the port number for the D1 mini is selected from `Tools->Port` and upload the blink sketch from Arduino IDE's examples.
+Once the MPU is installed on MiP, we're ready to program the MPU.  Launch Arduino IDE, make sure the port number for the D1 mini is selected from `Tools->Port` and upload the blink sketch from Arduino IDE's examples.
 
 ```
 void setup() {
@@ -86,7 +46,7 @@ void loop() {
 }
 ```
 
-Working?  Great!  Now we do the fun stuff.  Let's modify the blink sketch to enable Internet-connectivity.  While esp8266's guide offers a robust implementation for performing OTA, presented here is the bare minimum sketch to connect MiP to wifi.  Be sure to edit the sketch with the access point and password for the network you will connect to.  Launch the serial monitor using the COM port for the FTDI adapter that is connected to the D1 mini's debug port prior to programming it so that we can observe the results of the next sketch.
+Working?  Great!  Now we do the fun stuff.  Let's modify the blink sketch to enable Internet-connectivity.  While esp8266's guide offers a robust implementation for performing OTA, presented here is the bare minimum sketch to connect MiP to wifi.  Be sure to edit the sketch with the access point and password for the network you will connect to.  Launch the serial monitor using the COM port for the FTDI adapter that is connected to the MPU's debug port prior to programming it so that we can observe the results of the next sketch.
 
 ```
 #include <ESP8266WiFi.h> // These three headers are necessary to enable wifi
@@ -250,6 +210,7 @@ Try the examples below in any order to learn how to use the API.
 * [SRSdemo](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/SRSdemo/SRSdemo.ino): MiP made an appearance at the [Seattle Robotics Society](http://www.seattlerobotics.org) meeting on April 21st, 2018. This is a cloud-enabled modification of the original code [adamgreen](https://github.com/adamgreen) demonstrated at the meeting.
 * [Shake](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/Shake/Shake.ino): Is someone shaking poor little MiP? This example shows you how to detect such rudeness and report it.
 * [SoftwareHardwareVersion](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/SoftwareHardwareVersion/SoftwareHardwareVersion.ino): This example shows you how to peek under the covers and see what hardware / software is running inside MiP.
+* [SPIFFS](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/SPIFFS/SPIFFS.ino): Learn how to use the D1 mini's SPI flash file system (SPIFFS).  This example writes a password to a file in SPIFFS and then reads in back.  If the data that is read from the file matches what was written, MiP's chest LED will turn a violet color.
 * [Status](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/Status/Status.ino): Detect changes in MiP's battery level or pose and report them.
 * [Stop](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/Stop/Stop.ino): Danger! Danger! Stop MiP in his tracks before he gets itself into more trouble.
 * [TurnLeftRight](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/TurnLeftRight/TurnLeftRight.ino): Tell MiP exactly how many degrees to turn and forget about it.
@@ -258,16 +219,7 @@ Try the examples below in any order to learn how to use the API.
 * [ZeroEeprom](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/ZeroEeprom/ZeroEeprom.ino): Write zeroes to each available byte in EEPROM. See also [ReadWriteEeprom].(https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/ReadWriteEeprom/ReadWriteEeprom.ino).
 
 ### Online examples
-These examples are designed to walk you through connecting MiP to the cloud.  I recommend following them in order.
-1. [BareMinimumWifi](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/BareMinimumWifi/BareMinimumWifi.ino): This is the bare minimum sketch you need to get MiP connected to wifi.  There is a lot going on in this example but it's all necessary to get connected.
-2. [TelnetDebug](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/TelnetDebug/TelnetDebug.ino): Learn how to debug your wifi sketches using a serial monitor and telnet.
-3. [TimeWifi](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/TimeWifi/TimeWifi.ino): Turn MiP into a clock! After reading Network Time Protocol (NTP), MiP flashes the time, one digit at a time, using its head LEDs.
-4. [SPIFFS](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/SPIFFS/SPIFFS.ino): The last three examples showed how to connect MiP to the cloud, send debug messages to telnet and download and report the time.  Let's now take a break from the wifi stuff and learn how to use the SPI flash file system (SPIFFS).  This example writes a password to a file in SPIFFS and then reads in back.  If the data that is read from the file matches what was written, MiP's chest LED will turn a violet color.
-5. [WeatherStationWifi](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/WeatherStationWifi/WeatherStationWifi.ino): For this example and for each of the next weather station examples I've included a couple files from [ThingPulse's](https://github.com/ThingPulse) [esp8266-weather-station](https://github.com/ThingPulse/esp8266-weather-station) library to turn MiP into a weather station.  The files included from ThingPulse require [sqix78's](https://github.com/squix78) [json-streaming-parser](https://github.com/squix78/json-streaming-parser) so make sure it's installed in your Arduino IDE. 
- The ESP8266 makes use of ThingPulse's OpenWeatherMap API and sets MiP's chest LED to a color indicating the temperature and animates the eyes in conditions of rain.
-6. [WeatherStationSerialWifi](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/WeatherStationSerialWifi/WeatherStationSerialWifi.ino): In the WeatherStationWifi example above, we downloaded a lot of weather data but only used the temperature and weather description data to illuminate MiP's chest and eyes.  In this example, all downloaded weather data is written to the ESP8266's debug serial port.
-7. [WeatherStationTelnetWifi](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/WeatherStationTelnetWifi/WeatherStationTelnetWifi.ino): The above example was just a warm-up.  This example is very similar to WeatherStationSerialWifi but this time, the weather data will be written to telnet using the library's remote debugging features.  Keep your debug serial port monitor open for this one - you'll need the IP address written to the serial port to connect via telnet and view the weather data.
-8. [WeatherStationWebWifi](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/WeatherStationWebWifi/WeatherStationWebWifi.ino): Here is yet another method of viewing the weather data.  This time, the weather data is presented in HTML, viewable from your web browser.  Just use your browser to navigate to MiP's IP address to view the data.
-9. [WeatherStationFinalWifi](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/WeatherStationFinalWifi/WeatherStationFinalWifi.ino): This last weather station example brings several concepts together to present a so-called "production" version sketch to turn MiP into a full-fledged weather person.  As in some real production versions of software, the remote debugging feature is removed. Minimal diagnostic data, such as the IP address, mDNS name and MiP baud rate are written to the serial port.  The weather data, meant for the user's consumption is nicely displayed in a dynamic HTML page and accessible using either the IP address, or better yet, the mDNS name. MiP's eyes and chest can be turned on or off with a single clap and if MiP is set upright, it switches into a custom roaming mode.
-10. [GmailNotifierWifi](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/GmailNotifierWifi/GmailNotifierWifi.ino) Let's take a break from reading the weather and check e-mail instead.  This sketch checks a Gmail account once every minute.  If you receive new emails, MiP starts flashing his chest LED.  With a little modification MiP could check your inbox at other email providers too.  For the sake of simplicity this example relies on the relaxing of a couple security precautions, such as changing your Gmail settings to allow access from less secure apps and bypassing a check for the server certificate fingerprint, but it demonstrates MiP's ability to act as an email notifier.
-11. [WeatherEmailFinalWifi](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/WeatherEmailFinalWifi/WeatherEmailFinalWifi.ino) This examples brings the Gmail notification and weather together into one sketch, adding capability to MiP as your personal information assistant.
+These examples are designed to walk you through connecting MiP to the cloud.
+* [BareMinimumWifi](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/BareMinimumWifi/BareMinimumWifi.ino): This is the bare minimum sketch you need to get MiP connected to wifi.  There is a lot going on in this example but it's all necessary to get connected.
+* [TelnetDebug](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/TelnetDebug/TelnetDebug.ino): Learn how to debug your wifi sketches using a serial monitor and telnet.
+* [TimeWifi](https://github.com/Tiogaplanet/MiP_ESP8266_Library/blob/master/examples/TimeWifi/TimeWifi.ino): Turn MiP into a clock! After reading Network Time Protocol (NTP), MiP flashes the time, one digit at a time, using its head LEDs.
