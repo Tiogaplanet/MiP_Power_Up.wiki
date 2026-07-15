@@ -24,41 +24,11 @@ Nothing
 
 #### Example
 ```c++
-#include <mip_esp8266.h>
-
-MiP mip;
-
-// Load this sketch on a pair of MiPs facing each other and use a different MIP_ID_NO for each.
-#define MIP_ID_NO       0x10
-#define MIP_IR_TX_POWER 0x78
-
-void setup() {
-  bool connectResult = mip.begin();
-  if (!connectResult) {
-    Serial.println(F("Failed connecting to MiP!"));
-    return;
-  }
-
-  Serial.println(F("EnableMiPDetectionMode.ino - Enable your MiP to be discovered by another using IR."));
-
-  mip.disableMiPDetectionMode();
-  
-  if (!mip.isMiPDetectionModeEnabled()) {
-    Serial.println(F("I am not discoverable."));
-  }
-
   mip.enableMiPDetectionMode(MIP_ID_NO, MIP_IR_TX_POWER);
 
   if (mip.isMiPDetectionModeEnabled()) {
-    Serial.println(F("Now I can be discovered."));
+    Serial1.println(F("Now I can be discovered."));
   }
-}
-
-void loop() {
-  if (mip.availableDetectedMiPEvents()) {
-    Serial.print(F("I detected MiP with ID number ")); Serial.println(mip.readDetectedMiP(), HEX);
-  }
-}
 ```
 
 
@@ -77,41 +47,11 @@ Nothing
 
 #### Example
 ```c++
-#include <mip_esp8266.h>
-
-MiP mip;
-
-// Load this sketch on a pair of MiPs facing each other and use a different MIP_ID_NO for each.
-#define MIP_ID_NO       0x10
-#define MIP_IR_TX_POWER 0x78
-
-void setup() {
-  bool connectResult = mip.begin();
-  if (!connectResult) {
-    Serial.println(F("Failed connecting to MiP!"));
-    return;
-  }
-
-  Serial.println(F("EnableMiPDetectionMode.ino - Enable your MiP to be discovered by another using IR."));
-
   mip.disableMiPDetectionMode();
   
   if (!mip.isMiPDetectionModeEnabled()) {
-    Serial.println(F("I am not discoverable."));
+    Serial1.println(F("I am not discoverable."));
   }
-
-  mip.enableMiPDetectionMode(MIP_ID_NO, MIP_IR_TX_POWER);
-
-  if (mip.isMiPDetectionModeEnabled()) {
-    Serial.println(F("Now I can be discovered."));
-  }
-}
-
-void loop() {
-  if (mip.availableDetectedMiPEvents()) {
-    Serial.print(F("I detected MiP with ID number ")); Serial.println(mip.readDetectedMiP(), HEX);
-  }
-}
 ```
 
 
@@ -130,41 +70,9 @@ None
 
 #### Example
 ```c++
-#include <mip.h>
-
-MiP mip;
-
-// Load this sketch on a pair of MiPs facing each other and use a different MIP_ID_NO for each.
-#define MIP_ID_NO       0x10
-#define MIP_IR_TX_POWER 0x78
-
-void setup() {
-  bool connectResult = mip.begin();
-  if (!connectResult) {
-    Serial.println(F("Failed connecting to MiP!"));
-    return;
-  }
-
-  Serial.println(F("EnableMiPDetectionMode.ino - Enable your MiP to be discovered by another using IR."));
-
-  mip.disableMiPDetectionMode();
-  
-  if (!mip.isMiPDetectionModeEnabled()) {
-    Serial.println(F("I am not discoverable."));
-  }
-
-  mip.enableMiPDetectionMode(MIP_ID_NO, MIP_IR_TX_POWER);
-
   if (mip.isMiPDetectionModeEnabled()) {
-    Serial.println(F("Now I can be discovered."));
+    Serial1.println(F("Now I can be discovered."));
   }
-}
-
-void loop() {
-  if (mip.availableDetectedMiPEvents()) {
-    Serial.print(F("I detected MiP with ID number ")); Serial.println(mip.readDetectedMiP(), HEX);
-  }
-}
 ```
 
 
@@ -185,39 +93,9 @@ Zero is a valid identifier. Call [availableIRCodeEvents()](#availableircodeevent
 
 #### Example
 ```c++
-#include <mip_esp8266.h>
-
-MiP mip;
-
-// Load this sketch on a pair of MiPs facing each other and use a different MIP_ID_NO for each.
-#define MIP_ID_NO       0x10
-#define MIP_IR_TX_POWER 0x78
-
-void setup() {
-  bool connectResult = mip.begin();
-  if (!connectResult) {
-    Serial.println(F("Failed connecting to MiP!"));
-    return;
-  }
-
-  Serial.println(F("EnableMiPDetectionMode.ino - Enable your MiP to be discovered by another using IR."));
-
-  mip.disableMiPDetectionMode();
-  
-  if (!mip.isMiPDetectionModeEnabled()) {
-    Serial.println(F("I am not discoverable."));
-  }
-
-  mip.enableMiPDetectionMode(MIP_ID_NO, MIP_IR_TX_POWER);
-
-  if (mip.isMiPDetectionModeEnabled()) {
-    Serial.println(F("Now I can be discovered."));
-  }
-}
-
 void loop() {
   if (mip.availableDetectedMiPEvents()) {
-    Serial.print(F("I detected MiP with ID number ")); Serial.println(mip.readDetectedMiP(), HEX);
+    Serial1.print(F("I detected MiP with ID number ")); Serial1.println(mip.readDetectedMiP(), HEX);
   }
 }
 ```
@@ -238,39 +116,9 @@ None
 
 #### Example
 ```c++
-#include <mip_esp8266.h>
-
-MiP mip;
-
-// Load this sketch on a pair of MiPs facing each other and use a different MIP_ID_NO for each.
-#define MIP_ID_NO       0x10
-#define MIP_IR_TX_POWER 0x78
-
-void setup() {
-  bool connectResult = mip.begin();
-  if (!connectResult) {
-    Serial.println(F("Failed connecting to MiP!"));
-    return;
-  }
-
-  Serial.println(F("EnableMiPDetectionMode.ino - Enable your MiP to be discovered by another using IR."));
-
-  mip.disableMiPDetectionMode();
-  
-  if (!mip.isMiPDetectionModeEnabled()) {
-    Serial.println(F("I am not discoverable."));
-  }
-
-  mip.enableMiPDetectionMode(MIP_ID_NO, MIP_IR_TX_POWER);
-
-  if (mip.isMiPDetectionModeEnabled()) {
-    Serial.println(F("Now I can be discovered."));
-  }
-}
-
 void loop() {
   if (mip.availableDetectedMiPEvents()) {
-    Serial.print(F("I detected MiP with ID number ")); Serial.println(mip.readDetectedMiP(), HEX);
+    Serial1.print(F("I detected MiP with ID number ")); Serial1.println(mip.readDetectedMiP(), HEX);
   }
 }
 ```
@@ -292,25 +140,6 @@ Nothing
 
 #### Example
 ```c++
-#include <mip_esp8266.h>
-
-// Try different values for transmission power (0x01 - 0x78)
-#define MIP_IR_TX_POWER  0x78
-
-MiP  mip;
-bool connectResult;
-
-void setup() {
-  connectResult = mip.begin();
-  if (!connectResult)
-  {
-    Serial.println(F("Failed connecting to MiP!"));
-    return;
-  }
-
-  Serial.println(F("SendIRDongleCode.ino - Send code to another MiP using IR."));
-}
-
 void loop() {
   uint16_t dongleCode;
 
@@ -323,7 +152,7 @@ void loop() {
 
   sprintf(formattedOutput, "Sending 0x%04X", dongleCode);
 
-  Serial.println(formattedOutput);
+  Serial1.println(formattedOutput);
 
   mip.sendIRDongleCode(dongleCode, MIP_IR_TX_POWER);
 
@@ -348,37 +177,21 @@ None
 
 #### Example
 ```c++
-#include <mip_esp8266.h>
-
-MiP       mip;
-bool      connectResult;
-
-void setup() {
-  connectResult = mip.begin();
-  if (!connectResult)
-  {
-    Serial.println(F("Failed connecting to MiP!"));
-    return;
-  }
-
-  Serial.println(F("ReadIRDongleCode.ino - Receive code from another MiP using IR."));
-}
-
 void loop() {
   uint32_t receiveCode;
 
   if (mip.availableIRCodeEvents()) {
     receiveCode = mip.readIRDongleCode();
 
-    Serial.print(F("Received "));
-    Serial.print(((receiveCode >> 28) & 0xFF), HEX);
-    Serial.print(F(" "));
-    Serial.print(((receiveCode >> 16) & 0xFF), HEX);
-    Serial.print(F(" "));
-    Serial.print(((receiveCode >> 8) & 0xFF), HEX);
-    Serial.print(F(" "));
-    Serial.print((receiveCode & 0xFF), HEX);
-    Serial.println();
+    Serial1.print(F("Received "));
+    Serial1.print(((receiveCode >> 28) & 0xFF), HEX);
+    Serial1.print(F(" "));
+    Serial1.print(((receiveCode >> 16) & 0xFF), HEX);
+    Serial1.print(F(" "));
+    Serial1.print(((receiveCode >> 8) & 0xFF), HEX);
+    Serial1.print(F(" "));
+    Serial1.print((receiveCode & 0xFF), HEX);
+    Serial1.println();
   }
 }
 ```
@@ -399,37 +212,21 @@ None
 
 #### Example
 ```c++
-#include <mip_esp8266.h>
-
-MiP       mip;
-bool      connectResult;
-
-void setup() {
-  connectResult = mip.begin();
-  if (!connectResult)
-  {
-    Serial.println(F("Failed connecting to MiP!"));
-    return;
-  }
-
-  Serial.println(F("ReadIRDongleCode.ino - Receive code from another MiP using IR."));
-}
-
 void loop() {
   uint32_t receiveCode;
 
   if (mip.availableIRCodeEvents()) {
     receiveCode = mip.readIRDongleCode();
 
-    Serial.print(F("Received "));
-    Serial.print(((receiveCode >> 28) & 0xFF), HEX);
-    Serial.print(F(" "));
-    Serial.print(((receiveCode >> 16) & 0xFF), HEX);
-    Serial.print(F(" "));
-    Serial.print(((receiveCode >> 8) & 0xFF), HEX);
-    Serial.print(F(" "));
-    Serial.print((receiveCode & 0xFF), HEX);
-    Serial.println();
+    Serial1.print(F("Received "));
+    Serial1.print(((receiveCode >> 28) & 0xFF), HEX);
+    Serial1.print(F(" "));
+    Serial1.print(((receiveCode >> 16) & 0xFF), HEX);
+    Serial1.print(F(" "));
+    Serial1.print(((receiveCode >> 8) & 0xFF), HEX);
+    Serial1.print(F(" "));
+    Serial1.print((receiveCode & 0xFF), HEX);
+    Serial1.println();
   }
 }
 ```
