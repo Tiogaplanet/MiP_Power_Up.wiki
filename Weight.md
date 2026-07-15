@@ -19,27 +19,13 @@ A signed integer representing how much it is tilted to keep its center of mass d
 
 #### Example
 ```c++
-#include <mip_esp8266.h>
-
-MiP     mip;
-
-void setup() {
-  bool connectResult = mip.begin();
-  if (!connectResult) {
-    Serial.println(F("Failed connecting to MiP!"));
-    return;
-  }
-
-  Serial.println(F("Weight.ino - Use weight update functions."));
-}
-
 void loop() {
   static int8_t lastWeight = -128;
   int8_t currentWeight = mip.readWeight();
 
   if (currentWeight != lastWeight) {
-    Serial.print(F("Weight = "));
-      Serial.println(currentWeight);
+    Serial1.print(F("Weight = "));
+      Serial1.println(currentWeight);
     lastWeight = currentWeight;
   }
 }
