@@ -34,18 +34,18 @@ One of the values from the following table:
 
 #### Example
 ```c++
-#include <mip_esp8266.h>
+#include <MPU_D1_mini.h>
 
 MiP     mip;
 
 void setup() {
   bool connectResult = mip.begin();
   if (!connectResult) {
-    Serial.println(F("Failed connecting to MiP!"));
+    Serial1.println(F("Failed connecting to MiP!"));
     return;
   }
 
-  Serial.println(F("Status.ino - Display MiP's status as it changes."));
+  Serial1.println(F("Status.ino: Display MiP's status as it changes."));
 }
 
 void loop() {
@@ -56,33 +56,33 @@ void loop() {
   MiPPosition        currentPosition = mip.readPosition();
 
   if (currentBatteryLevel != lastBatteryLevel) {
-    Serial.print(F("Battery: "));
-      Serial.print(currentBatteryLevel);
-      Serial.println(F("V"));
+    Serial1.print(F("Battery: "));
+      Serial1.print(currentBatteryLevel);
+      Serial1.println(F("V"));
     lastBatteryLevel = currentBatteryLevel;
   }
 
   if (currentPosition != lastPosition) {
     if (mip.isOnBack()) {
-      Serial.println(F("Position: On Back"));
+      Serial1.println(F("Position: On Back"));
     }
     if (mip.isFaceDown()) {
-      Serial.println(F("Position: Face Down"));
+      Serial1.println(F("Position: Face Down"));
     }
     if (mip.isUpright()) {
-      Serial.println(F("Position: Upright"));
+      Serial1.println(F("Position: Upright"));
     }
     if (mip.isPickedUp()) {
-      Serial.println(F("Position: Picked Up"));
+      Serial1.println(F("Position: Picked Up"));
     }
     if (mip.isHandStanding()) {
-      Serial.println(F("Position: Hand Stand"));
+      Serial1.println(F("Position: Hand Stand"));
     }
     if (mip.isFaceDownOnTray()) {
-      Serial.println(F("Position: Face Down on Tray"));
+      Serial1.println(F("Position: Face Down on Tray"));
     }
     if (mip.isOnBackWithKickstand()) {
-      Serial.println(F("Position: On Back With Kickstand"));
+      Serial1.println(F("Position: On Back With Kickstand"));
     }
 
     lastPosition = currentPosition;
@@ -109,18 +109,18 @@ None
 
 #### Example
 ```c++
-#include <mip_esp8266.h>
+#include <MPU_D1_mini.h>
 
 MiP     mip;
 
 void setup() {
   bool connectResult = mip.begin();
   if (!connectResult) {
-    Serial.println(F("Failed connecting to MiP!"));
+    Serial1.println(F("Failed connecting to MiP!"));
     return;
   }
 
-  Serial.println(F("Status.ino - Display MiP status as it changes."));
+  Serial1.println(F("Status.ino: Display MiP status as it changes."));
 }
 
 void loop() {
@@ -131,33 +131,33 @@ void loop() {
   MiPPosition        currentPosition = mip.readPosition();
 
   if (currentBatteryLevel != lastBatteryLevel) {
-    Serial.print(F("Battery: "));
-      Serial.print(currentBatteryLevel);
-      Serial.println(F("V"));
+    Serial1.print(F("Battery: "));
+      Serial1.print(currentBatteryLevel);
+      Serial1.println(F("V"));
     lastBatteryLevel = currentBatteryLevel;
   }
 
   if (currentPosition != lastPosition) {
     if (mip.isOnBack()) {
-      Serial.println(F("Position: On Back"));
+      Serial1.println(F("Position: On Back"));
     }
     if (mip.isFaceDown()) {
-      Serial.println(F("Position: Face Down"));
+      Serial1.println(F("Position: Face Down"));
     }
     if (mip.isUpright()) {
-      Serial.println(F("Position: Upright"));
+      Serial1.println(F("Position: Upright"));
     }
     if (mip.isPickedUp()) {
-      Serial.println(F("Position: Picked Up"));
+      Serial1.println(F("Position: Picked Up"));
     }
     if (mip.isHandStanding()) {
-      Serial.println(F("Position: Hand Stand"));
+      Serial1.println(F("Position: Hand Stand"));
     }
     if (mip.isFaceDownOnTray()) {
-      Serial.println(F("Position: Face Down on Tray"));
+      Serial1.println(F("Position: Face Down on Tray"));
     }
     if (mip.isOnBackWithKickstand()) {
-      Serial.println(F("Position: On Back With Kickstand"));
+      Serial1.println(F("Position: On Back With Kickstand"));
     }
 
     lastPosition = currentPosition;
@@ -184,18 +184,18 @@ None
 
 #### Example
 ```c++
-#include <mip_esp8266.h>
+#include <MPU_D1_mini.h>
 
 MiP     mip;
 
 void setup() {
   bool connectResult = mip.begin();
   if (!connectResult) {
-    Serial.println(F("Failed connecting to MiP!"));
+    Serial1.println(F("Failed connecting to MiP!"));
     return;
   }
 
-  Serial.println(F("Status.ino - Display MiP status as it changes."));
+  Serial1.println(F("Status.ino: Display MiP status as it changes."));
 }
 
 void loop() {
@@ -206,33 +206,33 @@ void loop() {
   MiPPosition        currentPosition = mip.readPosition();
 
   if (currentBatteryLevel != lastBatteryLevel) {
-    Serial.print(F("Battery: "));
-      Serial.print(currentBatteryLevel);
-      Serial.println(F("V"));
+    Serial1.print(F("Battery: "));
+      Serial1.print(currentBatteryLevel);
+      Serial1.println(F("V"));
     lastBatteryLevel = currentBatteryLevel;
   }
 
   if (currentPosition != lastPosition) {
     if (mip.isOnBack()) {
-      Serial.println(F("Position: On Back"));
+      Serial1.println(F("Position: On Back"));
     }
     if (mip.isFaceDown()) {
-      Serial.println(F("Position: Face Down"));
+      Serial1.println(F("Position: Face Down"));
     }
     if (mip.isUpright()) {
-      Serial.println(F("Position: Upright"));
+      Serial1.println(F("Position: Upright"));
     }
     if (mip.isPickedUp()) {
-      Serial.println(F("Position: Picked Up"));
+      Serial1.println(F("Position: Picked Up"));
     }
     if (mip.isHandStanding()) {
-      Serial.println(F("Position: Hand Stand"));
+      Serial1.println(F("Position: Hand Stand"));
     }
     if (mip.isFaceDownOnTray()) {
-      Serial.println(F("Position: Face Down on Tray"));
+      Serial1.println(F("Position: Face Down on Tray"));
     }
     if (mip.isOnBackWithKickstand()) {
-      Serial.println(F("Position: On Back With Kickstand"));
+      Serial1.println(F("Position: On Back With Kickstand"));
     }
 
     lastPosition = currentPosition;
@@ -251,7 +251,7 @@ Is MiP currently standing upright and self-balancing?
 None
 
 #### Returns
-* **true** if MiP is currently standing up right and self-balancing.
+* **true** if MiP is currently standing upright and self-balancing.
 * **false** otherwise.
 
 #### Notes
@@ -259,18 +259,18 @@ None
 
 #### Example
 ```c++
-#include <mip_esp8266.h>
+#include <MPU_D1_mini.h>
 
 MiP     mip;
 
 void setup() {
   bool connectResult = mip.begin();
   if (!connectResult) {
-    Serial.println(F("Failed connecting to MiP!"));
+    Serial1.println(F("Failed connecting to MiP!"));
     return;
   }
 
-  Serial.println(F("Status.ino - Display MiP status as it changes."));
+  Serial1.println(F("Status.ino: Display MiP status as it changes."));
 }
 
 void loop() {
@@ -281,33 +281,33 @@ void loop() {
   MiPPosition        currentPosition = mip.readPosition();
 
   if (currentBatteryLevel != lastBatteryLevel) {
-    Serial.print(F("Battery: "));
-      Serial.print(currentBatteryLevel);
-      Serial.println(F("V"));
+    Serial1.print(F("Battery: "));
+      Serial1.print(currentBatteryLevel);
+      Serial1.println(F("V"));
     lastBatteryLevel = currentBatteryLevel;
   }
 
   if (currentPosition != lastPosition) {
     if (mip.isOnBack()) {
-      Serial.println(F("Position: On Back"));
+      Serial1.println(F("Position: On Back"));
     }
     if (mip.isFaceDown()) {
-      Serial.println(F("Position: Face Down"));
+      Serial1.println(F("Position: Face Down"));
     }
     if (mip.isUpright()) {
-      Serial.println(F("Position: Upright"));
+      Serial1.println(F("Position: Upright"));
     }
     if (mip.isPickedUp()) {
-      Serial.println(F("Position: Picked Up"));
+      Serial1.println(F("Position: Picked Up"));
     }
     if (mip.isHandStanding()) {
-      Serial.println(F("Position: Hand Stand"));
+      Serial1.println(F("Position: Hand Stand"));
     }
     if (mip.isFaceDownOnTray()) {
-      Serial.println(F("Position: Face Down on Tray"));
+      Serial1.println(F("Position: Face Down on Tray"));
     }
     if (mip.isOnBackWithKickstand()) {
-      Serial.println(F("Position: On Back With Kickstand"));
+      Serial1.println(F("Position: On Back With Kickstand"));
     }
 
     lastPosition = currentPosition;
@@ -334,18 +334,18 @@ None
 
 #### Example
 ```c++
-#include <mip_esp8266.h>
+#include <MPU_D1_mini.h>
 
 MiP     mip;
 
 void setup() {
   bool connectResult = mip.begin();
   if (!connectResult) {
-    Serial.println(F("Failed connecting to MiP!"));
+    Serial1.println(F("Failed connecting to MiP!"));
     return;
   }
 
-  Serial.println(F("Status.ino - Display MiP status as it changes."));
+  Serial1.println(F("Status.ino: Display MiP status as it changes."));
 }
 
 void loop() {
@@ -356,33 +356,33 @@ void loop() {
   MiPPosition        currentPosition = mip.readPosition();
 
   if (currentBatteryLevel != lastBatteryLevel) {
-    Serial.print(F("Battery: "));
-      Serial.print(currentBatteryLevel);
-      Serial.println(F("V"));
+    Serial1.print(F("Battery: "));
+      Serial1.print(currentBatteryLevel);
+      Serial1.println(F("V"));
     lastBatteryLevel = currentBatteryLevel;
   }
 
   if (currentPosition != lastPosition) {
     if (mip.isOnBack()) {
-      Serial.println(F("Position: On Back"));
+      Serial1.println(F("Position: On Back"));
     }
     if (mip.isFaceDown()) {
-      Serial.println(F("Position: Face Down"));
+      Serial1.println(F("Position: Face Down"));
     }
     if (mip.isUpright()) {
-      Serial.println(F("Position: Upright"));
+      Serial1.println(F("Position: Upright"));
     }
     if (mip.isPickedUp()) {
-      Serial.println(F("Position: Picked Up"));
+      Serial1.println(F("Position: Picked Up"));
     }
     if (mip.isHandStanding()) {
-      Serial.println(F("Position: Hand Stand"));
+      Serial1.println(F("Position: Hand Stand"));
     }
     if (mip.isFaceDownOnTray()) {
-      Serial.println(F("Position: Face Down on Tray"));
+      Serial1.println(F("Position: Face Down on Tray"));
     }
     if (mip.isOnBackWithKickstand()) {
-      Serial.println(F("Position: On Back With Kickstand"));
+      Serial1.println(F("Position: On Back With Kickstand"));
     }
 
     lastPosition = currentPosition;
@@ -395,13 +395,13 @@ void loop() {
 ### isHandStanding()
 ```bool  isHandStanding()```
 #### Description
-Is MiP currently in a hand stand pose?
+Is MiP currently in a handstand pose?
 
 #### Parameters
 None
 
 #### Returns
-* **true** if MiP is currently in a hand stand pose.
+* **true** if MiP is currently in a handstand pose.
 * **false** otherwise.
 
 #### Notes
@@ -409,18 +409,18 @@ None
 
 #### Example
 ```c++
-#include <mip_esp8266.h>
+#include <MPU_D1_mini.h>
 
 MiP     mip;
 
 void setup() {
   bool connectResult = mip.begin();
   if (!connectResult) {
-    Serial.println(F("Failed connecting to MiP!"));
+    Serial1.println(F("Failed connecting to MiP!"));
     return;
   }
 
-  Serial.println(F("Status.ino - Display MiP status as it changes."));
+  Serial1.println(F("Status.ino: Display MiP status as it changes."));
 }
 
 void loop() {
@@ -431,33 +431,33 @@ void loop() {
   MiPPosition        currentPosition = mip.readPosition();
 
   if (currentBatteryLevel != lastBatteryLevel) {
-    Serial.print(F("Battery: "));
-      Serial.print(currentBatteryLevel);
-      Serial.println(F("V"));
+    Serial1.print(F("Battery: "));
+      Serial1.print(currentBatteryLevel);
+      Serial1.println(F("V"));
     lastBatteryLevel = currentBatteryLevel;
   }
 
   if (currentPosition != lastPosition) {
     if (mip.isOnBack()) {
-      Serial.println(F("Position: On Back"));
+      Serial1.println(F("Position: On Back"));
     }
     if (mip.isFaceDown()) {
-      Serial.println(F("Position: Face Down"));
+      Serial1.println(F("Position: Face Down"));
     }
     if (mip.isUpright()) {
-      Serial.println(F("Position: Upright"));
+      Serial1.println(F("Position: Upright"));
     }
     if (mip.isPickedUp()) {
-      Serial.println(F("Position: Picked Up"));
+      Serial1.println(F("Position: Picked Up"));
     }
     if (mip.isHandStanding()) {
-      Serial.println(F("Position: Hand Stand"));
+      Serial1.println(F("Position: Hand Stand"));
     }
     if (mip.isFaceDownOnTray()) {
-      Serial.println(F("Position: Face Down on Tray"));
+      Serial1.println(F("Position: Face Down on Tray"));
     }
     if (mip.isOnBackWithKickstand()) {
-      Serial.println(F("Position: On Back With Kickstand"));
+      Serial1.println(F("Position: On Back With Kickstand"));
     }
 
     lastPosition = currentPosition;
@@ -484,18 +484,18 @@ None
 
 #### Example
 ```c++
-#include <mip_esp8266.h>
+#include <MPU_D1_mini.h>
 
 MiP     mip;
 
 void setup() {
   bool connectResult = mip.begin();
   if (!connectResult) {
-    Serial.println(F("Failed connecting to MiP!"));
+    Serial1.println(F("Failed connecting to MiP!"));
     return;
   }
 
-  Serial.println(F("Status.ino - Display MiP status as it changes."));
+  Serial1.println(F("Status.ino: Display MiP status as it changes."));
 }
 
 void loop() {
@@ -506,33 +506,33 @@ void loop() {
   MiPPosition        currentPosition = mip.readPosition();
 
   if (currentBatteryLevel != lastBatteryLevel) {
-    Serial.print(F("Battery: "));
-      Serial.print(currentBatteryLevel);
-      Serial.println(F("V"));
+    Serial1.print(F("Battery: "));
+      Serial1.print(currentBatteryLevel);
+      Serial1.println(F("V"));
     lastBatteryLevel = currentBatteryLevel;
   }
 
   if (currentPosition != lastPosition) {
     if (mip.isOnBack()) {
-      Serial.println(F("Position: On Back"));
+      Serial1.println(F("Position: On Back"));
     }
     if (mip.isFaceDown()) {
-      Serial.println(F("Position: Face Down"));
+      Serial1.println(F("Position: Face Down"));
     }
     if (mip.isUpright()) {
-      Serial.println(F("Position: Upright"));
+      Serial1.println(F("Position: Upright"));
     }
     if (mip.isPickedUp()) {
-      Serial.println(F("Position: Picked Up"));
+      Serial1.println(F("Position: Picked Up"));
     }
     if (mip.isHandStanding()) {
-      Serial.println(F("Position: Hand Stand"));
+      Serial1.println(F("Position: Hand Stand"));
     }
     if (mip.isFaceDownOnTray()) {
-      Serial.println(F("Position: Face Down on Tray"));
+      Serial1.println(F("Position: Face Down on Tray"));
     }
     if (mip.isOnBackWithKickstand()) {
-      Serial.println(F("Position: On Back With Kickstand"));
+      Serial1.println(F("Position: On Back With Kickstand"));
     }
 
     lastPosition = currentPosition;
@@ -545,13 +545,13 @@ void loop() {
 ### isOnBackWithKickstand()
 ```bool  isOnBackWithKickstand()```
 #### Description
-Is MiP currently laying back on its kickstand?
+Is MiP currently lying back on its kickstand?
 
 #### Parameters
 None
 
 #### Returns
-* **true** if MiP is currently laying back on its kickstand.
+* **true** if MiP is currently lying back on its kickstand.
 * **false** otherwise.
 
 #### Notes
@@ -559,18 +559,18 @@ None
 
 #### Example
 ```c++
-#include <mip_esp8266.h>
+#include <MPU_D1_mini.h>
 
 MiP     mip;
 
 void setup() {
   bool connectResult = mip.begin();
   if (!connectResult) {
-    Serial.println(F("Failed connecting to MiP!"));
+    Serial1.println(F("Failed connecting to MiP!"));
     return;
   }
 
-  Serial.println(F("Status.ino - Display MiP status as it changes."));
+  Serial1.println(F("Status.ino: Display MiP status as it changes."));
 }
 
 void loop() {
@@ -581,33 +581,33 @@ void loop() {
   MiPPosition        currentPosition = mip.readPosition();
 
   if (currentBatteryLevel != lastBatteryLevel) {
-    Serial.print(F("Battery: "));
-      Serial.print(currentBatteryLevel);
-      Serial.println(F("V"));
+    Serial1.print(F("Battery: "));
+      Serial1.print(currentBatteryLevel);
+      Serial1.println(F("V"));
     lastBatteryLevel = currentBatteryLevel;
   }
 
   if (currentPosition != lastPosition) {
     if (mip.isOnBack()) {
-      Serial.println(F("Position: On Back"));
+      Serial1.println(F("Position: On Back"));
     }
     if (mip.isFaceDown()) {
-      Serial.println(F("Position: Face Down"));
+      Serial1.println(F("Position: Face Down"));
     }
     if (mip.isUpright()) {
-      Serial.println(F("Position: Upright"));
+      Serial1.println(F("Position: Upright"));
     }
     if (mip.isPickedUp()) {
-      Serial.println(F("Position: Picked Up"));
+      Serial1.println(F("Position: Picked Up"));
     }
     if (mip.isHandStanding()) {
-      Serial.println(F("Position: Hand Stand"));
+      Serial1.println(F("Position: Hand Stand"));
     }
     if (mip.isFaceDownOnTray()) {
-      Serial.println(F("Position: Face Down on Tray"));
+      Serial1.println(F("Position: Face Down on Tray"));
     }
     if (mip.isOnBackWithKickstand()) {
-      Serial.println(F("Position: On Back With Kickstand"));
+      Serial1.println(F("Position: On Back With Kickstand"));
     }
 
     lastPosition = currentPosition;
