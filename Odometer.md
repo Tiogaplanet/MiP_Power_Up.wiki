@@ -13,40 +13,18 @@ Read the current MiP odometer tally.
 None
 
 #### Returns
-The distance travelled (in centimeters) since the last reset.
+The distance traveled (in centimeters) since the last reset.
 
 #### Notes
-* MiP's odometer is similar to that in a car.  It maintains the total tally of the distance travelled, even across power cycles.
+* MiP's odometer is similar to that in a car.  It maintains the total tally of the distance traveled, even across power cycles.
 * The [resetDistanceTravelled()](#resetdistancetravelled) function can be used to reset the odometer.
 
 #### Example
 ```c++
-#include <mip_esp8266.h>
-
-MiP     mip;
-
-void setup() {
-  bool connectResult = mip.begin();
-  if (!connectResult) {
-    Serial.println(F("Failed connecting to MiP!"));
-    return;
-  }
-
-  Serial.println(F("Odometer.ino - Read out current odometer reading and reset."));
-
   float cm = mip.readDistanceTravelled();
-  Serial.print(F("MiP has travelled "));
-    Serial.print(cm);
-    Serial.println(F(" cm since the last reset."));
-
-  mip.resetDistanceTravelled();
-
-  Serial.println();
-  Serial.println(F("Sample done."));
-}
-
-void loop() {
-}
+  Serial1.print(F("MiP has travelled "));
+    Serial1.print(cm);
+    Serial1.println(F(" cm since the last reset."));
 ```
 
 
@@ -68,30 +46,10 @@ Nothing
 
 #### Example
 ```c++
-#include <mip_esp8266.h>
-
-MiP     mip;
-
-void setup() {
-  bool connectResult = mip.begin();
-  if (!connectResult) {
-    Serial.println(F("Failed connecting to MiP!"));
-    return;
-  }
-
-  Serial.println(F("Odometer.ino - Read out current odometer reading and reset."));
-
   float cm = mip.readDistanceTravelled();
-  Serial.print(F("MiP has travelled "));
-    Serial.print(cm);
-    Serial.println(F(" cm since the last reset."));
+  Serial1.print(F("MiP has traveled "));
+    Serial1.print(cm);
+    Serial1.println(F(" cm since the last reset."));
 
   mip.resetDistanceTravelled();
-
-  Serial.println();
-  Serial.println(F("Sample done."));
-}
-
-void loop() {
-}
 ```
