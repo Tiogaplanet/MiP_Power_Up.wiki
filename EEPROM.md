@@ -18,45 +18,12 @@ Nothing
 
 #### Example
 ```c++
-#include <mip_esp8266.h>
+  Serial1.print(F(" Original password: "));
+  Serial1.printf("0x%02X\n\r", secretPassword); 
 
-MiP           mip;
-
-// Use an offset between 0x00 and 0x0F.
-const uint8_t eepromAddressOffset = 0x00;
-
-// Try different hex values here to see them stored and
-// recovered from EEPROM.
-uint8_t       secretPassword = 0x0D;
-
-void setup() {
-  // First need to initialize the serial connection with MiP.
-  bool connectResult = mip.begin();
-  if (!connectResult) {
-    Serial.println(F("Failed connecting to MiP!"));
-    return;
-  }
-
-  Serial.println(F("ReadWriteEeprom.ino - Writes data to EEPROM and reads it back."));
-
-  Serial.print(F("Original password: "));
-  Serial.println(secretPassword, HEX);
-
-  // Power-off MiP, comment out this line, recompile and load to the ProMini-Pack to see EEPROM
+  // Power-off the MiP, comment out this line, recompile and load to the MPU: D1 mini to see EEPROM
   // data preserved across power cycles.
   mip.setUserData(eepromAddressOffset, secretPassword);
-
-  // "Scramble" the secret password.
-  secretPassword = 0xFF;
-  Serial.print(F("Scrambled password: "));
-  Serial.println(secretPassword, HEX);
-
-  Serial.print(F("Recovered password: "));
-  Serial.print(mip.getUserData(eepromAddressOffset), HEX);
-}
-
-void loop() {
-}
 ```
 
 
@@ -75,43 +42,6 @@ Reads one byte of user data from the address offset specified.  Valid addresses 
 
 #### Example
 ```c++
-#include <mip_esp8266.h>
-
-MiP           mip;
-
-// Use an offset between 0x00 and 0x0F.
-const uint8_t eepromAddressOffset = 0x00;
-
-// Try different hex values here to see them stored and
-// recovered from EEPROM.
-uint8_t       secretPassword = 0x0D;
-
-void setup() {
-  // First need to initialize the serial connection with MiP.
-  bool connectResult = mip.begin();
-  if (!connectResult) {
-    Serial.println(F("Failed connecting to MiP!"));
-    return;
-  }
-
-  Serial.println(F("ReadWriteEeprom.ino - Writes data to EEPROM and reads it back."));
-
-  Serial.print(F("Original password: "));
-  Serial.println(secretPassword, HEX);
-
-  // Power-off MiP, comment out this line, recompile and load to the ProMini-Pack to see EEPROM
-  // data preserved across power cycles.
-  mip.setUserData(eepromAddressOffset, secretPassword);
-
-  // "Scramble" the secret password.
-  secretPassword = 0xFF;
-  Serial.print(F("Scrambled password: "));
-  Serial.println(secretPassword, HEX);
-
-  Serial.print(F("Recovered password: "));
-  Serial.print(mip.getUserData(eepromAddressOffset), HEX);
-}
-
-void loop() {
-}
+  Serial1.print(F(" Recovered password: "));
+  Serial1.printf("0x%02X\n\r", mip.getUserData(eepromAddressOffset));
 ```
