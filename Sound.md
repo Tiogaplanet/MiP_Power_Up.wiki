@@ -11,7 +11,7 @@ Access MiP's library of sounds.
 ### playSound()
 ```void playSound(MiPSoundIndex sound, MiPVolume volume = MIP_VOLUME_DEFAULT)```
 #### Description
-Start playing a single sound immediately. You can use the [beginSoundList()](#beginsoundlist), [addEntryToSoundList()](#addentrytosoundlist), and [playSoundList()](#playsoundlist) functions instead if you want to queue up multiple sounds instead.
+Start playing a single sound immediately. You can use the [beginSoundList()](#beginsoundlist), [addEntryToSoundList()](#addentrytosoundlist), and [playSoundList()](#playsoundlist) functions instead if you want to queue up multiple sounds.
 
 #### Parameters
 * **sound** is used to specify the index of the sound to be played. The MiPSoundIndex enumeration is described below.
@@ -131,24 +131,24 @@ Nothing
 
 #### Example
 ```c++
-#include <mip_esp8266.h>
+#include <MPU_D1_mini.h>
 
 MiP     mip;
 
 void setup() {
   bool connectResult = mip.begin();
   if (!connectResult) {
-    Serial.println(F("Failed connecting to MiP!"));
+    Serial1.println(F("Failed connecting to MiP!"));
     return;
   }
 
-  Serial.println(F("PlaySound.ino - Play a few sounds."));
+  Serial1.println(F("PlaySound.ino - Play a few sounds."));
 
   // Play a single sound.
   mip.playSound(MIP_SOUND_ACTION_DRINKING, MIP_VOLUME_4);
   delay(3000);
 
-  // Play 2 sounds with 1 second delay between them, repeating them a second time.
+  // Play 2 sounds with a 1-second delay between them, repeating them a second time.
   // Play the first at a lower volume than the second.
   mip.beginSoundList();
   mip.addEntryToSoundList(MIP_SOUND_ACTION_EATING, 1000, MIP_VOLUME_4);
@@ -159,8 +159,8 @@ void setup() {
   delay(10000);
   mip.playSoundList();
 
-  Serial.println();
-  Serial.println(F("Sample done."));
+  Serial1.println();
+  Serial1.println(F("Sample done."));
 }
 
 void loop() {
@@ -182,24 +182,24 @@ Nothing
 
 #### Example
 ```c++
-#include <mip_esp8266.h>
+#include <MPU_D1_mini.h>
 
 MiP     mip;
 
 void setup() {
   bool connectResult = mip.begin();
   if (!connectResult) {
-    Serial.println(F("Failed connecting to MiP!"));
+    Serial1.println(F("Failed connecting to MiP!"));
     return;
   }
 
-  Serial.println(F("PlaySound.ino - Play a few sounds."));
+  Serial1.println(F("PlaySound.ino: Play a few sounds."));
 
   // Play a single sound.
   mip.playSound(MIP_SOUND_ACTION_DRINKING, MIP_VOLUME_4);
   delay(3000);
 
-  // Play 2 sounds with 1 second delay between them, repeating them a second time.
+  // Play 2 sounds with a 1-second delay between them, repeating them a second time.
   // Play the first at a lower volume than the second.
   mip.beginSoundList();
   mip.addEntryToSoundList(MIP_SOUND_ACTION_EATING, 1000, MIP_VOLUME_4);
@@ -210,8 +210,8 @@ void setup() {
   delay(10000);
   mip.playSoundList();
 
-  Serial.println();
-  Serial.println(F("Sample done."));
+  Serial1.println();
+  Serial1.println(F("Sample done."));
 }
 
 void loop() {
@@ -225,7 +225,7 @@ void loop() {
 ```void addEntryToSoundList(MiPSoundIndex sound, uint16_t delay)```<br>
 ```void addEntryToSoundList(MiPSoundIndex sound, uint16_t delay, MiPVolume volume)```<br>
 #### Description
-Adds a sound or volume update entry to the sound list. Before calling addEntryToSoundList(), you must first call [beginSoundList()](#beginsoundlist) and the sounds won't start playing until you call [playSoundList()](#playsoundlist). You can add a maximum of 8 entries to the sound list. Changing the volume levels will use up additional entries so you may actually get less than 8 sounds in the list.
+Adds a sound or volume update entry to the sound list. Before calling addEntryToSoundList(), you must first call [beginSoundList()](#beginsoundlist), and the sounds won't start playing until you call [playSoundList()](#playsoundlist). You can add up to 8 entries to the sound list. Changing the volume levels will consume additional entries, so you may end up with fewer than 8 sounds in the list.
 
 #### Parameters
 * **sound** is used to specify the index of the sound to be played for this entry. The MiPSoundIndex enumeration is described below.
@@ -346,24 +346,24 @@ Nothing
 
 #### Example
 ```c++
-#include <mip_esp8266.h>
+#include <MPU_D1_mini.h>
 
 MiP     mip;
 
 void setup() {
   bool connectResult = mip.begin();
   if (!connectResult) {
-    Serial.println(F("Failed connecting to MiP!"));
+    Serial1.println(F("Failed connecting to MiP!"));
     return;
   }
 
-  Serial.println(F("PlaySound.ino - Play a few sounds."));
+  Serial1.println(F("PlaySound.ino - Play a few sounds."));
 
   // Play a single sound.
   mip.playSound(MIP_SOUND_ACTION_DRINKING, MIP_VOLUME_4);
   delay(3000);
 
-  // Play 2 sounds with 1 second delay between them, repeating them a second time.
+  // Play 2 sounds with a 1-second delay between them, repeating them a second time.
   // Play the first at a lower volume than the second.
   mip.beginSoundList();
   mip.addEntryToSoundList(MIP_SOUND_ACTION_EATING, 1000, MIP_VOLUME_4);
@@ -374,8 +374,8 @@ void setup() {
   delay(10000);
   mip.playSoundList();
 
-  Serial.println();
-  Serial.println(F("Sample done."));
+  Serial1.println();
+  Serial1.println(F("Sample done."));
 }
 
 void loop() {
@@ -390,31 +390,31 @@ void loop() {
 Starts playing the entries found in the sound list. Before you call playSoundList(), the sound list must have been initialized and populated with calls to [beginSoundList()](#beginsoundlist) and [addEntryToSoundList()](#addentrytosoundlist).
 
 #### Parameters
-* **repeatCount** is an optional parameter which specifies the number of times that the entries in the sound list should be repeated (0 - 255). A value of 0 means that the sound list will play once and then stop whereas a value of 1 means that it would play the sequence a total of 2 times. The default value for this parameter is 0 additional repeats.
+* **repeatCount** is an optional parameter which specifies the number of times that the entries in the sound list should be repeated (0 - 255). A value of 0 means that the sound list will play once and then stop, whereas a value of 1 means that it will play the sequence a total of 2 times. The default value for this parameter is 0 additional repeats.
 
 #### Returns
 Nothing
 
 #### Example
 ```c++
-#include <mip_esp8266.h>
+#include <MPU_D1_mini.h>
 
 MiP     mip;
 
 void setup() {
   bool connectResult = mip.begin();
   if (!connectResult) {
-    Serial.println(F("Failed connecting to MiP!"));
+    Serial1.println(F("Failed connecting to MiP!"));
     return;
   }
 
-  Serial.println(F("PlaySound.ino - Play a few sounds."));
+  Serial1.println(F("PlaySound.ino: Play a few sounds."));
 
   // Play a single sound.
   mip.playSound(MIP_SOUND_ACTION_DRINKING, MIP_VOLUME_4);
   delay(3000);
 
-  // Play 2 sounds with 1 second delay between them, repeating them a second time.
+  // Play 2 sounds with a 1-second delay between them, repeating them a second time.
   // Play the first at a lower volume than the second.
   mip.beginSoundList();
   mip.addEntryToSoundList(MIP_SOUND_ACTION_EATING, 1000, MIP_VOLUME_4);
@@ -425,8 +425,8 @@ void setup() {
   delay(10000);
   mip.playSoundList();
 
-  Serial.println();
-  Serial.println(F("Sample done."));
+  Serial1.println();
+  Serial1.println(F("Sample done."));
 }
 
 void loop() {
@@ -441,35 +441,35 @@ void loop() {
 Set MiP's volume level.
 
 #### Parameters
-* **volume** is the new volume level (0 - 7).  A level of 0 turns off the sound and 7 is the loudest setting.
+* **volume** is the new volume level (0-7).  A level of 0 turns off the sound, and 7 is the loudest setting.
 
 #### Returns
 Nothing
 
 #### Example
 ```c++
-#include <mip_esp8266.h>
+#include <MPU_D1_mini.h>
 
 MiP     mip;
 
 void setup() {
   bool connectResult = mip.begin();
   if (!connectResult) {
-    Serial.println(F("Failed connecting to MiP!"));
+    Serial1.println(F("Failed connecting to MiP!"));
     return;
   }
 
-  Serial.println(F("Volume.ino - Use read/writeVolume(). Set volume level to 1 and read out afterwards."));
+  Serial1.println(F("Volume.ino - Use read/writeVolume(). Set volume level to 1 and read out afterward."));
 
   mip.writeVolume(MIP_VOLUME_1);
 
   uint8_t volume = mip.readVolume();
 
-  Serial.print(F("Volume = "));
-    Serial.println(volume);
+  Serial1.print(F("Volume = "));
+    Serial1.println(volume);
 
-  Serial.println();
-  Serial.println(F("Sample done."));
+  Serial1.println();
+  Serial1.println(F("Sample done."));
 }
 
 void loop() {
@@ -486,32 +486,32 @@ Read MiP's current volume level setting.
 None
 
 #### Returns
-The current volume level (0 - 7).  A level of 0 means the sound is off and 7 is the loudest setting.
+The current volume level (0-7).  A level of 0 means the sound is off, and 7 is the loudest setting.
 
 #### Example
 ```c++
-#include <mip_esp8266.h>
+#include <MPU_D1_mini.h>
 
 MiP     mip;
 
 void setup() {
   bool connectResult = mip.begin();
   if (!connectResult) {
-    Serial.println(F("Failed connecting to MiP!"));
+    Serial1.println(F("Failed connecting to MiP!"));
     return;
   }
 
-  Serial.println(F("Volume.ino - Use read/writeVolume(). Set volume level to 1 and read out afterwards."));
+  Serial1.println(F("Volume.ino - Use read/writeVolume(). Set volume level to 1 and read out afterward."));
 
   mip.writeVolume(MIP_VOLUME_1);
 
   uint8_t volume = mip.readVolume();
 
-  Serial.print(F("Volume = "));
-    Serial.println(volume);
+  Serial1.print(F("Volume = "));
+    Serial1.println(volume);
 
-  Serial.println();
-  Serial.println(F("Sample done."));
+  Serial1.println();
+  Serial1.println(F("Sample done."));
 }
 
 void loop() {
