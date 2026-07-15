@@ -23,7 +23,7 @@ Nothing
 #### Example
 ```c++
 // Include the MiP library so that you can use its functions.
-#include <mip_esp8266.h>
+#include <MPU_D1_mini.h>
 
 // Setup new MiP object.
 MiP     mip;
@@ -50,7 +50,7 @@ None
 #### Example
 ```c++
 // Include the MiP library so that you can use its functions.
-#include <mip_esp8266.h>
+#include <MPU_D1_mini.h>
 
 // Setup new MiP object.
 MiP     mip;
@@ -60,15 +60,9 @@ void setup() {
   // Returns false if it fails to initialize the MiP robot.
   bool connectResult = mip.begin();
   if (!connectResult) {
-    Serial.println(F("Failed connecting to MiP!"));
+    Serial1.println(F("Failed connecting to MiP!"));
     return;
   }
-
-  // ...
-}
-
-void loop() {
-  // ...
 }
 ```
 
@@ -107,39 +101,8 @@ Nothing
 
 #### Example
 ```c++
-#include <mip_esp8266.h>
-
-MiP     mip;
-
-void setup() {
-  bool connectResult = mip.begin();
-  if (!connectResult) {
-    Serial.println(F("Failed connecting to MiP!"));
-    return;
-  }
-
-  Serial.println(F("Sleep.ino - Shows begin()/end()/sleep() functionality."));
-  Serial.println(F("Chest LED should be green to indicate UART connection."));
-
-  delay(5000);
-  Serial.println(F("Disconnecting from MiP. Chest LED should revert to blue."));
-  mip.end();
-
-  delay(5000);
-  Serial.println(F("Attempting to reconnect to MiP. Chest LED should turn green again."));
-  connectResult = mip.begin();
-  if (!connectResult) {
-    Serial.println(F("Failed reconnecting to MiP!"));
-    return;
-  }
-
-  delay(5000);
-  Serial.println(F("Putting MiP to sleep. Will require power cycle before it will accept UART connections again."));
+  Serial1.println(F("Putting MiP to sleep. Will require power cycle before it will accept UART connections again."));
   mip.sleep();
-}
-
-void loop() {
-}
 ```
 
 
