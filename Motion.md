@@ -32,18 +32,18 @@ Nothing
 
 #### Example
 ```c++
-#include <mip_esp8266.h>
+#include <MPU_D1_mini.h>
 
 MiP     mip;
 
 void setup() {
   bool connectResult = mip.begin();
   if (!connectResult) {
-    Serial.println(F("Failed connecting to MiP!"));
+    Serial1.println(F("Failed connecting to MiP!"));
     return;
   }
 
-  Serial.println(F("ContinuousDrive.ino - Use continuousDrive() function. Drive forward with right turn and then backward with left turn."));
+  Serial1.println(F("ContinuousDrive.ino: Use continuousDrive() function. Drive forward with right turn and then backward with left turn."));
 }
 
 void loop()
@@ -73,7 +73,7 @@ void loop()
         mip.continuousDrive(-16, -8);
       } else {
         Serial.println();
-        Serial.println(F("Sample done."));
+        Serial1.println(F("Sample done."));
         state = DONE;
       }
       break;
@@ -106,18 +106,18 @@ Nothing
 
 #### Example
 ```c++
-#include <mip_esp8266.h>
+#include <MPU_D1_mini.h>
 
 MiP     mip;
 
 void setup() {
   bool connectResult = mip.begin();
   if (!connectResult) {
-    Serial.println(F("Failed connecting to MiP!"));
+    Serial1.println(F("Failed connecting to MiP!"));
     return;
   }
 
-  Serial.println(F("DistanceDrive.ino - Use distanceDrive function. Drive forward, turn 360 degrees in each direction and backward."));
+  Serial.println(F("DistanceDrive.ino: Use distanceDrive function. Drive forward, turn 360 degrees in each direction and backward."));
 
   // Queue up multiple commands to run in sequence.
   mip.distanceDrive(MIP_DRIVE_FORWARD, 30, MIP_TURN_RIGHT, 0);
@@ -125,8 +125,8 @@ void setup() {
   mip.distanceDrive(MIP_DRIVE_FORWARD, 0, MIP_TURN_RIGHT, 360);
   mip.distanceDrive(MIP_DRIVE_BACKWARD, 30, MIP_TURN_RIGHT, 0);
 
-  Serial.println();
-  Serial.println(F("Sample done."));
+  Serial1.println();
+  Serial1.println(F("Sample done."));
 }
 
 void loop() {
@@ -149,26 +149,26 @@ Nothing
 
 #### Example
 ```c++
-#include <mip_esp8266.h>
+#include <MPU_D1_mini.h>
 
 MiP     mip;
 
 void setup() {
   bool connectResult = mip.begin();
   if (!connectResult) {
-    Serial.println(F("Failed connecting to MiP!"));
+    Serial1.println(F("Failed connecting to MiP!"));
     return;
   }
 
-  Serial.println(F("TurnLeftRight.ino - Use turnLeft & turnRight() functions. Turn 180 degrees to left and then 180 degrees to right."));
+  Serial1.println(F("TurnLeftRight.ino: Use turnLeft & turnRight() functions. Turn 180 degrees to left and then 180 degrees to right."));
 
   mip.turnLeft(180, 12);
   delay(2000);
   mip.turnRight(180, 12);
   delay(2000);
 
-  Serial.println();
-  Serial.println(F("Sample done."));
+  Serial1.println();
+  Serial1.println(F("Sample done."));
 }
 
 void loop() {
@@ -191,26 +191,26 @@ Nothing
 
 #### Example
 ```c++
-#include <mip_esp8266.h>
+#include <MPU_D1_mini.h>
 
 MiP     mip;
 
 void setup() {
   bool connectResult = mip.begin();
   if (!connectResult) {
-    Serial.println(F("Failed connecting to MiP!"));
+    Serial1.println(F("Failed connecting to MiP!"));
     return;
   }
 
-  Serial.println(F("TurnLeftRight.ino - Use turnLeft & turnRight() functions. Turn 180 degrees to left and then 180 degrees to right."));
+  Serial1.println(F("TurnLeftRight.ino: Use turnLeft & turnRight() functions. Turn 180 degrees to left and then 180 degrees to right."));
 
   mip.turnLeft(180, 12);
   delay(2000);
   mip.turnRight(180, 12);
   delay(2000);
 
-  Serial.println();
-  Serial.println(F("Sample done."));
+  Serial1.println();
+  Serial1.println(F("Sample done."));
 }
 
 void loop() {
@@ -233,26 +233,26 @@ Nothing
 
 #### Example
 ```c++
-#include <mip_esp8266.h>
+#include <MPU_D1_mini.h>
 
 MiP     mip;
 
 void setup() {
   bool connectResult = mip.begin();
   if (!connectResult) {
-    Serial.println(F("Failed connecting to MiP!"));
+    Serial1.println(F("Failed connecting to MiP!"));
     return;
   }
 
-  Serial.println(F("DriveForwardBackward.ino - Use driveForward() & driveBackward() functions. Drive ahead and back, 1 second in each direction."));
+  Serial1.println(F("DriveForwardBackward.ino: Use driveForward() & driveBackward() functions. Drive ahead and back, 1 second in each direction."));
 
   mip.driveForward(15, 1000);
   delay(2000);
   mip.driveBackward(15, 1000);
   delay(2000);
 
-  Serial.println();
-  Serial.println(F("Sample done."));
+  Serial1.println();
+  Serial1.println(F("Sample done."));
 }
 
 void loop() {
@@ -275,26 +275,26 @@ Nothing
 
 #### Example
 ```c++
-#include <mip_esp8266.h>
+#include <MPU_D1_mini.h>
 
 MiP     mip;
 
 void setup() {
   bool connectResult = mip.begin();
   if (!connectResult) {
-    Serial.println(F("Failed connecting to MiP!"));
+    Serial1.println(F("Failed connecting to MiP!"));
     return;
   }
 
-  Serial.println(F("DriveForwardBackward.ino - Use driveForward() & driveBackward() functions. Drive ahead and back, 1 second in each direction."));
+  Serial.println(F("DriveForwardBackward.ino: Use driveForward() & driveBackward() functions. Drive ahead and back, 1 second in each direction."));
 
   mip.driveForward(15, 1000);
   delay(2000);
   mip.driveBackward(15, 1000);
   delay(2000);
 
-  Serial.println();
-  Serial.println(F("Sample done."));
+  Serial1.println();
+  Serial1.println(F("Sample done."));
 }
 
 void loop() {
@@ -316,26 +316,26 @@ Nothing
 
 #### Example
 ```c++
-#include <mip_esp8266.h>
+#include <MPU_D1_mini.h>
 
 MiP     mip;
 
 void setup() {
   bool connectResult = mip.begin();
   if (!connectResult) {
-    Serial.println(F("Failed connecting to MiP!"));
+    Serial1.println(F("Failed connecting to MiP!"));
     return;
   }
 
-  Serial.println(F("Stop.ino - Use stop() function. Interrupt a 360 degree turn with stop()."));
+  Serial1.println(F("Stop.ino - Use stop() function. Interrupt a 360 degree turn with stop()."));
 
   mip.turnLeft(360, 6);
   delay(1000);
   mip.stop();
   delay(1000);
 
-  Serial.println();
-  Serial.println(F("Sample done."));
+  Serial1.println();
+  Serial1.println(F("Sample done."));
 }
 
 void loop() {
@@ -357,40 +357,40 @@ Nothing
 
 #### Example
 ```c++
-#include <mip_esp8266.h>
+#include <MPU_D1_mini.h>
 
 MiP     mip;
 
 void setup() {
   bool connectResult = mip.begin();
   if (!connectResult) {
-    Serial.println(F("Failed connecting to MiP!"));
+    Serial1.println(F("Failed connecting to MiP!"));
     return;
   }
 
-  Serial.println(F("FallDown.ino - Fall forward and backward.\n"));
+  Serial1.println(F("FallDown.ino: Fall forward and backward.\n"));
 
-  Serial.println(F("Waiting for robot to be standing upright."));
+  Serial1.println(F("Waiting for robot to be standing upright."));
   while (!mip.isUpright()) {
     // Waiting
   }
   delay(1000);
 
-  Serial.println(F("Falling forward."));
+  Serial1.println(F("Falling forward."));
   mip.fallForward();
 
   delay(1000);
-  Serial.println(F("Waiting for robot to be standing upright again."));
+  Serial1.println(F("Waiting for robot to be standing upright again."));
   while (!mip.isUpright()) {
     // Waiting
   }
   delay(1000);
 
-  Serial.println(F("Falling backward."));
+  Serial1.println(F("Falling backward."));
   mip.fallBackward();
 
-  Serial.println();
-  Serial.println(F("Sample done."));
+  Serial1.println();
+  Serial1.println(F("Sample done."));
 }
 
 void loop() {
@@ -412,40 +412,40 @@ Nothing
 
 #### Example
 ```c++
-#include <mip_esp8266.h>
+#include <MPU_D1_mini.h>
 
 MiP     mip;
 
 void setup() {
   bool connectResult = mip.begin();
   if (!connectResult) {
-    Serial.println(F("Failed connecting to MiP!"));
+    Serial1.println(F("Failed connecting to MiP!"));
     return;
   }
 
-  Serial.println(F("FallDown.ino - Fall forward and backward.\n"));
+  Serial1.println(F("FallDown.ino - Fall forward and backward.\n"));
 
-  Serial.println(F("Waiting for MiP to be standing upright."));
+  Serial1.println(F("Waiting for MiP to be standing upright."));
   while (!mip.isUpright()) {
     // Waiting
   }
   delay(1000);
 
-  Serial.println(F("Falling forward."));
+  Serial1.println(F("Falling forward."));
   mip.fallForward();
 
   delay(1000);
-  Serial.println(F("Waiting for MiP to be standing upright again."));
+  Serial1.println(F("Waiting for MiP to be standing upright again."));
   while (!mip.isUpright()) {
     // Waiting
   }
   delay(1000);
 
-  Serial.println(F("Falling backward."));
+  Serial1.println(F("Falling backward."));
   mip.fallBackward();
 
-  Serial.println();
-  Serial.println(F("Sample done."));
+  Serial1.println();
+  Serial1.println(F("Sample done."));
 }
 
 void loop() {
@@ -470,18 +470,18 @@ Nothing
 
 #### Example
 ```c++
-#include <mip_esp8266.h>
+#include <MPU_D1_mini.h>
 
 MiP     mip;
 
 void setup() {
   bool connectResult = mip.begin();
   if (!connectResult) {
-    Serial.println(F("Failed connecting to MiP!"));
+    Serial1.println(F("Failed connecting to MiP!"));
     return;
   }
 
-  Serial.println(F("GetUp.ino - Use getUp(). Attempt to get up from a front fall."));
+  Serial1.println(F("GetUp.ino: Use getUp(). Attempt to get up from a front fall."));
 
   mip.fallForward();
   delay(3000);
@@ -489,8 +489,8 @@ void setup() {
   mip.getUp(MIP_GETUP_FROM_FRONT);
   delay(3000);
 
-  Serial.println();
-  Serial.println(F("Sample done."));
+  Serial1.println();
+  Serial1.println(F("Sample done."));
 }
 
 void loop() {
