@@ -24,59 +24,11 @@ Nothing
 
 #### Example
 ```c++
-#include <mip_esp8266.h>
-
-MiP     mip;
-
-void setup() {
-  bool connectResult = mip.begin();
-  if (!connectResult) {
-    Serial.println(F("Failed connecting to MiP!"));
-    return;
-  }
-
-  Serial.println(F("Gesture.ino - Detect gesture and inform user as they occur."));
-
-  Serial.println(F("Waiting for robot to be standing upright."));
+  Serial1.println(F("Waiting for robot to be standing upright."));
   while (!mip.isUpright()) {
     // Waiting
   }
   mip.enableGestureMode();
-}
-
-void loop() {
-  while (mip.availableGestureEvents() > 0) {
-    MiPGesture gesture = mip.readGestureEvent();
-    Serial.print(F("Detected "));
-    switch (gesture) {
-      case MIP_GESTURE_LEFT:
-        Serial.println(F("Left gesture!"));
-        break;
-      case MIP_GESTURE_RIGHT:
-        Serial.println(F("Right gesture!"));
-        break;
-      case MIP_GESTURE_CENTER_SWEEP_LEFT:
-        Serial.println(F("Center Sweep Left gesture!"));
-        break;
-      case MIP_GESTURE_CENTER_SWEEP_RIGHT:
-        Serial.println(F("Center Sweep Right gesture!"));
-        break;
-      case MIP_GESTURE_CENTER_HOLD:
-        Serial.println(F("Center Hold gesture!"));
-        break;
-      case MIP_GESTURE_FORWARD:
-        Serial.println(F("Forward gesture!"));
-        break;
-      case MIP_GESTURE_BACKWARD:
-        Serial.println(F("Backward gesture!"));
-        break;
-      case MIP_GESTURE_INVALID:
-        // This shouldn't really happen since mip.availableGestureEvents() returned > 0.
-        Serial.println(F("INVALID gesture!"));
-        break;
-    }
-  }
-}
 ```
 
 
@@ -97,67 +49,14 @@ Nothing
 
 #### Example
 ```c++
-#include <mip_esp8266.h>
-
-MiP     mip;
-
-void setup() {
-  bool connectResult = mip.begin();
-  if (!connectResult) {
-    Serial.println(F("Failed connecting to MiP!"));
-    return;
-  }
-
-  Serial.println(F("GestureRadarMode.ino - Switches between gesture, radar, and default modes."));
-
-  Serial.println(F("Calling mip.enableRadarMode()"));
-  mip.enableRadarMode();
-  Serial.print(F("mip.isRadarModeEnabled() = "));
-  if (mip.isRadarModeEnabled()) {
-    Serial.println(F("true - Pass"));
-  } else {
-    Serial.println(F("false - Failed"));
-  }
-
-  Serial.println(F("Calling mip.disableRadarMode()"));
-  mip.disableRadarMode();
-  Serial.print(F("mip.isRadarModeEnabled() = "));
-  if (mip.isRadarModeEnabled()) {
-    Serial.println(F("true - Failed"));
-  } else {
-    Serial.println(F("false - Pass"));
-  }
-
-  Serial.println(F("Calling mip.enableGestureMode()"));
-  mip.enableGestureMode();
-  Serial.print(F("mip.isGestureModeEnabled() = "));
-  if (mip.isGestureModeEnabled()) {
-    Serial.println(F("true - Pass"));
-  } else {
-    Serial.println(F("false - Failed"));
-  }
-
-  Serial.println(F("Calling mip.disableGestureMode()"));
+  Serial1.println(F("Calling mip.disableGestureMode()"));
   mip.disableGestureMode();
-  Serial.print(F("mip.isGestureModeEnabled() = "));
+  Serial1.print(F("mip.isGestureModeEnabled() = "));
   if (mip.isGestureModeEnabled()) {
-    Serial.println(F("true - Failed"));
+    Serial1.println(F("true - Failed"));
   } else {
-    Serial.println(F("false - Pass"));
+    Serial1.println(F("false - Pass"));
   }
-  Serial.print(F("mip.areGestureAndRadarModesDisabled() = "));
-  if (mip.areGestureAndRadarModesDisabled()) {
-    Serial.println(F("true - Pass"));
-  } else {
-    Serial.println(F("false - Failed"));
-  }
-
-  Serial.println();
-  Serial.println(F("Sample done."));
-}
-
-void loop() {
-}
 ```
 
 
@@ -176,67 +75,14 @@ None
 
 #### Example
 ```c++
-#include <mip_esp8266.h>
-
-MiP     mip;
-
-void setup() {
-  bool connectResult = mip.begin();
-  if (!connectResult) {
-    Serial.println(F("Failed connecting to MiP!"));
-    return;
-  }
-
-  Serial.println(F("GestureRadarMode.ino - Switches between gesture, radar, and default modes."));
-
-  Serial.println(F("Calling mip.enableRadarMode()"));
-  mip.enableRadarMode();
-  Serial.print(F("mip.isRadarModeEnabled() = "));
-  if (mip.isRadarModeEnabled()) {
-    Serial.println(F("true - Pass"));
-  } else {
-    Serial.println(F("false - Failed"));
-  }
-
-  Serial.println(F("Calling mip.disableRadarMode()"));
-  mip.disableRadarMode();
-  Serial.print(F("mip.isRadarModeEnabled() = "));
-  if (mip.isRadarModeEnabled()) {
-    Serial.println(F("true - Failed"));
-  } else {
-    Serial.println(F("false - Pass"));
-  }
-
-  Serial.println(F("Calling mip.enableGestureMode()"));
+  Serial1.println(F("Calling mip.enableGestureMode()"));
   mip.enableGestureMode();
-  Serial.print(F("mip.isGestureModeEnabled() = "));
+  Serial1.print(F("mip.isGestureModeEnabled() = "));
   if (mip.isGestureModeEnabled()) {
-    Serial.println(F("true - Pass"));
+    Serial1.println(F("true - Pass"));
   } else {
-    Serial.println(F("false - Failed"));
+    Serial1.println(F("false - Failed"));
   }
-
-  Serial.println(F("Calling mip.disableGestureMode()"));
-  mip.disableGestureMode();
-  Serial.print(F("mip.isGestureModeEnabled() = "));
-  if (mip.isGestureModeEnabled()) {
-    Serial.println(F("true - Failed"));
-  } else {
-    Serial.println(F("false - Pass"));
-  }
-  Serial.print(F("mip.areGestureAndRadarModesDisabled() = "));
-  if (mip.areGestureAndRadarModesDisabled()) {
-    Serial.println(F("true - Pass"));
-  } else {
-    Serial.println(F("false - Failed"));
-  }
-
-  Serial.println();
-  Serial.println(F("Sample done."));
-}
-
-void loop() {
-}
 ```
 
 
@@ -260,59 +106,17 @@ None
 
 #### Example
 ```c++
-#include <mip_esp8266.h>
-
-MiP     mip;
-
-void setup() {
-  bool connectResult = mip.begin();
-  if (!connectResult) {
-    Serial.println(F("Failed connecting to MiP!"));
-    return;
-  }
-
-  Serial.println(F("Gesture.ino - Detect gesture and inform user as they occur."));
-
-  Serial.println(F("Waiting for robot to be standing upright."));
-  while (!mip.isUpright()) {
-    // Waiting
-  }
-  mip.enableGestureMode();
-}
-
-void loop() {
   while (mip.availableGestureEvents() > 0) {
     MiPGesture gesture = mip.readGestureEvent();
-    Serial.print(F("Detected "));
+    Serial1.print(F("Detected "));
     switch (gesture) {
       case MIP_GESTURE_LEFT:
-        Serial.println(F("Left gesture!"));
+        Serial1.println(F("Left gesture!"));
         break;
       case MIP_GESTURE_RIGHT:
-        Serial.println(F("Right gesture!"));
-        break;
-      case MIP_GESTURE_CENTER_SWEEP_LEFT:
-        Serial.println(F("Center Sweep Left gesture!"));
-        break;
-      case MIP_GESTURE_CENTER_SWEEP_RIGHT:
-        Serial.println(F("Center Sweep Right gesture!"));
-        break;
-      case MIP_GESTURE_CENTER_HOLD:
-        Serial.println(F("Center Hold gesture!"));
-        break;
-      case MIP_GESTURE_FORWARD:
-        Serial.println(F("Forward gesture!"));
-        break;
-      case MIP_GESTURE_BACKWARD:
-        Serial.println(F("Backward gesture!"));
-        break;
-      case MIP_GESTURE_INVALID:
-        // This shouldn't really happen since mip.availableGestureEvents() returned > 0.
-        Serial.println(F("INVALID gesture!"));
+        Serial1.println(F("Right gesture!"));
         break;
     }
-  }
-}
 ```
 
 
@@ -346,57 +150,15 @@ None
 
 #### Example
 ```c++
-#include <mip_esp8266.h>
-
-MiP     mip;
-
-void setup() {
-  bool connectResult = mip.begin();
-  if (!connectResult) {
-    Serial.println(F("Failed connecting to MiP!"));
-    return;
-  }
-
-  Serial.println(F("Gesture.ino - Detect gesture and inform user as they occur."));
-
-  Serial.println(F("Waiting for robot to be standing upright."));
-  while (!mip.isUpright()) {
-    // Waiting
-  }
-  mip.enableGestureMode();
-}
-
-void loop() {
   while (mip.availableGestureEvents() > 0) {
     MiPGesture gesture = mip.readGestureEvent();
-    Serial.print(F("Detected "));
+    Serial1.print(F("Detected "));
     switch (gesture) {
       case MIP_GESTURE_LEFT:
-        Serial.println(F("Left gesture!"));
+        Serial1.println(F("Left gesture!"));
         break;
       case MIP_GESTURE_RIGHT:
-        Serial.println(F("Right gesture!"));
-        break;
-      case MIP_GESTURE_CENTER_SWEEP_LEFT:
-        Serial.println(F("Center Sweep Left gesture!"));
-        break;
-      case MIP_GESTURE_CENTER_SWEEP_RIGHT:
-        Serial.println(F("Center Sweep Right gesture!"));
-        break;
-      case MIP_GESTURE_CENTER_HOLD:
-        Serial.println(F("Center Hold gesture!"));
-        break;
-      case MIP_GESTURE_FORWARD:
-        Serial.println(F("Forward gesture!"));
-        break;
-      case MIP_GESTURE_BACKWARD:
-        Serial.println(F("Backward gesture!"));
-        break;
-      case MIP_GESTURE_INVALID:
-        // This shouldn't really happen since mip.availableGestureEvents() returned > 0.
-        Serial.println(F("INVALID gesture!"));
+        Serial1.println(F("Right gesture!"));
         break;
     }
-  }
-}
 ```
