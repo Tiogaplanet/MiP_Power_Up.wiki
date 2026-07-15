@@ -38,7 +38,7 @@ Nothing
 
 #### Example
 ```c++
-#include <mip_esp8266.h>
+#include <MPU_D1_mini.h>
 
 MiP     mip;
 
@@ -49,7 +49,7 @@ void setup() {
     return;
   }
 
-  Serial1.println(F("HeadLEDs.ino - Use head LED functions. Should set each head LED to different state."));
+  Serial1.println(F("HeadLEDs.ino: Use head LED functions. Should set each head LED to different state."));
   mip.writeHeadLEDs(MIP_HEAD_LED_OFF, MIP_HEAD_LED_ON, MIP_HEAD_LED_BLINK_SLOW, MIP_HEAD_LED_BLINK_FAST);
 
   MiPHeadLEDs headLEDs;
@@ -143,7 +143,7 @@ Nothing
 
 #### Example
 ```c++
-#include <mip_esp8266.h>
+#include <MPU_D1_mini.h>
 
 MiP     mip;
 
@@ -154,7 +154,7 @@ void setup() {
     return;
   }
 
-  Serial1.println(F("HeadLEDs.ino - Use head LED functions. Should set each head LED to different state."));
+  Serial1.println(F("HeadLEDs.ino: Use head LED functions. Should set each head LED to different state."));
   mip.writeHeadLEDs(MIP_HEAD_LED_OFF, MIP_HEAD_LED_ON, MIP_HEAD_LED_BLINK_SLOW, MIP_HEAD_LED_BLINK_FAST);
 
   MiPHeadLEDs headLEDs;
@@ -245,7 +245,7 @@ Nothing
 
 #### Example
 ```c++
-#include <mip_esp8266.h>
+#include <MPU_D1_mini.h>
 
 MiP     mip;
 
@@ -256,7 +256,7 @@ void setup() {
     return;
   }
 
-  Serial1.println(F("HeadLEDs.ino - Use head LED functions. Should set each head LED to different state."));
+  Serial1.println(F("HeadLEDs.ino: Use head LED functions. Should set each head LED to different state."));
   mip.writeHeadLEDs(MIP_HEAD_LED_OFF, MIP_HEAD_LED_ON, MIP_HEAD_LED_BLINK_SLOW, MIP_HEAD_LED_BLINK_FAST);
 
   MiPHeadLEDs headLEDs;
