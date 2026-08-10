@@ -1,28 +1,15 @@
 # Class `MiP_Shake`
 
-Manages whether MiP has been shaken.
+Manages MiP's shake event detection system.
+
+## Detailed Description
+
+Monitors physical shake events detected by MiP's internal accelerometers and maintains internal state flags for one-shot event reading.
 
 ## Table of Contents
 
-- [Constructors & Destructors](#constructors--destructors)
 - [Public Functions](#public-functions)
 - [Public Variables & Constants](#public-variables)
-
----
-
-## Constructors & Destructors
-
-### `MiP_Shake`
-
-**Signature:** `MiP_Shake(MiP &mip)`
-
-**Summary:** Constructs the shake manager.
-
-**Parameters:**
-
-| Parameter | Description |
-|:---|:---|
-| `mip` | A reference to the main MiP object to access core services. |
 
 ---
 
@@ -36,9 +23,9 @@ Manages whether MiP has been shaken.
 
 **Details:**
 
-Uses cached data from status events. The shake flag is cleared after returning true (one-shot detection).
+Flushes pending serial transport data, inspects the internal shake flag, and clears the flag after returning true (one-shot detection).
 
-**Returns:** true if a shake was detected since the last call to this function.
+**Returns:** true if a shake was detected since the last call, false otherwise.
 
 ---
 
@@ -48,11 +35,11 @@ Uses cached data from status events. The shake flag is cleared after returning t
 
 **Signature:** `constexpr uint8_t MIP_CMD_SHAKE_RESPONSE`
 
-**Summary:** MiP protocol command bytes used by the shake-detection subsystem.
+**Summary:** MiP protocol notification byte received when a physical shake event occurs.
 
 **Details:**
 
-These values are placed in the first byte of requests sent to the MiP (and appear in the corresponding responses). See the official MiP BLE Protocol for the complete list.
+Dispatched asynchronously by MiP over UART as an Out-Of-Band (OOB) notification when the robot experiences a physical shake motion.
 
 ---
 
