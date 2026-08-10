@@ -1,28 +1,11 @@
 # Class `MiP_HeadLEDs`
 
-Manages MiP's eye LEDs.
+Manages MiP's eye/head LEDs.
 
 ## Table of Contents
 
-- [Constructors & Destructors](#constructors--destructors)
 - [Public Functions](#public-functions)
 - [Public Variables & Constants](#public-variables)
-
----
-
-## Constructors & Destructors
-
-### `MiP_HeadLEDs`
-
-**Signature:** `MiP_HeadLEDs(MiP &mip)`
-
-**Summary:** Constructs the eye LED manager.
-
-**Parameters:**
-
-| Parameter | Description |
-|:---|:---|
-| `mip` | A reference to the main MiP object to access core services. |
 
 ---
 
@@ -36,13 +19,13 @@ Manages MiP's eye LEDs.
 
 **Details:**
 
-Performs a verified read with retries on communication failure.
+Sends the get head LEDs request over UART and populates headLEDs with the active lighting pattern of each LED. Performs retries automatically on communication failure.
 
 **Parameters:**
 
 | Parameter | Description |
 |:---|:---|
-| `headLEDs` | Reference to a MiPHeadLEDs struct to fill. |
+| `headLEDs` | Reference to a MiPHeadLEDs struct to populate with retrieved states. |
 
 ---
 
@@ -54,7 +37,7 @@ Performs a verified read with retries on communication failure.
 
 **Details:**
 
-Sends the command and reads back the state to confirm success. Retries automatically on mismatch or error.
+Sends the set command and immediately reads back the state to confirm success. Retries automatically on mismatch or communication error.
 
 **Parameters:**
 
@@ -73,6 +56,10 @@ Sends the command and reads back the state to confirm success. Retries automatic
 
 **Summary:** Sets all four head LEDs using a struct and verifies the change.
 
+**Details:**
+
+Sends the set command and immediately reads back the state to confirm success. Retries automatically on mismatch or communication error.
+
 **Parameters:**
 
 | Parameter | Description |
@@ -89,7 +76,7 @@ Sends the command and reads back the state to confirm success. Retries automatic
 
 **Details:**
 
-Faster than the verified version but provides no confirmation that the command succeeded.
+Faster than the verified version because it does not perform a read-back check, but provides no confirmation that the command succeeded on hardware.
 
 **Parameters:**
 
@@ -106,7 +93,11 @@ Faster than the verified version but provides no confirmation that the command s
 
 **Signature:** `void unverifiedWrite(const MiPHeadLEDs &headLEDs)`
 
-**Summary:** Sets all four head LEDs using a struct without verification.
+**Summary:** Sets all four head LEDs using a struct without verification (fire-and-forget).
+
+**Details:**
+
+Faster than the verified version because it does not perform a read-back check, but provides no confirmation that the command succeeded on hardware.
 
 **Parameters:**
 
@@ -122,17 +113,15 @@ Faster than the verified version but provides no confirmation that the command s
 
 **Signature:** `constexpr uint8_t MIP_CMD_SET_HEAD_LEDS`
 
-**Summary:** MiP protocol command bytes used by the head LED subsystem.
-
-**Details:**
-
-These values are placed in the first byte of requests sent to the MiP (and appear in the corresponding responses). See the official MiP BLE Protocol for the complete list.
+**Summary:** MiP protocol command byte to set the patterns of all four head LEDs.
 
 ---
 
 ### `MIP_CMD_GET_HEAD_LEDS`
 
 **Signature:** `constexpr uint8_t MIP_CMD_GET_HEAD_LEDS`
+
+**Summary:** MiP protocol command byte to query the current patterns of all four head LEDs.
 
 ---
 
