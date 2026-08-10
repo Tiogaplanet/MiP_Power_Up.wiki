@@ -83,24 +83,6 @@ Processes pending serial data first. Pops the oldest gesture event from the queu
 
 ---
 
-### `processEvent`
-
-**Signature:** `void processEvent(uint8_t gestureCode)`
-
-**Summary:** Handles an incoming gesture OOB event notification from the transport layer.
-
-**Details:**
-
-Called by MiP::dispatchEvent() when a MIP_CMD_GET_GESTURE_RESPONSE notification arrives. Pushes valid gesture direction codes into the internal event queue.
-
-**Parameters:**
-
-| Parameter | Description |
-|:---|:---|
-| `gestureCode` | Raw gesture direction byte received from the MiP robot. |
-
----
-
 ## Public Variables
 
 ### `MIP_CMD_GET_GESTURE_RADAR_MODE`
