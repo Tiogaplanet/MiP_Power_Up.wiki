@@ -9,7 +9,7 @@ Manages MiP's chest LED.
 | `variable` | `constexpr uint8_t MIP_CMD_GET_CHEST_LED` | MiP protocol command bytes used by the chest LED subsystem. |
 | `variable` | `constexpr uint8_t MIP_CMD_SET_CHEST_LED` |  |
 | `variable` | `constexpr uint8_t MIP_CMD_FLASH_CHEST_LED` |  |
-| `variable` | `MiP & m_mip` |  |
+| `variable` | `MiP & m_mip` | A private variable that stores a reference to the main MiP class. |
 | `function` | `MiP_ChestLED(MiP &mip)` | Constructs the chest LED manager. |
 | `function` | `void read(MiPChestLED &chestLED)` | Reads the current RGB state and flash timings of the chest LED. |
 | `function` | `void write(uint8_t red, uint8_t green, uint8_t blue)` | Sets the chest LED to a solid RGB color and verifies the change. |
