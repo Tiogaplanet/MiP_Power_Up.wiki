@@ -31,7 +31,7 @@ MiP_Battery provides one function only, to report MiP's cached battery voltage.
 
 **Signature:** `float readVoltage()`
 
-**Summary:** Reads MiP's cached battery voltage. The voltage is read from MiP's periodic status updates and is never more than 30 seconds old.
+**Summary:** Reads MiP's cached battery voltage.
 
 **Details:**
 
