@@ -1,6 +1,8 @@
 # API Reference Index
 
-Automated list of library classes and modules:
+Automated list of library classes and configuration constants:
+
+### Classes & Structs
 
 - **[CircularQueue](CircularQueue)** (class)
 - **[MiP](MiP)** (class)
@@ -30,48 +32,7 @@ Automated list of library classes and modules:
 - **[MiPIRDongleCode](MiPIRDongleCode)** (struct)
 - **[MiPSoftwareVersion](MiPSoftwareVersion)** (class)
 - **[MiPStatus](MiPStatus)** (class)
-- **[CHANGELOG.md](CHANGELOG_md)** (file)
-- **[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT_md)** (file)
-- **[CONTRIBUTING.md](CONTRIBUTING_md)** (file)
-- **[README.md](README_md)** (file)
-- **[MiP_Power_Up_-_D1_mini.cpp](MiP_Power_Up_-_D1_mini_cpp)** (file)
-- **[MiP_Power_Up_-_D1_mini.h](MiP_Power_Up_-_D1_mini_h)** (file)
-- **[MPU_Battery.cpp](MPU_Battery_cpp)** (file)
-- **[MPU_Battery.h](MPU_Battery_h)** (file)
-- **[MPU_ChestLED.cpp](MPU_ChestLED_cpp)** (file)
-- **[MPU_ChestLED.h](MPU_ChestLED_h)** (file)
-- **[MPU_Clap.cpp](MPU_Clap_cpp)** (file)
-- **[MPU_Clap.h](MPU_Clap_h)** (file)
-- **[MPU_Debug.cpp](MPU_Debug_cpp)** (file)
-- **[MPU_Debug.h](MPU_Debug_h)** (file)
-- **[MPU_EEPROM.cpp](MPU_EEPROM_cpp)** (file)
-- **[MPU_EEPROM.h](MPU_EEPROM_h)** (file)
-- **[MPU_Gesture.cpp](MPU_Gesture_cpp)** (file)
-- **[MPU_Gesture.h](MPU_Gesture_h)** (file)
-- **[MPU_HeadLEDs.cpp](MPU_HeadLEDs_cpp)** (file)
-- **[MPU_HeadLEDs.h](MPU_HeadLEDs_h)** (file)
-- **[MPU_Infrared.cpp](MPU_Infrared_cpp)** (file)
-- **[MPU_Infrared.h](MPU_Infrared_h)** (file)
-- **[MPU_Mode.cpp](MPU_Mode_cpp)** (file)
-- **[MPU_Mode.h](MPU_Mode_h)** (file)
-- **[MPU_Motion.cpp](MPU_Motion_cpp)** (file)
-- **[MPU_Motion.h](MPU_Motion_h)** (file)
-- **[MPU_Odometer.cpp](MPU_Odometer_cpp)** (file)
-- **[MPU_Odometer.h](MPU_Odometer_h)** (file)
-- **[MPU_Position.cpp](MPU_Position_cpp)** (file)
-- **[MPU_Position.h](MPU_Position_h)** (file)
-- **[MPU_Queue.h](MPU_Queue_h)** (file)
-- **[MPU_Radar.cpp](MPU_Radar_cpp)** (file)
-- **[MPU_Radar.h](MPU_Radar_h)** (file)
-- **[MPU_Serial.cpp](MPU_Serial_cpp)** (file)
-- **[MPU_Serial.h](MPU_Serial_h)** (file)
-- **[MPU_Shake.cpp](MPU_Shake_cpp)** (file)
-- **[MPU_Shake.h](MPU_Shake_h)** (file)
-- **[MPU_Sound.cpp](MPU_Sound_cpp)** (file)
-- **[MPU_Sound.h](MPU_Sound_h)** (file)
-- **[MPU_Version.cpp](MPU_Version_cpp)** (file)
-- **[MPU_Version.h](MPU_Version_h)** (file)
-- **[MPU_Weight.cpp](MPU_Weight_cpp)** (file)
-- **[MPU_Weight.h](MPU_Weight_h)** (file)
-- **[MPU_WiFi.cpp](MPU_WiFi_cpp)** (file)
-- **[MPU_WiFi.h](MPU_WiFi_h)** (file)
+
+### Global Definitions
+
+- **[Constants and Defines](Constants-and-Defines)**
