@@ -6,6 +6,7 @@
 #### Classes
 
 - [MiP](MiP)
+- [MiPChestLED](MiPChestLED)
 - [MiPClapSettings](MiPClapSettings)
 - [MiPDebug](MiPDebug)
 - [MiPHardwareInfo](MiPHardwareInfo)
@@ -14,6 +15,7 @@
 - [MiPSoftwareVersion](MiPSoftwareVersion)
 - [MiPStatus](MiPStatus)
 - [MiP_Battery](MiP_Battery)
+- [MiP_ChestLED](MiP_ChestLED)
 - [MiP_Clap](MiP_Clap)
 - [MiP_EEPROM](MiP_EEPROM)
 - [MiP_Gesture](MiP_Gesture)
