@@ -1,28 +1,11 @@
 # Class `MiP_Radar`
 
-Manages MiP's radar system.
+Manages MiP's radar proximity tracking system.
 
 ## Table of Contents
 
-- [Constructors & Destructors](#constructors--destructors)
 - [Public Functions](#public-functions)
 - [Public Variables & Constants](#public-variables)
-
----
-
-## Constructors & Destructors
-
-### `MiP_Radar`
-
-**Signature:** `MiP_Radar(MiP &mip)`
-
-**Summary:** Constructs the radar manager.
-
-**Parameters:**
-
-| Parameter | Description |
-|:---|:---|
-| `mip` | A reference to the main MiP object to access core services. |
 
 ---
 
@@ -31,6 +14,8 @@ Manages MiP's radar system.
 ### `clear`
 
 **Signature:** `void clear()`
+
+**Summary:** Resets cached radar tracking data back to MIP_RADAR_INVALID.
 
 ---
 
@@ -42,7 +27,7 @@ Manages MiP's radar system.
 
 **Details:**
 
-Uses verified mode switching (command + read-back confirmation with retry).
+Uses verified mode switching (sends mode command + read-back confirmation with automatic retries on failure).
 
 ---
 
@@ -54,7 +39,7 @@ Uses verified mode switching (command + read-back confirmation with retry).
 
 **Details:**
 
-Uses verified mode switching (command + read-back confirmation with retry).
+Uses verified mode switching (sends disable command + read-back confirmation with automatic retries on failure).
 
 ---
 
@@ -62,9 +47,9 @@ Uses verified mode switching (command + read-back confirmation with retry).
 
 **Signature:** `bool isEnabled()`
 
-**Summary:** Checks whether radar tracking mode is currently active.
+**Summary:** Checks whether radar tracking mode is currently active on MiP.
 
-**Returns:** true if radar mode is enabled.
+**Returns:** true if radar mode is enabled (mode equals MIP_RADAR), false otherwise.
 
 ---
 
@@ -72,13 +57,13 @@ Uses verified mode switching (command + read-back confirmation with retry).
 
 **Signature:** `MiPRadar read()`
 
-**Summary:** Reads the most recent radar tracking data.
+**Summary:** Reads the most recent radar tracking distance data.
 
 **Details:**
 
-Uses cached value from the latest OOB status event. Processes pending serial data first.
+Uses cached value from the latest Out-Of-Band status event. Processes pending serial data first.
 
-**Returns:** Current radar value or MIP_RADAR_INVALID if no data received yet.
+**Returns:** MiPRadar Current radar proximity range, or MIP_RADAR_INVALID if no data received yet.
 
 ---
 
@@ -106,11 +91,7 @@ Called by MiP::dispatchEvent() when a MIP_CMD_GET_RADAR_RESPONSE notification is
 
 **Signature:** `constexpr uint8_t MIP_CMD_GET_GESTURE_RADAR_MODE`
 
-**Summary:** MiP protocol command bytes used by the radar subsystem.
-
-**Details:**
-
-These values are placed in the first byte of requests sent to the MiP (and appear in the corresponding responses). See the official MiP BLE Protocol for the complete list.
+**Summary:** MiP protocol command byte to query the current gesture/radar operating mode.
 
 ---
 
@@ -118,11 +99,15 @@ These values are placed in the first byte of requests sent to the MiP (and appea
 
 **Signature:** `constexpr uint8_t MIP_CMD_SET_GESTURE_RADAR_MODE`
 
+**Summary:** MiP protocol command byte to configure the gesture/radar operating mode.
+
 ---
 
 ### `MIP_CMD_GET_RADAR_RESPONSE`
 
 **Signature:** `constexpr uint8_t MIP_CMD_GET_RADAR_RESPONSE`
+
+**Summary:** MiP protocol notification byte received when a radar distance update arrives.
 
 ---
 
