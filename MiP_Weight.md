@@ -1,28 +1,11 @@
 # Class `MiP_Weight`
 
-Manages reading the MiP robot's weight sensor.
+Manages reading weight data measured by MiP.
 
 ## Table of Contents
 
-- [Constructors & Destructors](#constructors--destructors)
 - [Public Functions](#public-functions)
 - [Public Variables & Constants](#public-variables)
-
----
-
-## Constructors & Destructors
-
-### `MiP_Weight`
-
-**Signature:** `MiP_Weight(MiP &mip)`
-
-**Summary:** Constructs the Weight manager.
-
-**Parameters:**
-
-| Parameter | Description |
-|:---|:---|
-| `mip` | A reference to the main MiP object for core services. |
 
 ---
 
@@ -32,19 +15,31 @@ Manages reading the MiP robot's weight sensor.
 
 **Signature:** `void processEvent(int8_t weightValue)`
 
+**Summary:** Handles an incoming weight event notification from the transport layer.
+
+**Details:**
+
+Called by MiP::dispatchEvent() when a MIP_CMD_GET_WEIGHT notification arrives over UART. Caches the weight value and marks the weight data as valid.
+
+**Parameters:**
+
+| Parameter | Description |
+|:---|:---|
+| `weightValue` | Raw payload weight value in grams reported by MiP. |
+
 ---
 
 ### `read`
 
 **Signature:** `int8_t read()`
 
-**Summary:** Reads the current weight on the MiP's weight sensor.
+**Summary:** Reads the current weight on MiP's weight sensor.
 
 **Details:**
 
-Uses cached data from recent OOB events if available; otherwise performs a verified read with automatic retries.
+Uses cached weight data from a recent Out-Of-Band status event if available; otherwise performs a direct query with automatic retries on communication error.
 
-**Returns:** Current weight in grams (signed), or 0 on error.
+**Returns:** int8_t Current payload weight in grams (signed), or 0 on error.
 
 ---
 
@@ -54,11 +49,11 @@ Uses cached data from recent OOB events if available; otherwise performs a verif
 
 **Signature:** `constexpr uint8_t MIP_CMD_GET_WEIGHT`
 
-**Summary:** MiP protocol command bytes used by the weight detection subsystem.
+**Summary:** MiP protocol command byte used to request the current payload weight.
 
 **Details:**
 
-These values are placed in the first byte of requests sent to the MiP (and appear in the corresponding responses). See the official MiP BLE Protocol for the complete list.
+This value is placed in the first byte of requests sent to MiP (and appears in corresponding responses). See the official MiP BLE Protocol for the complete list.
 
 ---
 
