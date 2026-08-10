@@ -2,39 +2,39 @@
 
 Stores the MiP's software version details.
 
-## Public Members & Functions
+## Public Elements
 
-### year
+### `year`
 
 **Signature:** `uint16_t year`
 
 ---
 
-### month
+### `month`
 
 **Signature:** `uint8_t month`
 
 ---
 
-### day
+### `day`
 
 **Signature:** `uint8_t day`
 
 ---
 
-### uniqueVersion
+### `uniqueVersion`
 
 **Signature:** `uint8_t uniqueVersion`
 
 ---
 
-### MiPSoftwareVersion
+### `MiPSoftwareVersion`
 
 **Signature:** `MiPSoftwareVersion()`
 
 ---
 
-### clear
+### `clear`
 
 **Signature:** `void clear()`
 

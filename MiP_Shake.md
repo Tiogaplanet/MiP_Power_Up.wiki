@@ -2,13 +2,13 @@
 
 Manages whether MiP has been shaken.
 
-## Public Members & Functions
+## Public Elements
 
-### MIP_CMD_SHAKE_RESPONSE
+### `MIP_CMD_SHAKE_RESPONSE`
 
 **Signature:** `constexpr uint8_t MIP_CMD_SHAKE_RESPONSE`
 
-MiP protocol command bytes used by the shake-detection subsystem.
+**Summary:** MiP protocol command bytes used by the shake-detection subsystem.
 
 **Details:**
 
@@ -16,11 +16,11 @@ These values are placed in the first byte of requests sent to the MiP (and appea
 
 ---
 
-### MiP_Shake
+### `MiP_Shake`
 
 **Signature:** `MiP_Shake(MiP &mip)`
 
-Constructs the shake manager.
+**Summary:** Constructs the shake manager.
 
 **Parameters:**
 
@@ -30,11 +30,11 @@ Constructs the shake manager.
 
 ---
 
-### read
+### `read`
 
 **Signature:** `bool read()`
 
-Checks whether the MiP has been shaken since the last call.
+**Summary:** Checks whether the MiP has been shaken since the last call.
 
 **Details:**
 

@@ -2,13 +2,13 @@
 
 Manages MiP's infrared system.
 
-## Public Members & Functions
+## Public Elements
 
-### MIP_CMD_RECEIVE_IR_DONGLE_CODE
+### `MIP_CMD_RECEIVE_IR_DONGLE_CODE`
 
 **Signature:** `constexpr uint8_t MIP_CMD_RECEIVE_IR_DONGLE_CODE`
 
-MiP protocol command bytes used by the infrared subsystem.
+**Summary:** MiP protocol command bytes used by the infrared subsystem.
 
 **Details:**
 
@@ -16,61 +16,61 @@ These values are placed in the first byte of requests sent to the MiP (and appea
 
 ---
 
-### MIP_CMD_GET_DETECTED_MIP
+### `MIP_CMD_GET_DETECTED_MIP`
 
 **Signature:** `constexpr uint8_t MIP_CMD_GET_DETECTED_MIP`
 
 ---
 
-### MIP_CMD_SET_DETECTION_MODE
+### `MIP_CMD_SET_DETECTION_MODE`
 
 **Signature:** `constexpr uint8_t MIP_CMD_SET_DETECTION_MODE`
 
 ---
 
-### MIP_CMD_SET_IR_REMOTE_CONTROL
+### `MIP_CMD_SET_IR_REMOTE_CONTROL`
 
 **Signature:** `constexpr uint8_t MIP_CMD_SET_IR_REMOTE_CONTROL`
 
 ---
 
-### MIP_CMD_GET_IR_REMOTE_CONTROL
+### `MIP_CMD_GET_IR_REMOTE_CONTROL`
 
 **Signature:** `constexpr uint8_t MIP_CMD_GET_IR_REMOTE_CONTROL`
 
 ---
 
-### MIP_CMD_SEND_IR_DONGLE_CODE
+### `MIP_CMD_SEND_IR_DONGLE_CODE`
 
 **Signature:** `constexpr uint8_t MIP_CMD_SEND_IR_DONGLE_CODE`
 
 ---
 
-### MIP_IR_DETECTION_MODE_DISABLE
+### `MIP_IR_DETECTION_MODE_DISABLE`
 
 **Signature:** `constexpr uint8_t MIP_IR_DETECTION_MODE_DISABLE`
 
-Infrared mode definitions.
+**Summary:** Infrared mode definitions.
 
 ---
 
-### MIP_IR_REMOTE_CONTROL_DISABLE
+### `MIP_IR_REMOTE_CONTROL_DISABLE`
 
 **Signature:** `constexpr uint8_t MIP_IR_REMOTE_CONTROL_DISABLE`
 
 ---
 
-### MIP_IR_REMOTE_CONTROL_ENABLE
+### `MIP_IR_REMOTE_CONTROL_ENABLE`
 
 **Signature:** `constexpr uint8_t MIP_IR_REMOTE_CONTROL_ENABLE`
 
 ---
 
-### MiP_Infrared
+### `MiP_Infrared`
 
 **Signature:** `MiP_Infrared(MiP &mip)`
 
-Constructs the infrared manager.
+**Summary:** Constructs the infrared manager.
 
 **Parameters:**
 
@@ -80,11 +80,11 @@ Constructs the infrared manager.
 
 ---
 
-### enableMiPDetectionMode
+### `enableMiPDetectionMode`
 
 **Signature:** `void enableMiPDetectionMode(uint8_t id, uint8_t txPower)`
 
-Enables MiP detection mode (allows detecting other MiPs via IR).
+**Summary:** Enables MiP detection mode (allows detecting other MiPs via IR).
 
 **Parameters:**
 
@@ -95,29 +95,29 @@ Enables MiP detection mode (allows detecting other MiPs via IR).
 
 ---
 
-### disableMiPDetectionMode
+### `disableMiPDetectionMode`
 
 **Signature:** `void disableMiPDetectionMode()`
 
-Disables MiP detection mode.
+**Summary:** Disables MiP detection mode.
 
 ---
 
-### isMiPDetectionModeEnabled
+### `isMiPDetectionModeEnabled`
 
 **Signature:** `bool isMiPDetectionModeEnabled()`
 
-Checks if MiP detection mode is currently enabled.
+**Summary:** Checks if MiP detection mode is currently enabled.
 
 **Returns:** true if detection mode is active.
 
 ---
 
-### readDetectedMiP
+### `readDetectedMiP`
 
 **Signature:** `uint8_t readDetectedMiP()`
 
-Reads the next detected MiP event.
+**Summary:** Reads the next detected MiP event.
 
 **Details:**
 
@@ -127,11 +127,11 @@ Processes pending serial data first.
 
 ---
 
-### availableDetectedMiPEvents
+### `availableDetectedMiPEvents`
 
 **Signature:** `uint8_t availableDetectedMiPEvents()`
 
-Returns the number of unread detected MiP events.
+**Summary:** Returns the number of unread detected MiP events.
 
 **Details:**
 
@@ -141,11 +141,11 @@ Processes pending serial data first.
 
 ---
 
-### enableRemoteControl
+### `enableRemoteControl`
 
 **Signature:** `void enableRemoteControl()`
 
-Enables IR remote control mode.
+**Summary:** Enables IR remote control mode.
 
 **Details:**
 
@@ -153,11 +153,11 @@ Verified operation (command + read-back with retry).
 
 ---
 
-### disableRemoteControl
+### `disableRemoteControl`
 
 **Signature:** `void disableRemoteControl()`
 
-Disables IR remote control mode.
+**Summary:** Disables IR remote control mode.
 
 **Details:**
 
@@ -165,21 +165,21 @@ Verified operation (command + read-back with retry).
 
 ---
 
-### isRemoteControlEnabled
+### `isRemoteControlEnabled`
 
 **Signature:** `bool isRemoteControlEnabled()`
 
-Checks if IR remote control mode is enabled.
+**Summary:** Checks if IR remote control mode is enabled.
 
 **Returns:** true if IR remote control is active.
 
 ---
 
-### sendDongleCode
+### `sendDongleCode`
 
 **Signature:** `void sendDongleCode(const MiPIRDongleCode &irCode, uint8_t transmitPower)`
 
-Transmits a 2-, 3-, or 4-byte IR dongle code (fire and forget).
+**Summary:** Transmits a 2-, 3-, or 4-byte IR dongle code (fire and forget).
 
 **Details:**
 
@@ -194,11 +194,11 @@ No verification is performed as there is no reliable feedback mechanism.
 
 ---
 
-### sendDongleCode
+### `sendDongleCode`
 
 **Signature:** `void sendDongleCode(uint32_t code, uint8_t length, uint8_t transmitPower)`
 
-Transmits a variable-length IR dongle code using direct values.
+**Summary:** Transmits a variable-length IR dongle code using direct values.
 
 **Parameters:**
 
@@ -210,21 +210,21 @@ Transmits a variable-length IR dongle code using direct values.
 
 ---
 
-### readDongleCode
+### `readDongleCode`
 
 **Signature:** `MiPIRDongleCode readDongleCode()`
 
-Reads the next received IR dongle code from the queue.
+**Summary:** Reads the next received IR dongle code from the queue.
 
 **Returns:** MiPIRDongleCode struct containing the code and its byte length. Returns an empty struct (length = 0) if no event is available.
 
 ---
 
-### availableCodeEvents
+### `availableCodeEvents`
 
 **Signature:** `uint8_t availableCodeEvents()`
 
-Returns the number of unread IR dongle code events.
+**Summary:** Returns the number of unread IR dongle code events.
 
 **Details:**
 
@@ -234,15 +234,9 @@ Processes pending serial data first.
 
 ---
 
-### processEvent
+### `processEvent`
 
 **Signature:** `void processEvent(uint8_t command, const uint8_t *payload, size_t length)`
-
----
-
-### clear
-
-**Signature:** `void clear()`
 
 ---
 

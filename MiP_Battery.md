@@ -1,14 +1,14 @@
 # Class `MiP_Battery`
 
-Manages MiP's battery monitoring.
+MiP_Battery provides one function only, to report MiP's cached battery voltage.
 
-## Public Members & Functions
+## Public Elements
 
-### MiP_Battery
+### `MiP_Battery`
 
 **Signature:** `MiP_Battery(MiP &mip)`
 
-Constructs the battery manager.
+**Summary:** Constructs the battery manager.
 
 **Parameters:**
 
@@ -18,11 +18,11 @@ Constructs the battery manager.
 
 ---
 
-### readVoltage
+### `readVoltage`
 
 **Signature:** `float readVoltage()`
 
-Reads the current battery voltage of the MiP robot.
+**Summary:** Reads MiP's cached battery voltage. The voltage is read from MiP's periodic status updates and is never more than 30 seconds old.
 
 **Details:**
 

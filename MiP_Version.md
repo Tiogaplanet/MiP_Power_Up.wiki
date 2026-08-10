@@ -2,13 +2,13 @@
 
 Manages reading the MiP robot's hardware and software versions.
 
-## Public Members & Functions
+## Public Elements
 
-### MIP_CMD_GET_SOFTWARE_VERSION
+### `MIP_CMD_GET_SOFTWARE_VERSION`
 
 **Signature:** `constexpr uint8_t MIP_CMD_GET_SOFTWARE_VERSION`
 
-MiP protocol command bytes used by the version tracking subsystem.
+**Summary:** MiP protocol command bytes used by the version tracking subsystem.
 
 **Details:**
 
@@ -16,17 +16,17 @@ These values are placed in the first byte of requests sent to the MiP (and appea
 
 ---
 
-### MIP_CMD_GET_HARDWARE_INFO
+### `MIP_CMD_GET_HARDWARE_INFO`
 
 **Signature:** `constexpr uint8_t MIP_CMD_GET_HARDWARE_INFO`
 
 ---
 
-### MiP_Version
+### `MiP_Version`
 
 **Signature:** `MiP_Version(MiP &mip)`
 
-Constructs the Version manager.
+**Summary:** Constructs the Version manager.
 
 **Parameters:**
 
@@ -36,11 +36,11 @@ Constructs the Version manager.
 
 ---
 
-### readSoftware
+### `readSoftware`
 
 **Signature:** `void readSoftware(MiPSoftwareVersion &software)`
 
-Reads the MiP's software version information.
+**Summary:** Reads the MiP's software version information.
 
 **Parameters:**
 
@@ -50,11 +50,11 @@ Reads the MiP's software version information.
 
 ---
 
-### readHardware
+### `readHardware`
 
 **Signature:** `void readHardware(MiPHardwareInfo &hardware)`
 
-Reads the MiP's hardware information.
+**Summary:** Reads the MiP's hardware information.
 
 **Parameters:**
 
@@ -64,19 +64,19 @@ Reads the MiP's hardware information.
 
 ---
 
-### readMPUString
+### `readMPUString`
 
 **Signature:** `const char * readMPUString() const`
 
-Returns the semver string of this Arduino library (e.g. "2.0.1").
+**Summary:** Returns the semver string of this Arduino library (e.g. "2.0.1").
 
 ---
 
-### readMPUNumber
+### `readMPUNumber`
 
 **Signature:** `uint32_t readMPUNumber() const`
 
-Returns the encoded integer version number (e.g. 20001 for 2.0.1).
+**Summary:** Returns the encoded integer version number (e.g. 20001 for 2.0.1).
 
 ---
 

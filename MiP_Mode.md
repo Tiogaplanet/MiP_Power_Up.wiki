@@ -2,13 +2,13 @@
 
 Manages MiP's modes.
 
-## Public Members & Functions
+## Public Elements
 
-### MIP_CMD_SET_GAME_MODE
+### `MIP_CMD_SET_GAME_MODE`
 
 **Signature:** `constexpr uint8_t MIP_CMD_SET_GAME_MODE`
 
-MiP protocol command bytes used by the mode subsystem.
+**Summary:** MiP protocol command bytes used by the mode subsystem.
 
 **Details:**
 
@@ -16,17 +16,17 @@ These values are placed in the first byte of requests sent to the MiP (and appea
 
 ---
 
-### MIP_CMD_GET_GAME_MODE
+### `MIP_CMD_GET_GAME_MODE`
 
 **Signature:** `constexpr uint8_t MIP_CMD_GET_GAME_MODE`
 
 ---
 
-### MiP_Mode
+### `MiP_Mode`
 
 **Signature:** `MiP_Mode(MiP &mip)`
 
-Constructs the mode manager.
+**Summary:** Constructs the mode manager.
 
 **Parameters:**
 
@@ -36,11 +36,11 @@ Constructs the mode manager.
 
 ---
 
-### enableApp
+### `enableApp`
 
 **Signature:** `void enableApp()`
 
-Switches MiP into App Mode.
+**Summary:** Switches MiP into App Mode.
 
 **Details:**
 
@@ -48,11 +48,11 @@ Verified operation (command sent + state read back with retry).
 
 ---
 
-### enableCage
+### `enableCage`
 
 **Signature:** `void enableCage()`
 
-Switches MiP into Cage Mode.
+**Summary:** Switches MiP into Cage Mode.
 
 **Details:**
 
@@ -60,11 +60,11 @@ Verified operation (command sent + state read back with retry).
 
 ---
 
-### enableDance
+### `enableDance`
 
 **Signature:** `void enableDance()`
 
-Switches MiP into Dance Mode.
+**Summary:** Switches MiP into Dance Mode.
 
 **Details:**
 
@@ -72,11 +72,11 @@ Verified operation (command sent + state read back with retry).
 
 ---
 
-### enableStack
+### `enableStack`
 
 **Signature:** `void enableStack()`
 
-Switches MiP into Stack Mode.
+**Summary:** Switches MiP into Stack Mode.
 
 **Details:**
 
@@ -84,11 +84,11 @@ Verified operation (command sent + state read back with retry).
 
 ---
 
-### enableTrick
+### `enableTrick`
 
 **Signature:** `void enableTrick()`
 
-Switches MiP into Trick Mode.
+**Summary:** Switches MiP into Trick Mode.
 
 **Details:**
 
@@ -96,11 +96,11 @@ Verified operation (command sent + state read back with retry).
 
 ---
 
-### enableRoam
+### `enableRoam`
 
 **Signature:** `void enableRoam()`
 
-Switches MiP into Roam Mode.
+**Summary:** Switches MiP into Roam Mode.
 
 **Details:**
 
@@ -108,61 +108,61 @@ Verified operation (command sent + state read back with retry).
 
 ---
 
-### isAppEnabled
+### `isAppEnabled`
 
 **Signature:** `bool isAppEnabled()`
 
-Checks if App Mode is currently active.
+**Summary:** Checks if App Mode is currently active.
 
 **Returns:** true if in App Mode.
 
 ---
 
-### isCageEnabled
+### `isCageEnabled`
 
 **Signature:** `bool isCageEnabled()`
 
-Checks if Cage Mode is currently active.
+**Summary:** Checks if Cage Mode is currently active.
 
 **Returns:** true if in Cage Mode.
 
 ---
 
-### isDanceEnabled
+### `isDanceEnabled`
 
 **Signature:** `bool isDanceEnabled()`
 
-Checks if Dance Mode is currently active.
+**Summary:** Checks if Dance Mode is currently active.
 
 **Returns:** true if in Dance Mode.
 
 ---
 
-### isStackEnabled
+### `isStackEnabled`
 
 **Signature:** `bool isStackEnabled()`
 
-Checks if Stack Mode is currently active.
+**Summary:** Checks if Stack Mode is currently active.
 
 **Returns:** true if in Stack Mode.
 
 ---
 
-### isTrickEnabled
+### `isTrickEnabled`
 
 **Signature:** `bool isTrickEnabled()`
 
-Checks if Trick Mode is currently active.
+**Summary:** Checks if Trick Mode is currently active.
 
 **Returns:** true if in Trick Mode.
 
 ---
 
-### isRoamEnabled
+### `isRoamEnabled`
 
 **Signature:** `bool isRoamEnabled()`
 
-Checks if Roam Mode is currently active.
+**Summary:** Checks if Roam Mode is currently active.
 
 **Returns:** true if in Roam Mode.
 

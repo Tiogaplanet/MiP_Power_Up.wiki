@@ -2,13 +2,13 @@
 
 Manages MiP's odometer monitoring.
 
-## Public Members & Functions
+## Public Elements
 
-### MIP_CMD_READ_ODOMETER
+### `MIP_CMD_READ_ODOMETER`
 
 **Signature:** `constexpr uint8_t MIP_CMD_READ_ODOMETER`
 
-MiP protocol command bytes used by the odometer subsystem.
+**Summary:** MiP protocol command bytes used by the odometer subsystem.
 
 **Details:**
 
@@ -16,17 +16,17 @@ These values are placed in the first byte of requests sent to the MiP (and appea
 
 ---
 
-### MIP_CMD_RESET_ODOMETER
+### `MIP_CMD_RESET_ODOMETER`
 
 **Signature:** `constexpr uint8_t MIP_CMD_RESET_ODOMETER`
 
 ---
 
-### MiP_Odometer
+### `MiP_Odometer`
 
 **Signature:** `MiP_Odometer(MiP &mip)`
 
-Constructs the odometer manager.
+**Summary:** Constructs the odometer manager.
 
 **Parameters:**
 
@@ -36,11 +36,11 @@ Constructs the odometer manager.
 
 ---
 
-### read
+### `read`
 
 **Signature:** `float read()`
 
-Reads the total distance travelled by the MiP.
+**Summary:** Reads the total distance travelled by the MiP.
 
 **Details:**
 
@@ -50,11 +50,11 @@ Performs a verified read with automatic retries on error.
 
 ---
 
-### reset
+### `reset`
 
 **Signature:** `void reset()`
 
-Resets the odometer distance to zero.
+**Summary:** Resets the odometer distance to zero.
 
 ---
 

@@ -2,45 +2,43 @@
 
 Manages access to MiP's EEPROM for reading and writing.
 
-## Public Members & Functions
+## Public Elements
 
-### MIP_CMD_SET_USER_DATA
+### `MIP_CMD_SET_USER_DATA`
 
 **Signature:** `constexpr uint8_t MIP_CMD_SET_USER_DATA`
 
-MiP protocol command bytes used by the EEPROM subsystem.
-
-**Details:**
-
-These values are placed in the first byte of requests sent to the MiP (and appear in the corresponding responses). See the official MiP BLE Protocol for the complete list.
+**Summary:** MiP protocol command to write to EEPROM.
 
 ---
 
-### MIP_CMD_GET_USER_DATA
+### `MIP_CMD_GET_USER_DATA`
 
 **Signature:** `constexpr uint8_t MIP_CMD_GET_USER_DATA`
 
+**Summary:** MiP protocol command to read from EEPROM.
+
 ---
 
-### BASE_EEPROM_ADDRESS
+### `BASE_EEPROM_ADDRESS`
 
 **Signature:** `constexpr uint8_t BASE_EEPROM_ADDRESS`
 
-The EEPROM boundaries. Attempts to write outside these addresses will fail.
+**Summary:** The EEPROM boundaries. Attempts to write outside these addresses will fail.
 
 ---
 
-### LAST_EEPROM_ADDRESS
+### `LAST_EEPROM_ADDRESS`
 
 **Signature:** `constexpr uint8_t LAST_EEPROM_ADDRESS`
 
 ---
 
-### MiP_EEPROM
+### `MiP_EEPROM`
 
 **Signature:** `MiP_EEPROM(MiP &mip)`
 
-Constructs the EEPROM manager.
+**Summary:** Constructs the EEPROM manager.
 
 **Parameters:**
 
@@ -50,11 +48,11 @@ Constructs the EEPROM manager.
 
 ---
 
-### read
+### `read`
 
 **Signature:** `uint8_t read(uint8_t addressOffset)`
 
-Reads a byte from the MiP's user EEPROM area.
+**Summary:** Reads a byte from the MiP's user EEPROM area.
 
 **Details:**
 
@@ -70,11 +68,11 @@ Performs a verified read with retries on communication errors.
 
 ---
 
-### write
+### `write`
 
 **Signature:** `void write(uint8_t addressOffset, uint8_t userData)`
 
-Writes a byte to the MiP's user EEPROM area and verifies it.
+**Summary:** Writes a byte to the MiP's user EEPROM area and verifies it.
 
 **Details:**
 

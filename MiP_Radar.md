@@ -2,13 +2,13 @@
 
 Manages MiP's radar system.
 
-## Public Members & Functions
+## Public Elements
 
-### MIP_CMD_GET_GESTURE_RADAR_MODE
+### `MIP_CMD_GET_GESTURE_RADAR_MODE`
 
 **Signature:** `constexpr uint8_t MIP_CMD_GET_GESTURE_RADAR_MODE`
 
-MiP protocol command bytes used by the radar subsystem.
+**Summary:** MiP protocol command bytes used by the radar subsystem.
 
 **Details:**
 
@@ -16,23 +16,23 @@ These values are placed in the first byte of requests sent to the MiP (and appea
 
 ---
 
-### MIP_CMD_SET_GESTURE_RADAR_MODE
+### `MIP_CMD_SET_GESTURE_RADAR_MODE`
 
 **Signature:** `constexpr uint8_t MIP_CMD_SET_GESTURE_RADAR_MODE`
 
 ---
 
-### MIP_CMD_GET_RADAR_RESPONSE
+### `MIP_CMD_GET_RADAR_RESPONSE`
 
 **Signature:** `constexpr uint8_t MIP_CMD_GET_RADAR_RESPONSE`
 
 ---
 
-### MiP_Radar
+### `MiP_Radar`
 
 **Signature:** `MiP_Radar(MiP &mip)`
 
-Constructs the radar manager.
+**Summary:** Constructs the radar manager.
 
 **Parameters:**
 
@@ -42,17 +42,17 @@ Constructs the radar manager.
 
 ---
 
-### clear
+### `clear`
 
 **Signature:** `void clear()`
 
 ---
 
-### enable
+### `enable`
 
 **Signature:** `void enable()`
 
-Enables radar tracking mode on the MiP.
+**Summary:** Enables radar tracking mode on the MiP.
 
 **Details:**
 
@@ -60,11 +60,11 @@ Uses verified mode switching (command + read-back confirmation with retry).
 
 ---
 
-### disable
+### `disable`
 
 **Signature:** `void disable()`
 
-Disables radar tracking mode.
+**Summary:** Disables radar tracking mode.
 
 **Details:**
 
@@ -72,21 +72,21 @@ Uses verified mode switching (command + read-back confirmation with retry).
 
 ---
 
-### isEnabled
+### `isEnabled`
 
 **Signature:** `bool isEnabled()`
 
-Checks whether radar tracking mode is currently active.
+**Summary:** Checks whether radar tracking mode is currently active.
 
 **Returns:** true if radar mode is enabled.
 
 ---
 
-### read
+### `read`
 
 **Signature:** `MiPRadar read()`
 
-Reads the most recent radar tracking data.
+**Summary:** Reads the most recent radar tracking data.
 
 **Details:**
 
@@ -96,11 +96,11 @@ Uses cached value from the latest OOB status event. Processes pending serial dat
 
 ---
 
-### processEvent
+### `processEvent`
 
 **Signature:** `void processEvent(uint8_t radarCode)`
 
-Handles an incoming radar OOB event from the transport layer.
+**Summary:** Handles an incoming radar OOB event from the transport layer.
 
 **Details:**
 

@@ -2,13 +2,13 @@
 
 Manages MiP's wifi capability.
 
-## Public Members & Functions
+## Public Elements
 
-### MiP_Wifi
+### `MiP_Wifi`
 
 **Signature:** `MiP_Wifi(MiP &mip)`
 
-Constructs the wifi manager.
+**Summary:** Constructs the wifi manager.
 
 **Parameters:**
 
@@ -18,11 +18,11 @@ Constructs the wifi manager.
 
 ---
 
-### begin
+### `begin`
 
 **Signature:** `uint8_t begin(const char *ssid, const char *password, const char *hostname)`
 
-Wraps WiFi.begin(). Connects to a wireless access point and loads the MPU:D1 mini with OTA programming support.
+**Summary:** Wraps WiFi.begin(). Connects to a wireless access point and loads the MPU:D1 mini with OTA programming support.
 
 **Parameters:**
 
@@ -36,37 +36,31 @@ Wraps WiFi.begin(). Connects to a wireless access point and loads the MPU:D1 min
 
 ---
 
-### connect
+### `connect`
 
 **Signature:** `uint8_t connect()`
 
-Wraps WiFi.connect(). While attempting to connect, MiP's eyes light up in a Knight Rider-style back-and-forth animation.
+**Summary:** Wraps WiFi.connect(). While attempting to connect, MiP's eyes light up in a Knight Rider-style back-and-forth animation.
 
 **Returns:** WL_CONNECTED if the connection attempt was successful, else it returns the error code from WiFi.connect().
 
 ---
 
-### enableAirplaneMode
+### `enableAirplaneMode`
 
 **Signature:** `void enableAirplaneMode()`
 
-Turns off WiFi and Bluetooth. If MiP is in app mode, which requires Bluetooth, MiP is switched to its default gesture mode.
+**Summary:** Turns off WiFi and Bluetooth. If MiP is in app mode, which requires Bluetooth, MiP is switched to its default gesture mode.
 
 ---
 
-### disableAirplaneMode
+### `disableAirplaneMode`
 
 **Signature:** `uint8_t disableAirplaneMode()`
 
-Turns the WiFi radio on and attempts to connect to the last access point to which MiP was connected.
+**Summary:** Turns the WiFi radio on and attempts to connect to the last access point to which MiP was connected.
 
 **Returns:** WL_CONNECTED if the connection attempt was successful, else it returns the error code from WiFi.connect().
-
----
-
-### clear
-
-**Signature:** `void clear()`
 
 ---
 

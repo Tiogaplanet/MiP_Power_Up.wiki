@@ -2,13 +2,13 @@
 
 Manages reading the MiP robot's weight sensor.
 
-## Public Members & Functions
+## Public Elements
 
-### MIP_CMD_GET_WEIGHT
+### `MIP_CMD_GET_WEIGHT`
 
 **Signature:** `constexpr uint8_t MIP_CMD_GET_WEIGHT`
 
-MiP protocol command bytes used by the weight detection subsystem.
+**Summary:** MiP protocol command bytes used by the weight detection subsystem.
 
 **Details:**
 
@@ -16,11 +16,11 @@ These values are placed in the first byte of requests sent to the MiP (and appea
 
 ---
 
-### MiP_Weight
+### `MiP_Weight`
 
 **Signature:** `MiP_Weight(MiP &mip)`
 
-Constructs the Weight manager.
+**Summary:** Constructs the Weight manager.
 
 **Parameters:**
 
@@ -30,29 +30,23 @@ Constructs the Weight manager.
 
 ---
 
-### processEvent
+### `processEvent`
 
 **Signature:** `void processEvent(int8_t weightValue)`
 
 ---
 
-### read
+### `read`
 
 **Signature:** `int8_t read()`
 
-Reads the current weight on the MiP's weight sensor.
+**Summary:** Reads the current weight on the MiP's weight sensor.
 
 **Details:**
 
 Uses cached data from recent OOB events if available; otherwise performs a verified read with automatic retries.
 
 **Returns:** Current weight in grams (signed), or 0 on error.
-
----
-
-### clear
-
-**Signature:** `void clear()`
 
 ---
 

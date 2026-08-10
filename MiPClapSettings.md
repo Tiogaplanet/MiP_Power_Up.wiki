@@ -2,27 +2,27 @@
 
 Current clap detection settings.
 
-## Public Members & Functions
+## Public Elements
 
-### enabled
+### `enabled`
 
 **Signature:** `MiPClapEnabled enabled`
 
 ---
 
-### delay
+### `delay`
 
 **Signature:** `uint16_t delay`
 
 ---
 
-### MiPClapSettings
+### `MiPClapSettings`
 
 **Signature:** `MiPClapSettings()`
 
 ---
 
-### clear
+### `clear`
 
 **Signature:** `void clear()`
 

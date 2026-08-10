@@ -2,13 +2,13 @@
 
 Manages MiP's eye LEDs.
 
-## Public Members & Functions
+## Public Elements
 
-### MIP_CMD_SET_HEAD_LEDS
+### `MIP_CMD_SET_HEAD_LEDS`
 
 **Signature:** `constexpr uint8_t MIP_CMD_SET_HEAD_LEDS`
 
-MiP protocol command bytes used by the head LED subsystem.
+**Summary:** MiP protocol command bytes used by the head LED subsystem.
 
 **Details:**
 
@@ -16,17 +16,17 @@ These values are placed in the first byte of requests sent to the MiP (and appea
 
 ---
 
-### MIP_CMD_GET_HEAD_LEDS
+### `MIP_CMD_GET_HEAD_LEDS`
 
 **Signature:** `constexpr uint8_t MIP_CMD_GET_HEAD_LEDS`
 
 ---
 
-### MiP_HeadLEDs
+### `MiP_HeadLEDs`
 
 **Signature:** `MiP_HeadLEDs(MiP &mip)`
 
-Constructs the eye LED manager.
+**Summary:** Constructs the eye LED manager.
 
 **Parameters:**
 
@@ -36,11 +36,11 @@ Constructs the eye LED manager.
 
 ---
 
-### read
+### `read`
 
 **Signature:** `void read(MiPHeadLEDs &headLEDs)`
 
-Reads the current state of all four head LEDs.
+**Summary:** Reads the current state of all four head LEDs.
 
 **Details:**
 
@@ -54,11 +54,11 @@ Performs a verified read with retries on communication failure.
 
 ---
 
-### write
+### `write`
 
 **Signature:** `void write(MiPHeadLED led1, MiPHeadLED led2, MiPHeadLED led3, MiPHeadLED led4)`
 
-Sets all four head LEDs and verifies the change.
+**Summary:** Sets all four head LEDs and verifies the change.
 
 **Details:**
 
@@ -75,11 +75,11 @@ Sends the command and reads back the state to confirm success. Retries automatic
 
 ---
 
-### write
+### `write`
 
 **Signature:** `void write(const MiPHeadLEDs &headLEDs)`
 
-Sets all four head LEDs using a struct and verifies the change.
+**Summary:** Sets all four head LEDs using a struct and verifies the change.
 
 **Parameters:**
 
@@ -89,11 +89,11 @@ Sets all four head LEDs using a struct and verifies the change.
 
 ---
 
-### unverifiedWrite
+### `unverifiedWrite`
 
 **Signature:** `void unverifiedWrite(MiPHeadLED led1, MiPHeadLED led2, MiPHeadLED led3, MiPHeadLED led4)`
 
-Sets all four head LEDs without verification (fire-and-forget).
+**Summary:** Sets all four head LEDs without verification (fire-and-forget).
 
 **Details:**
 
@@ -110,11 +110,11 @@ Faster than the verified version but provides no confirmation that the command s
 
 ---
 
-### unverifiedWrite
+### `unverifiedWrite`
 
 **Signature:** `void unverifiedWrite(const MiPHeadLEDs &headLEDs)`
 
-Sets all four head LEDs using a struct without verification.
+**Summary:** Sets all four head LEDs using a struct without verification.
 
 **Parameters:**
 

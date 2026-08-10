@@ -1,44 +1,46 @@
 # Class `MiP_Clap`
 
-Manages MiP's clap detection system.
+MiP_Clap manages MiP's clap detection system, from enabling to disabling, configuring, and reporting on detected clap events.
 
-## Public Members & Functions
+## Public Elements
 
-### MIP_CMD_ENABLE_CLAP
+### `MIP_CMD_ENABLE_CLAP`
 
 **Signature:** `constexpr uint8_t MIP_CMD_ENABLE_CLAP`
 
-MiP protocol command bytes used by the clap detection subsystem.
-
-**Details:**
-
-These values are placed in the first byte of requests sent to the MiP (and appear in the corresponding responses). See the official MiP BLE Protocol for the complete list.
+**Summary:** The MiP protocol command to enable MiP's clap detection system.
 
 ---
 
-### MIP_CMD_CLAP_RESPONSE
+### `MIP_CMD_CLAP_RESPONSE`
 
 **Signature:** `constexpr uint8_t MIP_CMD_CLAP_RESPONSE`
 
+**Summary:** The MiP protocol response reporting the number of claps detected.
+
 ---
 
-### MIP_CMD_SET_CLAP_DELAY
+### `MIP_CMD_SET_CLAP_DELAY`
 
 **Signature:** `constexpr uint8_t MIP_CMD_SET_CLAP_DELAY`
 
+**Summary:** The MiP protocol command to set the minimum delay time between claps.
+
 ---
 
-### MIP_CMD_GET_CLAP_SETTINGS
+### `MIP_CMD_GET_CLAP_SETTINGS`
 
 **Signature:** `constexpr uint8_t MIP_CMD_GET_CLAP_SETTINGS`
 
+**Summary:** The MiP protocol command to read MiP's clap detection settings.
+
 ---
 
-### MiP_Clap
+### `MiP_Clap`
 
 **Signature:** `MiP_Clap(MiP &mip)`
 
-Constructs the Clap system manager.
+**Summary:** Constructs the clap system manager.
 
 **Parameters:**
 
@@ -48,105 +50,73 @@ Constructs the Clap system manager.
 
 ---
 
-### processEvent
-
-**Signature:** `void processEvent(uint8_t clapCode)`
-
----
-
-### enableEvents
+### `enableEvents`
 
 **Signature:** `void enableEvents()`
 
-Enables clap event reporting from the MiP robot.
-
-**Details:**
-
-This verified method sends the enable command and reads back settings to confirm success. It retries on failure.
+**Summary:** Enables MiP's clap event reporting. This verified method sends the enable command and reads back settings to confirm success. It retries on failure.
 
 ---
 
-### disableEvents
+### `disableEvents`
 
 **Signature:** `void disableEvents()`
 
-Disables clap event reporting from the MiP robot.
-
-**Details:**
-
-This verified method sends the disable command and reads back settings to confirm success. It retries on failure.
+**Summary:** Disables clap event reporting from MiP. This verified method sends the disable command and reads back settings to confirm success. It retries on failure.
 
 ---
 
-### areEventsEnabled
+### `areEventsEnabled`
 
 **Signature:** `bool areEventsEnabled()`
 
-Checks if clap event reporting is currently enabled.
+**Summary:** Checks if clap event reporting is currently enabled.
 
 **Returns:** true if enabled, false otherwise.
 
 ---
 
-### availableEvents
+### `availableEvents`
 
 **Signature:** `uint8_t availableEvents()`
 
-Returns the number of unread clap events in the queue.
-
-**Details:**
-
-Processes any pending serial data first to update the queue.
+**Summary:** Returns the number of unread clap events in the queue. Processes any pending serial data first to update the queue.
 
 **Returns:** Number of available clap events.
 
 ---
 
-### readEvent
+### `readEvent`
 
 **Signature:** `uint8_t readEvent()`
 
-Reads the next available clap event from the queue.
-
-**Details:**
-
-Processes pending serial data first. If no event is available, sets last error to MIP_ERROR_NO_EVENT.
+**Summary:** Reads the next available clap event from the queue. Processes pending serial data first. If no event is available, sets last error to MIP_ERROR_NO_EVENT.
 
 **Returns:** The clap event code, or 0 if none available.
 
 ---
 
-### readDelay
+### `readDelay`
 
 **Signature:** `uint16_t readDelay()`
 
-Reads the current clap delay setting.
+**Summary:** Reads the current clap delay setting.
 
 **Returns:** The delay in milliseconds between clap events. Returns 0 on error.
 
 ---
 
-### writeDelay
+### `writeDelay`
 
 **Signature:** `void writeDelay(uint16_t delay)`
 
-Sets the minimum delay between clap events.
-
-**Details:**
-
-Verified method: sends the new delay and confirms by reading back the settings. Retries automatically on mismatch or error.
+**Summary:** Sets the minimum delay between clap events. Verified method: sends the new delay and confirms by reading back the settings. Retries automatically on mismatch or error.
 
 **Parameters:**
 
 | Parameter | Description |
 |:---|:---|
 | `delay` | Delay in milliseconds between allowed clap reports. |
-
----
-
-### clear
-
-**Signature:** `void clear()`
 
 ---
 

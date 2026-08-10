@@ -2,13 +2,13 @@
 
 Manages reporitng of MiP's position.
 
-## Public Members & Functions
+## Public Elements
 
-### MiP_Position
+### `MiP_Position`
 
 **Signature:** `MiP_Position(MiP &mip)`
 
-Constructs the position manager.
+**Summary:** Constructs the position manager.
 
 **Parameters:**
 
@@ -18,11 +18,11 @@ Constructs the position manager.
 
 ---
 
-### read
+### `read`
 
 **Signature:** `MiPPosition read()`
 
-Reads the current physical position or orientation of the MiP.
+**Summary:** Reads the current physical position or orientation of the MiP.
 
 **Details:**
 
@@ -32,71 +32,71 @@ Uses cached status data (updated automatically from OOB events). No new serial r
 
 ---
 
-### isOnBack
+### `isOnBack`
 
 **Signature:** `bool isOnBack()`
 
-Checks if the MiP is lying on its back.
+**Summary:** Checks if the MiP is lying on its back.
 
 **Returns:** true if on its back.
 
 ---
 
-### isFaceDown
+### `isFaceDown`
 
 **Signature:** `bool isFaceDown()`
 
-Checks if the MiP is face down.
+**Summary:** Checks if the MiP is face down.
 
 **Returns:** true if face down.
 
 ---
 
-### isUpright
+### `isUpright`
 
 **Signature:** `bool isUpright()`
 
-Checks if the MiP is upright.
+**Summary:** Checks if the MiP is upright.
 
 **Returns:** true if upright.
 
 ---
 
-### isPickedUp
+### `isPickedUp`
 
 **Signature:** `bool isPickedUp()`
 
-Checks if the MiP has been picked up.
+**Summary:** Checks if the MiP has been picked up.
 
 **Returns:** true if picked up.
 
 ---
 
-### isHandStanding
+### `isHandStanding`
 
 **Signature:** `bool isHandStanding()`
 
-Checks if the MiP is in a hand-standing position.
+**Summary:** Checks if the MiP is in a hand-standing position.
 
 **Returns:** true if hand-standing.
 
 ---
 
-### isFaceDownOnTray
+### `isFaceDownOnTray`
 
 **Signature:** `bool isFaceDownOnTray()`
 
-Checks if the MiP is face down on its tray.
+**Summary:** Checks if the MiP is face down on its tray.
 
 **Returns:** true if face down on tray.
 
 ---
 
-### isOnBackWithKickstand
+### `isOnBackWithKickstand`
 
 **Signature:** `bool isOnBackWithKickstand()`
 
-Checks if the MiP is on its back with the kickstand deployed.
+**Summary:** Checks if the MiP is on its back with the kickstand deployed.
 
 **Returns:** true if on back with kickstand.
 

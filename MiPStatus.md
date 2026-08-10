@@ -2,27 +2,27 @@
 
 MiP's current position and battery voltage.
 
-## Public Members & Functions
+## Public Elements
 
-### battery
+### `battery`
 
 **Signature:** `float battery`
 
 ---
 
-### position
+### `position`
 
 **Signature:** `MiPPosition position`
 
 ---
 
-### MiPStatus
+### `MiPStatus`
 
 **Signature:** `MiPStatus()`
 
 ---
 
-### clear
+### `clear`
 
 **Signature:** `void clear()`
 

@@ -1,38 +1,38 @@
 # Class `MiP_ChestLED`
 
-Manages MiP's chest LED.
+MiP_ChestLED provides functions to read from and write to MiP's chest LED, allowing the setting of color and flash time.
 
-## Public Members & Functions
+## Public Elements
 
-### MIP_CMD_GET_CHEST_LED
+### `MIP_CMD_GET_CHEST_LED`
 
 **Signature:** `constexpr uint8_t MIP_CMD_GET_CHEST_LED`
 
-MiP protocol command bytes used by the chest LED subsystem.
-
-**Details:**
-
-These values are placed in the first byte of requests sent to the MiP (and appear in the corresponding responses). See the official MiP BLE Protocol for the complete list.
+**Summary:** The MiP protocol command to read the chest LED color.
 
 ---
 
-### MIP_CMD_SET_CHEST_LED
+### `MIP_CMD_SET_CHEST_LED`
 
 **Signature:** `constexpr uint8_t MIP_CMD_SET_CHEST_LED`
 
+**Summary:** The MiP protocol command to set the chest LED color.
+
 ---
 
-### MIP_CMD_FLASH_CHEST_LED
+### `MIP_CMD_FLASH_CHEST_LED`
 
 **Signature:** `constexpr uint8_t MIP_CMD_FLASH_CHEST_LED`
 
+**Summary:** The MiP protocol command to flash the chest LED.
+
 ---
 
-### MiP_ChestLED
+### `MiP_ChestLED`
 
 **Signature:** `MiP_ChestLED(MiP &mip)`
 
-Constructs the chest LED manager.
+**Summary:** Constructs the chest LED manager.
 
 **Parameters:**
 
@@ -42,11 +42,11 @@ Constructs the chest LED manager.
 
 ---
 
-### read
+### `read`
 
 **Signature:** `void read(MiPChestLED &chestLED)`
 
-Reads the current RGB state and flash timings of the chest LED.
+**Summary:** Reads the current RGB state and flash timings of the chest LED.
 
 **Details:**
 
@@ -63,11 +63,11 @@ A reference to a MiPChestLED object where the retrieved data will be stored.
 
 ---
 
-### write
+### `write`
 
 **Signature:** `void write(uint8_t red, uint8_t green, uint8_t blue)`
 
-Sets the chest LED to a solid RGB color and verifies the change.
+**Summary:** Sets the chest LED to a solid RGB color and verifies the change.
 
 **Details:**
 
@@ -105,11 +105,11 @@ Intensity for the blue channel (0-255). Note: MiP truncates the lower 2 bits.
 
 ---
 
-### write
+### `write`
 
 **Signature:** `void write(uint8_t red, uint8_t green, uint8_t blue, uint16_t onTime, uint16_t offTime)`
 
-Sets the chest LED to flash an RGB color at a specific interval and verifies the change.
+**Summary:** Sets the chest LED to flash an RGB color at a specific interval and verifies the change.
 
 **Details:**
 
@@ -162,11 +162,11 @@ Time in milliseconds the LED stays off. (Converted internally to 20ms ticks).
 
 ---
 
-### write
+### `write`
 
 **Signature:** `void write(const MiPChestLED &chestLED)`
 
-Sets the chest LED to flash an RGB color at a specific interval and verifies the change.
+**Summary:** Sets the chest LED to flash an RGB color at a specific interval and verifies the change.
 
 **Details:**
 
@@ -183,11 +183,11 @@ A MiPChestLED instance.
 
 ---
 
-### unverifiedWrite
+### `unverifiedWrite`
 
 **Signature:** `void unverifiedWrite(uint8_t red, uint8_t green, uint8_t blue)`
 
-Sets the chest LED to a solid RGB color without verifying the change.
+**Summary:** Sets the chest LED to a solid RGB color without verifying the change.
 
 **Details:**
 
@@ -225,11 +225,11 @@ Intensity for the blue channel (0-255).
 
 ---
 
-### unverifiedWrite
+### `unverifiedWrite`
 
 **Signature:** `void unverifiedWrite(uint8_t red, uint8_t green, uint8_t blue, uint16_t onTime, uint16_t offTime)`
 
-Sets the chest LED to a solid RGB color without verifying the change.
+**Summary:** Sets the chest LED to a solid RGB color without verifying the change.
 
 **Details:**
 
@@ -285,11 +285,11 @@ Time in milliseconds the LED stays off. (Converted internally to 20ms ticks).
 
 ---
 
-### unverifiedWrite
+### `unverifiedWrite`
 
 **Signature:** `void unverifiedWrite(const MiPChestLED &chestLED)`
 
-Sets the chest LED to a solid RGB color without verifying the change.
+**Summary:** Sets the chest LED to a solid RGB color without verifying the change.
 
 **Details:**
 

@@ -2,45 +2,45 @@
 
 Chest LED color and flash timing configuration.
 
-## Public Members & Functions
+## Public Elements
 
-### onTime
+### `onTime`
 
 **Signature:** `uint16_t onTime`
 
 ---
 
-### offTime
+### `offTime`
 
 **Signature:** `uint16_t offTime`
 
 ---
 
-### red
+### `red`
 
 **Signature:** `uint8_t red`
 
 ---
 
-### green
+### `green`
 
 **Signature:** `uint8_t green`
 
 ---
 
-### blue
+### `blue`
 
 **Signature:** `uint8_t blue`
 
 ---
 
-### MiPChestLED
+### `MiPChestLED`
 
 **Signature:** `MiPChestLED()`
 
 ---
 
-### clear
+### `clear`
 
 **Signature:** `void clear()`
 

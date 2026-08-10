@@ -2,13 +2,13 @@
 
 Manages MiP's sounds.
 
-## Public Members & Functions
+## Public Elements
 
-### MIP_CMD_PLAY_SOUND
+### `MIP_CMD_PLAY_SOUND`
 
 **Signature:** `constexpr uint8_t MIP_CMD_PLAY_SOUND`
 
-MiP protocol command bytes used by the sound subsystem.
+**Summary:** MiP protocol command bytes used by the sound subsystem.
 
 **Details:**
 
@@ -16,23 +16,23 @@ These values are placed in the first byte of requests sent to the MiP (and appea
 
 ---
 
-### MIP_CMD_SET_VOLUME
+### `MIP_CMD_SET_VOLUME`
 
 **Signature:** `constexpr uint8_t MIP_CMD_SET_VOLUME`
 
 ---
 
-### MIP_CMD_GET_VOLUME
+### `MIP_CMD_GET_VOLUME`
 
 **Signature:** `constexpr uint8_t MIP_CMD_GET_VOLUME`
 
 ---
 
-### MiP_Sound
+### `MiP_Sound`
 
 **Signature:** `MiP_Sound(MiP &mip)`
 
-Constructs the sound manager.
+**Summary:** Constructs the sound manager.
 
 **Parameters:**
 
@@ -42,11 +42,11 @@ Constructs the sound manager.
 
 ---
 
-### beginList
+### `beginList`
 
 **Signature:** `void beginList()`
 
-Starts a new sound list sequence.
+**Summary:** Starts a new sound list sequence.
 
 **Details:**
 
@@ -54,11 +54,11 @@ Must be called before adding entries with addEntryToSoundList().
 
 ---
 
-### addEntryToList
+### `addEntryToList`
 
 **Signature:** `void addEntryToList(MiPSoundIndex sound, uint16_t delay=0, MiPVolume volume=MIP_VOLUME_DEFAULT)`
 
-Adds a sound (with optional delay and volume change) to the current sound list.
+**Summary:** Adds a sound (with optional delay and volume change) to the current sound list.
 
 **Parameters:**
 
@@ -70,11 +70,11 @@ Adds a sound (with optional delay and volume change) to the current sound list.
 
 ---
 
-### playList
+### `playList`
 
 **Signature:** `void playList(uint8_t repeatCount=0)`
 
-Plays the current sound list.
+**Summary:** Plays the current sound list.
 
 **Parameters:**
 
@@ -84,11 +84,11 @@ Plays the current sound list.
 
 ---
 
-### play
+### `play`
 
 **Signature:** `void play(MiPSoundIndex sound, MiPVolume volume=MIP_VOLUME_DEFAULT)`
 
-Plays a single sound at the specified volume.
+**Summary:** Plays a single sound at the specified volume.
 
 **Details:**
 
@@ -103,11 +103,11 @@ Convenience method that builds and plays a one-entry sound list.
 
 ---
 
-### writeVolume
+### `writeVolume`
 
 **Signature:** `void writeVolume(uint8_t volume)`
 
-Sets the MiP speaker volume and verifies the change.
+**Summary:** Sets the MiP speaker volume and verifies the change.
 
 **Details:**
 
@@ -121,11 +121,11 @@ Retries automatically on failure.
 
 ---
 
-### readVolume
+### `readVolume`
 
 **Signature:** `uint8_t readVolume()`
 
-Reads the current speaker volume.
+**Summary:** Reads the current speaker volume.
 
 **Details:**
 
@@ -135,11 +135,11 @@ Performs a verified read with retries.
 
 ---
 
-### end
+### `end`
 
 **Signature:** `void end()`
 
-Cleans up the sound subsystem upon end.
+**Summary:** Cleans up the sound subsystem upon end.
 
 **Details:**
 

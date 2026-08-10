@@ -20,77 +20,41 @@ Size
 
 Maximum number of elements the queue can hold.
 
-## Public Members & Functions
+## Public Elements
 
-### m_elements
-
-**Signature:** `ElementType m_elements[Size]`
-
----
-
-### m_count
-
-**Signature:** `uint8_t m_count`
-
----
-
-### m_readIndex
-
-**Signature:** `uint8_t m_readIndex`
-
----
-
-### m_writeIndex
-
-**Signature:** `uint8_t m_writeIndex`
-
----
-
-### CircularQueue
+### `CircularQueue`
 
 **Signature:** `CircularQueue()`
 
 ---
 
-### clear
+### `clear`
 
 **Signature:** `void clear()`
 
 ---
 
-### isEmpty
+### `isEmpty`
 
 **Signature:** `bool isEmpty()`
 
 ---
 
-### available
+### `available`
 
 **Signature:** `uint8_t available()`
 
 ---
 
-### push
+### `push`
 
 **Signature:** `void push(const ElementType &element)`
 
 ---
 
-### pop
+### `pop`
 
 **Signature:** `bool pop(ElementType &element)`
-
----
-
-### advanceWriteIndex
-
-**Signature:** `void advanceWriteIndex()`
-
----
-
-### advanceReadIndex
-
-**Signature:** `void advanceReadIndex()`
 
 ---
 
