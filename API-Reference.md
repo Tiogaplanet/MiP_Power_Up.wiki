@@ -2,7 +2,6 @@
 
 List of all library classes:
 
-- **[CircularQueue](CircularQueue)**
 - **[MiP](MiP)**
 - **[MiPChestLED](MiPChestLED)**
 - **[MiPClapSettings](MiPClapSettings)**
@@ -30,3 +29,4 @@ List of all library classes:
 - **[MiP_Version](MiP_Version)**
 - **[MiP_Weight](MiP_Weight)**
 - **[MiP_Wifi](MiP_Wifi)**
+- **[mip_detail::CircularQueue](mip_detail__CircularQueue)**

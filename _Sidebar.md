@@ -5,7 +5,6 @@
 
 #### Classes
 
-- [CircularQueue](CircularQueue)
 - [MiP](MiP)
 - [MiPChestLED](MiPChestLED)
 - [MiPClapSettings](MiPClapSettings)
@@ -33,3 +32,4 @@
 - [MiP_Version](MiP_Version)
 - [MiP_Weight](MiP_Weight)
 - [MiP_Wifi](MiP_Wifi)
+- [mip_detail::CircularQueue](mip_detail__CircularQueue)
