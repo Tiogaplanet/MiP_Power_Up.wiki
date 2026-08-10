@@ -14,7 +14,7 @@ Manages reporting of MiP's physical orientation and stance position.
 
 **Signature:** `MiPPosition read()`
 
-**Summary:** Reads the current physical position or orientation of the MiP.
+**Summary:** Reads MiP's current physical position or orientation.
 
 **Details:**
 
@@ -28,7 +28,7 @@ Uses cached status data (updated automatically from Out-Of-Band status events). 
 
 **Signature:** `bool isOnBack()`
 
-**Summary:** Checks if the MiP is lying on its back.
+**Summary:** Checks if MiP is lying on its back.
 
 **Returns:** true if MiP is lying on its back, false otherwise.
 
@@ -38,7 +38,7 @@ Uses cached status data (updated automatically from Out-Of-Band status events). 
 
 **Signature:** `bool isFaceDown()`
 
-**Summary:** Checks if the MiP is face down.
+**Summary:** Checks if MiP is face down.
 
 **Returns:** true if MiP is lying face down, false otherwise.
 
@@ -48,7 +48,7 @@ Uses cached status data (updated automatically from Out-Of-Band status events). 
 
 **Signature:** `bool isUpright()`
 
-**Summary:** Checks if the MiP is upright.
+**Summary:** Checks if MiP is upright.
 
 **Returns:** true if MiP is standing upright, false otherwise.
 
@@ -58,7 +58,7 @@ Uses cached status data (updated automatically from Out-Of-Band status events). 
 
 **Signature:** `bool isPickedUp()`
 
-**Summary:** Checks if the MiP has been picked up.
+**Summary:** Checks if MiP has been picked up.
 
 **Returns:** true if MiP is currently picked up off the surface, false otherwise.
 
@@ -68,7 +68,7 @@ Uses cached status data (updated automatically from Out-Of-Band status events). 
 
 **Signature:** `bool isHandStanding()`
 
-**Summary:** Checks if the MiP is in a hand-standing position.
+**Summary:** Checks if MiP is in a hand-standing position.
 
 **Returns:** true if MiP is in a hand-stand position, false otherwise.
 
@@ -78,7 +78,7 @@ Uses cached status data (updated automatically from Out-Of-Band status events). 
 
 **Signature:** `bool isFaceDownOnTray()`
 
-**Summary:** Checks if the MiP is face down on its tray.
+**Summary:** Checks if MiP is face down on its tray.
 
 **Returns:** true if MiP is face down on its tray, false otherwise.
 
@@ -88,7 +88,7 @@ Uses cached status data (updated automatically from Out-Of-Band status events). 
 
 **Signature:** `bool isOnBackWithKickstand()`
 
-**Summary:** Checks if the MiP is on its back with the kickstand deployed.
+**Summary:** Checks if MiP is on its back with the kickstand deployed.
 
 **Returns:** true if MiP is on its back with kickstand deployed, false otherwise.
 

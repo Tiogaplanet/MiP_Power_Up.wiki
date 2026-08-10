@@ -220,7 +220,9 @@ Success.
 
 **Signature:** `MiP_ChestLED chestLED`
 
-**Summary:** Interface for chest LED RGB/flash control (see MPU_ChestLED.h).
+**Details:**
+
+Interface for chest LED RGB/flash control (see MPU_ChestLED.h).
 
 ---
 
@@ -228,7 +230,9 @@ Success.
 
 **Signature:** `MiP_Clap clap`
 
-**Summary:** Interface for clap detection and delay configuration (see MPU_Clap.h).
+**Details:**
+
+Interface for clap detection and delay configuration (see MPU_Clap.h).
 
 ---
 
@@ -236,7 +240,9 @@ Success.
 
 **Signature:** `MiP_EEPROM eeprom`
 
-**Summary:** Interface for reading/writing non-volatile EEPROM (see MPU_EEPROM.h).
+**Details:**
+
+Interface for reading/writing non-volatile EEPROM (see MPU_EEPROM.h).
 
 ---
 
@@ -244,7 +250,9 @@ Success.
 
 **Signature:** `MiP_Gesture gesture`
 
-**Summary:** Interface for gesture detection mode and events (see MPU_Gesture.h).
+**Details:**
+
+Interface for gesture detection mode and events (see MPU_Gesture.h).
 
 ---
 
@@ -252,7 +260,9 @@ Success.
 
 **Signature:** `MiP_HeadLEDs headLEDs`
 
-**Summary:** Interface for controlling head/eye LED patterns (see MPU_HeadLEDs.h).
+**Details:**
+
+Interface for controlling head/eye LED patterns (see MPU_HeadLEDs.h).
 
 ---
 
@@ -260,7 +270,9 @@ Success.
 
 **Signature:** `MiP_Infrared infrared`
 
-**Summary:** Interface for IR remote control and MiP detection (see MPU_Infrared.h).
+**Details:**
+
+Interface for IR remote control and MiP detection (see MPU_Infrared.h).
 
 ---
 
@@ -276,7 +288,9 @@ Success.
 
 **Signature:** `MiP_Motion motion`
 
-**Summary:** Interface for drive, turn, and posture control (see MPU_Motion.h).
+**Details:**
+
+Interface for drive, turn, and posture control (see MPU_Motion.h).
 
 ---
 
@@ -284,7 +298,9 @@ Success.
 
 **Signature:** `MiP_Odometer odometer`
 
-**Summary:** Interface for reading and resetting distance odometer (see MPU_Odometer.h).
+**Details:**
+
+Interface for reading and resetting distance odometer (see MPU_Odometer.h).
 
 ---
 
@@ -292,7 +308,9 @@ Success.
 
 **Signature:** `MiP_Position position`
 
-**Summary:** Interface for position and orientation state checks (see MPU_Position.h).
+**Details:**
+
+Interface for position and orientation state checks (see MPU_Position.h).
 
 ---
 
@@ -308,7 +326,9 @@ Success.
 
 **Signature:** `MiP_Serial serial`
 
-**Summary:** Interface for low-level UART transport and event parsing (see MPU_Serial.h).
+**Details:**
+
+Interface for low-level UART transport and event parsing (see MPU_Serial.h).
 
 ---
 
@@ -324,7 +344,9 @@ Success.
 
 **Signature:** `MiP_Sound sound`
 
-**Summary:** Interface for sound effects and volume control (see MPU_Sound.h).
+**Details:**
+
+Interface for sound effects and volume control (see MPU_Sound.h).
 
 ---
 
@@ -332,7 +354,9 @@ Success.
 
 **Signature:** `MiP_Version version`
 
-**Summary:** Interface for querying hardware/software versions (see MPU_Version.h).
+**Details:**
+
+Interface for querying hardware/software versions (see MPU_Version.h).
 
 ---
 
@@ -340,15 +364,19 @@ Success.
 
 **Signature:** `MiP_Weight weight`
 
-**Summary:** Interface for payload weight sensor queries (see MPU_Weight.h).
+**Details:**
+
+Interface for payload weight sensor queries (see MPU_Weight.h).
 
 ---
 
 ### `wifi`
 
-**Signature:** `MiP_Wifi wifi`
+**Signature:** `MiP_WiFi wifi`
 
-**Summary:** Interface for WiFi, OTA, and network management (see MPU_WiFi.h).
+**Details:**
+
+Interface for WiFi, OTA, and network management (see MPU_WiFi.h).
 
 ---
 

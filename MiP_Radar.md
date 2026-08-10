@@ -23,7 +23,7 @@ Manages MiP's radar proximity tracking system.
 
 **Signature:** `void enable()`
 
-**Summary:** Enables radar tracking mode on the MiP.
+**Summary:** Enables radar tracking mode on MiP.
 
 **Details:**
 

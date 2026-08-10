@@ -30,7 +30,7 @@ List of all public library classes and enumerations:
 - **[MiP_Sound](MiP_Sound)**
 - **[MiP_Version](MiP_Version)**
 - **[MiP_Weight](MiP_Weight)**
-- **[MiP_Wifi](MiP_Wifi)**
+- **[MiP_WiFi](MiP_WiFi)**
 
 ## Enumerations
 

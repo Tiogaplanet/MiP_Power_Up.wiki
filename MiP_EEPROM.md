@@ -15,7 +15,7 @@ Manages access to MiP's EEPROM for reading and writing.
 
 **Signature:** `uint8_t read(uint8_t addressOffset)`
 
-**Summary:** Reads a byte from the MiP's user EEPROM area.
+**Summary:** Reads a byte from MiP's EEPROM.
 
 **Details:**
 
@@ -35,7 +35,7 @@ Performs a verified read with retries on communication errors.
 
 **Signature:** `void write(uint8_t addressOffset, uint8_t userData)`
 
-**Summary:** Writes a byte to the MiP's user EEPROM area and verifies it.
+**Summary:** Writes a byte to MiP's EEPROM area and verifies it.
 
 **Details:**
 

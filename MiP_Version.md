@@ -1,6 +1,6 @@
 # Class `MiP_Version`
 
-Manages reading the MiP robot's hardware/software versions and library versioning.
+Manages reading MiP's hardware and software versions and library versioning.
 
 ## Table of Contents
 

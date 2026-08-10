@@ -51,7 +51,7 @@ Appends a sound clip to the sequence buffer. If a custom volume is specified tha
 
 **Details:**
 
-Pads any remaining sequence slots with mute sound codes and transmits the 18-byte play sound command to the MiP robot over UART.
+Pads any remaining sequence slots with mute sound codes and transmits the 18-byte play sound command to MiP over UART.
 
 **Parameters:**
 
@@ -84,7 +84,7 @@ Convenience helper method that internally calls beginList(), addEntryToList(), a
 
 **Signature:** `void writeVolume(uint8_t volume)`
 
-**Summary:** Sets the MiP speaker volume level and verifies the change.
+**Summary:** Sets MiP's speaker volume level and verifies the change.
 
 **Details:**
 

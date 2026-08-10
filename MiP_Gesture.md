@@ -15,7 +15,7 @@ Manages MiP's gesture detection subsystem and event queue.
 
 **Signature:** `void enable()`
 
-**Summary:** Enables gesture detection mode on the MiP.
+**Summary:** Enables MiP's gesture detection mode.
 
 **Details:**
 

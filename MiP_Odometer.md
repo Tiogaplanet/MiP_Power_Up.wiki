@@ -15,7 +15,7 @@ Manages MiP's odometer tracking and distance measurement.
 
 **Signature:** `float read()`
 
-**Summary:** Reads the total distance travelled by the MiP.
+**Summary:** Reads MiP's total distance travelled.
 
 **Details:**
 
@@ -33,7 +33,7 @@ Queries MiP's wheel encoder ticks and converts the result to centimeters (at 48.
 
 **Details:**
 
-Sends the reset command to the MiP robot to zero out internal wheel tick registers.
+Sends the reset command to MiP to zero out its internal wheel tick registers.
 
 ---
 

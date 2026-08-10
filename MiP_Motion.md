@@ -19,7 +19,7 @@ Manages MiP's drive, turn, posture, and balance systems.
 
 **Details:**
 
-Rate-limited internally to avoid overwhelming the MiP UART interface (~20 Hz max). Fire-and-forget command (no read-back verification possible).
+Rate-limited internally to avoid overwhelming MiP's UART interface (~20 Hz max). Fire-and-forget command (no read-back verification possible).
 
 **Parameters:**
 

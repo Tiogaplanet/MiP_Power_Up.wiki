@@ -19,7 +19,7 @@ Monitors physical shake events detected by MiP's internal accelerometers and mai
 
 **Signature:** `bool read()`
 
-**Summary:** Checks whether the MiP has been shaken since the last call.
+**Summary:** Checks whether MiP has been shaken since the last call.
 
 **Details:**
 

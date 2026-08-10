@@ -40,7 +40,7 @@ A reference to a MiPChestLED object where the retrieved data will be stored.
 
 **Details:**
 
-Sends the set command and immediately reads the state back from the MiP to ensure the color was successfully updated. Retries upon failure.
+Sends the set command and immediately reads the state back from MiP to ensure the color was successfully updated. Retries upon failure.
 
 
 red

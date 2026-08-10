@@ -4,7 +4,7 @@ Manages low-level UART transport and Out-Of-Band (OOB) event demultiplexing.
 
 ## Detailed Description
 
-Handles serial transmission delays, command-response pairing, hex-ASCII parsing, and dispatching asynchronous event notifications received from the MiP robot.
+Handles serial transmission delays, command-response pairing, hex-ASCII parsing, and dispatching asynchronous event notifications received from MiP.
 
 ## Table of Contents
 
