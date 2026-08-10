@@ -8,4 +8,4 @@ Manages MiP's battery monitoring.
 |:---|:---|:---|
 | `variable` | `MiP & m_mip` |  |
 | `function` | `MiP_Battery(MiP &mip)` | Constructs the battery manager. |
-| `function` | `float readVoltage()` | Reads the current battery voltage of the MiP robot. |
+| `function` | `float readVoltage()` | Reads MiP's cached battery voltage. |
