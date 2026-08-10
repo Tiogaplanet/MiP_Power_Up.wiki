@@ -4,25 +4,8 @@ Manages access to MiP's EEPROM for reading and writing.
 
 ## Table of Contents
 
-- [Constructors & Destructors](#constructors--destructors)
 - [Public Functions](#public-functions)
 - [Public Variables & Constants](#public-variables)
-
----
-
-## Constructors & Destructors
-
-### `MiP_EEPROM`
-
-**Signature:** `MiP_EEPROM(MiP &mip)`
-
-**Summary:** Constructs the EEPROM manager.
-
-**Parameters:**
-
-| Parameter | Description |
-|:---|:---|
-| `mip` | A reference to the main MiP object to access core services. |
 
 ---
 
