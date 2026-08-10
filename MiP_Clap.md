@@ -2,39 +2,15 @@
 
 MiP_Clap manages MiP's clap detection system, from enabling to disabling, configuring, and reporting on detected clap events.
 
-## Public Elements
+## Table of Contents
 
-### `MIP_CMD_ENABLE_CLAP`
-
-**Signature:** `constexpr uint8_t MIP_CMD_ENABLE_CLAP`
-
-**Summary:** The MiP protocol command to enable MiP's clap detection system.
+- [Constructors & Destructors](#constructors--destructors)
+- [Public Functions](#public-functions)
+- [Public Variables & Constants](#public-variables)
 
 ---
 
-### `MIP_CMD_CLAP_RESPONSE`
-
-**Signature:** `constexpr uint8_t MIP_CMD_CLAP_RESPONSE`
-
-**Summary:** The MiP protocol response reporting the number of claps detected.
-
----
-
-### `MIP_CMD_SET_CLAP_DELAY`
-
-**Signature:** `constexpr uint8_t MIP_CMD_SET_CLAP_DELAY`
-
-**Summary:** The MiP protocol command to set the minimum delay time between claps.
-
----
-
-### `MIP_CMD_GET_CLAP_SETTINGS`
-
-**Signature:** `constexpr uint8_t MIP_CMD_GET_CLAP_SETTINGS`
-
-**Summary:** The MiP protocol command to read MiP's clap detection settings.
-
----
+## Constructors & Destructors
 
 ### `MiP_Clap`
 
@@ -49,6 +25,8 @@ MiP_Clap manages MiP's clap detection system, from enabling to disabling, config
 | `mip` | A reference to the main MiP object to access core services. |
 
 ---
+
+## Public Functions
 
 ### `enableEvents`
 
@@ -117,6 +95,40 @@ MiP_Clap manages MiP's clap detection system, from enabling to disabling, config
 | Parameter | Description |
 |:---|:---|
 | `delay` | Delay in milliseconds between allowed clap reports. |
+
+---
+
+## Public Variables
+
+### `MIP_CMD_ENABLE_CLAP`
+
+**Signature:** `constexpr uint8_t MIP_CMD_ENABLE_CLAP`
+
+**Summary:** The MiP protocol command to enable MiP's clap detection system.
+
+---
+
+### `MIP_CMD_CLAP_RESPONSE`
+
+**Signature:** `constexpr uint8_t MIP_CMD_CLAP_RESPONSE`
+
+**Summary:** The MiP protocol response reporting the number of claps detected.
+
+---
+
+### `MIP_CMD_SET_CLAP_DELAY`
+
+**Signature:** `constexpr uint8_t MIP_CMD_SET_CLAP_DELAY`
+
+**Summary:** The MiP protocol command to set the minimum delay time between claps.
+
+---
+
+### `MIP_CMD_GET_CLAP_SETTINGS`
+
+**Signature:** `constexpr uint8_t MIP_CMD_GET_CLAP_SETTINGS`
+
+**Summary:** The MiP protocol command to read MiP's clap detection settings.
 
 ---
 

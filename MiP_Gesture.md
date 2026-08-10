@@ -2,31 +2,15 @@
 
 Manages MiP's gesture subsystem.
 
-## Public Elements
+## Table of Contents
 
-### `MIP_CMD_GET_GESTURE_RADAR_MODE`
-
-**Signature:** `constexpr uint8_t MIP_CMD_GET_GESTURE_RADAR_MODE`
-
-**Summary:** MiP protocol command bytes used by the gesture subsystem.
-
-**Details:**
-
-These values are placed in the first byte of requests sent to the MiP (and appear in the corresponding responses). See the official MiP BLE Protocol for the complete list.
+- [Constructors & Destructors](#constructors--destructors)
+- [Public Functions](#public-functions)
+- [Public Variables & Constants](#public-variables)
 
 ---
 
-### `MIP_CMD_SET_GESTURE_RADAR_MODE`
-
-**Signature:** `constexpr uint8_t MIP_CMD_SET_GESTURE_RADAR_MODE`
-
----
-
-### `MIP_CMD_GET_GESTURE_RESPONSE`
-
-**Signature:** `constexpr uint8_t MIP_CMD_GET_GESTURE_RESPONSE`
-
----
+## Constructors & Destructors
 
 ### `MiP_Gesture`
 
@@ -41,6 +25,8 @@ These values are placed in the first byte of requests sent to the MiP (and appea
 | `mip` | A reference to the main MiP object to access core services. |
 
 ---
+
+## Public Functions
 
 ### `enable`
 
@@ -117,6 +103,32 @@ Processes pending serial data first. Returns MIP_GESTURE_INVALID and sets last e
 ### `processEvent`
 
 **Signature:** `void processEvent(uint8_t gestureCode)`
+
+---
+
+## Public Variables
+
+### `MIP_CMD_GET_GESTURE_RADAR_MODE`
+
+**Signature:** `constexpr uint8_t MIP_CMD_GET_GESTURE_RADAR_MODE`
+
+**Summary:** MiP protocol command bytes used by the gesture subsystem.
+
+**Details:**
+
+These values are placed in the first byte of requests sent to the MiP (and appear in the corresponding responses). See the official MiP BLE Protocol for the complete list.
+
+---
+
+### `MIP_CMD_SET_GESTURE_RADAR_MODE`
+
+**Signature:** `constexpr uint8_t MIP_CMD_SET_GESTURE_RADAR_MODE`
+
+---
+
+### `MIP_CMD_GET_GESTURE_RESPONSE`
+
+**Signature:** `constexpr uint8_t MIP_CMD_GET_GESTURE_RESPONSE`
 
 ---
 

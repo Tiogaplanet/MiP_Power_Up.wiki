@@ -6,77 +6,14 @@ Telnet and Serial debug server for real-time remote diagnostics.
 
 Inherits from Arduino's Print class to support formatted output methods (print, println, printf) over telnet network connections and optional hardware Serial.
 
-## Public Elements
+## Table of Contents
 
-### `PROFILER`
-
-**Signature:** `const uint8_t PROFILER`
-
-**Details:**
-
-Used to display execution timing of code sections (profiler).
+- [Public Functions](#public-functions)
+- [Public Variables & Constants](#public-variables)
 
 ---
 
-### `VERBOSE`
-
-**Signature:** `const uint8_t VERBOSE`
-
-**Details:**
-
-Used to display detailed verbose messages.
-
----
-
-### `DEBUG`
-
-**Signature:** `const uint8_t DEBUG`
-
-**Details:**
-
-Used to display standard debug messages.
-
----
-
-### `INFO`
-
-**Signature:** `const uint8_t INFO`
-
-**Details:**
-
-Used to display informational status messages.
-
----
-
-### `WARNING`
-
-**Signature:** `const uint8_t WARNING`
-
-**Details:**
-
-Used to display warning messages.
-
----
-
-### `ERROR`
-
-**Signature:** `const uint8_t ERROR`
-
-**Details:**
-
-Used to display critical error messages.
-
----
-
-### `ANY`
-
-**Signature:** `const uint8_t ANY`
-
-**Details:**
-
-Used to display messages unconditionally at any active level.
-
----
+## Public Functions
 
 ### `begin`
 
@@ -338,6 +275,78 @@ Used to display messages unconditionally at any active level.
 | `string` | Input string containing raw control characters. |
 
 **Returns:** String with CR/LF replaced by escaped representations.
+
+---
+
+## Public Variables
+
+### `PROFILER`
+
+**Signature:** `const uint8_t PROFILER`
+
+**Details:**
+
+Used to display execution timing of code sections (profiler).
+
+---
+
+### `VERBOSE`
+
+**Signature:** `const uint8_t VERBOSE`
+
+**Details:**
+
+Used to display detailed verbose messages.
+
+---
+
+### `DEBUG`
+
+**Signature:** `const uint8_t DEBUG`
+
+**Details:**
+
+Used to display standard debug messages.
+
+---
+
+### `INFO`
+
+**Signature:** `const uint8_t INFO`
+
+**Details:**
+
+Used to display informational status messages.
+
+---
+
+### `WARNING`
+
+**Signature:** `const uint8_t WARNING`
+
+**Details:**
+
+Used to display warning messages.
+
+---
+
+### `ERROR`
+
+**Signature:** `const uint8_t ERROR`
+
+**Details:**
+
+Used to display critical error messages.
+
+---
+
+### `ANY`
+
+**Signature:** `const uint8_t ANY`
+
+**Details:**
+
+Used to display messages unconditionally at any active level.
 
 ---
 

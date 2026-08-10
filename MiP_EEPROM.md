@@ -2,37 +2,15 @@
 
 Manages access to MiP's EEPROM for reading and writing.
 
-## Public Elements
+## Table of Contents
 
-### `MIP_CMD_SET_USER_DATA`
-
-**Signature:** `constexpr uint8_t MIP_CMD_SET_USER_DATA`
-
-**Summary:** MiP protocol command to write to EEPROM.
+- [Constructors & Destructors](#constructors--destructors)
+- [Public Functions](#public-functions)
+- [Public Variables & Constants](#public-variables)
 
 ---
 
-### `MIP_CMD_GET_USER_DATA`
-
-**Signature:** `constexpr uint8_t MIP_CMD_GET_USER_DATA`
-
-**Summary:** MiP protocol command to read from EEPROM.
-
----
-
-### `BASE_EEPROM_ADDRESS`
-
-**Signature:** `constexpr uint8_t BASE_EEPROM_ADDRESS`
-
-**Summary:** The EEPROM boundaries. Attempts to write outside these addresses will fail.
-
----
-
-### `LAST_EEPROM_ADDRESS`
-
-**Signature:** `constexpr uint8_t LAST_EEPROM_ADDRESS`
-
----
+## Constructors & Destructors
 
 ### `MiP_EEPROM`
 
@@ -47,6 +25,8 @@ Manages access to MiP's EEPROM for reading and writing.
 | `mip` | A reference to the main MiP object to access core services. |
 
 ---
+
+## Public Functions
 
 ### `read`
 
@@ -84,6 +64,38 @@ This function performs a verified write: it sends the data, reads it back, and r
 |:---|:---|
 | `addressOffset` | Offset from BASE_EEPROM_ADDRESS (0-15). |
 | `userData` | Byte value to store (0-255). |
+
+---
+
+## Public Variables
+
+### `MIP_CMD_SET_USER_DATA`
+
+**Signature:** `constexpr uint8_t MIP_CMD_SET_USER_DATA`
+
+**Summary:** MiP protocol command to write to EEPROM.
+
+---
+
+### `MIP_CMD_GET_USER_DATA`
+
+**Signature:** `constexpr uint8_t MIP_CMD_GET_USER_DATA`
+
+**Summary:** MiP protocol command to read from EEPROM.
+
+---
+
+### `BASE_EEPROM_ADDRESS`
+
+**Signature:** `constexpr uint8_t BASE_EEPROM_ADDRESS`
+
+**Summary:** The EEPROM boundaries. Attempts to write outside these addresses will fail.
+
+---
+
+### `LAST_EEPROM_ADDRESS`
+
+**Signature:** `constexpr uint8_t LAST_EEPROM_ADDRESS`
 
 ---
 

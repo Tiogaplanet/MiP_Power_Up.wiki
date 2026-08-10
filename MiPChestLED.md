@@ -2,7 +2,31 @@
 
 Chest LED color and flash timing configuration.
 
-## Public Elements
+## Table of Contents
+
+- [Constructors & Destructors](#constructors--destructors)
+- [Public Functions](#public-functions)
+- [Public Variables & Constants](#public-variables)
+
+---
+
+## Constructors & Destructors
+
+### `MiPChestLED`
+
+**Signature:** `MiPChestLED()`
+
+---
+
+## Public Functions
+
+### `clear`
+
+**Signature:** `void clear()`
+
+---
+
+## Public Variables
 
 ### `onTime`
 
@@ -31,18 +55,6 @@ Chest LED color and flash timing configuration.
 ### `blue`
 
 **Signature:** `uint8_t blue`
-
----
-
-### `MiPChestLED`
-
-**Signature:** `MiPChestLED()`
-
----
-
-### `clear`
-
-**Signature:** `void clear()`
 
 ---
 

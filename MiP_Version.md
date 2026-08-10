@@ -2,25 +2,15 @@
 
 Manages reading the MiP robot's hardware and software versions.
 
-## Public Elements
+## Table of Contents
 
-### `MIP_CMD_GET_SOFTWARE_VERSION`
-
-**Signature:** `constexpr uint8_t MIP_CMD_GET_SOFTWARE_VERSION`
-
-**Summary:** MiP protocol command bytes used by the version tracking subsystem.
-
-**Details:**
-
-These values are placed in the first byte of requests sent to the MiP (and appear in the corresponding responses). See the official MiP BLE Protocol for the complete list.
+- [Constructors & Destructors](#constructors--destructors)
+- [Public Functions](#public-functions)
+- [Public Variables & Constants](#public-variables)
 
 ---
 
-### `MIP_CMD_GET_HARDWARE_INFO`
-
-**Signature:** `constexpr uint8_t MIP_CMD_GET_HARDWARE_INFO`
-
----
+## Constructors & Destructors
 
 ### `MiP_Version`
 
@@ -35,6 +25,8 @@ These values are placed in the first byte of requests sent to the MiP (and appea
 | `mip` | A reference to the main MiP object for core services. |
 
 ---
+
+## Public Functions
 
 ### `readSoftware`
 
@@ -77,6 +69,26 @@ These values are placed in the first byte of requests sent to the MiP (and appea
 **Signature:** `uint32_t readMPUNumber() const`
 
 **Summary:** Returns the encoded integer version number (e.g. 20001 for 2.0.1).
+
+---
+
+## Public Variables
+
+### `MIP_CMD_GET_SOFTWARE_VERSION`
+
+**Signature:** `constexpr uint8_t MIP_CMD_GET_SOFTWARE_VERSION`
+
+**Summary:** MiP protocol command bytes used by the version tracking subsystem.
+
+**Details:**
+
+These values are placed in the first byte of requests sent to the MiP (and appear in the corresponding responses). See the official MiP BLE Protocol for the complete list.
+
+---
+
+### `MIP_CMD_GET_HARDWARE_INFO`
+
+**Signature:** `constexpr uint8_t MIP_CMD_GET_HARDWARE_INFO`
 
 ---
 

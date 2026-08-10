@@ -2,31 +2,15 @@
 
 Manages MiP's sounds.
 
-## Public Elements
+## Table of Contents
 
-### `MIP_CMD_PLAY_SOUND`
-
-**Signature:** `constexpr uint8_t MIP_CMD_PLAY_SOUND`
-
-**Summary:** MiP protocol command bytes used by the sound subsystem.
-
-**Details:**
-
-These values are placed in the first byte of requests sent to the MiP (and appear in the corresponding responses). See the official MiP BLE Protocol for the complete list.
+- [Constructors & Destructors](#constructors--destructors)
+- [Public Functions](#public-functions)
+- [Public Variables & Constants](#public-variables)
 
 ---
 
-### `MIP_CMD_SET_VOLUME`
-
-**Signature:** `constexpr uint8_t MIP_CMD_SET_VOLUME`
-
----
-
-### `MIP_CMD_GET_VOLUME`
-
-**Signature:** `constexpr uint8_t MIP_CMD_GET_VOLUME`
-
----
+## Constructors & Destructors
 
 ### `MiP_Sound`
 
@@ -41,6 +25,8 @@ These values are placed in the first byte of requests sent to the MiP (and appea
 | `mip` | A reference to the main MiP object to access core services. |
 
 ---
+
+## Public Functions
 
 ### `beginList`
 
@@ -144,6 +130,32 @@ Performs a verified read with retries.
 **Details:**
 
 Restores MiP's default volume.
+
+---
+
+## Public Variables
+
+### `MIP_CMD_PLAY_SOUND`
+
+**Signature:** `constexpr uint8_t MIP_CMD_PLAY_SOUND`
+
+**Summary:** MiP protocol command bytes used by the sound subsystem.
+
+**Details:**
+
+These values are placed in the first byte of requests sent to the MiP (and appear in the corresponding responses). See the official MiP BLE Protocol for the complete list.
+
+---
+
+### `MIP_CMD_SET_VOLUME`
+
+**Signature:** `constexpr uint8_t MIP_CMD_SET_VOLUME`
+
+---
+
+### `MIP_CMD_GET_VOLUME`
+
+**Signature:** `constexpr uint8_t MIP_CMD_GET_VOLUME`
 
 ---
 

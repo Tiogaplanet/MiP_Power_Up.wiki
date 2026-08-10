@@ -2,25 +2,15 @@
 
 Manages MiP's eye LEDs.
 
-## Public Elements
+## Table of Contents
 
-### `MIP_CMD_SET_HEAD_LEDS`
-
-**Signature:** `constexpr uint8_t MIP_CMD_SET_HEAD_LEDS`
-
-**Summary:** MiP protocol command bytes used by the head LED subsystem.
-
-**Details:**
-
-These values are placed in the first byte of requests sent to the MiP (and appear in the corresponding responses). See the official MiP BLE Protocol for the complete list.
+- [Constructors & Destructors](#constructors--destructors)
+- [Public Functions](#public-functions)
+- [Public Variables & Constants](#public-variables)
 
 ---
 
-### `MIP_CMD_GET_HEAD_LEDS`
-
-**Signature:** `constexpr uint8_t MIP_CMD_GET_HEAD_LEDS`
-
----
+## Constructors & Destructors
 
 ### `MiP_HeadLEDs`
 
@@ -35,6 +25,8 @@ These values are placed in the first byte of requests sent to the MiP (and appea
 | `mip` | A reference to the main MiP object to access core services. |
 
 ---
+
+## Public Functions
 
 ### `read`
 
@@ -121,6 +113,26 @@ Faster than the verified version but provides no confirmation that the command s
 | Parameter | Description |
 |:---|:---|
 | `headLEDs` | Struct containing the four LED patterns. |
+
+---
+
+## Public Variables
+
+### `MIP_CMD_SET_HEAD_LEDS`
+
+**Signature:** `constexpr uint8_t MIP_CMD_SET_HEAD_LEDS`
+
+**Summary:** MiP protocol command bytes used by the head LED subsystem.
+
+**Details:**
+
+These values are placed in the first byte of requests sent to the MiP (and appear in the corresponding responses). See the official MiP BLE Protocol for the complete list.
+
+---
+
+### `MIP_CMD_GET_HEAD_LEDS`
+
+**Signature:** `constexpr uint8_t MIP_CMD_GET_HEAD_LEDS`
 
 ---
 

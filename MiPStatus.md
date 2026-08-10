@@ -2,7 +2,31 @@
 
 MiP's current position and battery voltage.
 
-## Public Elements
+## Table of Contents
+
+- [Constructors & Destructors](#constructors--destructors)
+- [Public Functions](#public-functions)
+- [Public Variables & Constants](#public-variables)
+
+---
+
+## Constructors & Destructors
+
+### `MiPStatus`
+
+**Signature:** `MiPStatus()`
+
+---
+
+## Public Functions
+
+### `clear`
+
+**Signature:** `void clear()`
+
+---
+
+## Public Variables
 
 ### `battery`
 
@@ -13,18 +37,6 @@ MiP's current position and battery voltage.
 ### `position`
 
 **Signature:** `MiPPosition position`
-
----
-
-### `MiPStatus`
-
-**Signature:** `MiPStatus()`
-
----
-
-### `clear`
-
-**Signature:** `void clear()`
 
 ---
 

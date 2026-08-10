@@ -2,7 +2,31 @@
 
 Current clap detection settings.
 
-## Public Elements
+## Table of Contents
+
+- [Constructors & Destructors](#constructors--destructors)
+- [Public Functions](#public-functions)
+- [Public Variables & Constants](#public-variables)
+
+---
+
+## Constructors & Destructors
+
+### `MiPClapSettings`
+
+**Signature:** `MiPClapSettings()`
+
+---
+
+## Public Functions
+
+### `clear`
+
+**Signature:** `void clear()`
+
+---
+
+## Public Variables
 
 ### `enabled`
 
@@ -13,18 +37,6 @@ Current clap detection settings.
 ### `delay`
 
 **Signature:** `uint16_t delay`
-
----
-
-### `MiPClapSettings`
-
-**Signature:** `MiPClapSettings()`
-
----
-
-### `clear`
-
-**Signature:** `void clear()`
 
 ---
 

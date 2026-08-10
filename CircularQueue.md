@@ -20,13 +20,22 @@ Size
 
 Maximum number of elements the queue can hold.
 
-## Public Elements
+## Table of Contents
+
+- [Constructors & Destructors](#constructors--destructors)
+- [Public Functions](#public-functions)
+
+---
+
+## Constructors & Destructors
 
 ### `CircularQueue`
 
 **Signature:** `CircularQueue()`
 
 ---
+
+## Public Functions
 
 ### `clear`
 

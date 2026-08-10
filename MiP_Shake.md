@@ -2,19 +2,15 @@
 
 Manages whether MiP has been shaken.
 
-## Public Elements
+## Table of Contents
 
-### `MIP_CMD_SHAKE_RESPONSE`
-
-**Signature:** `constexpr uint8_t MIP_CMD_SHAKE_RESPONSE`
-
-**Summary:** MiP protocol command bytes used by the shake-detection subsystem.
-
-**Details:**
-
-These values are placed in the first byte of requests sent to the MiP (and appear in the corresponding responses). See the official MiP BLE Protocol for the complete list.
+- [Constructors & Destructors](#constructors--destructors)
+- [Public Functions](#public-functions)
+- [Public Variables & Constants](#public-variables)
 
 ---
+
+## Constructors & Destructors
 
 ### `MiP_Shake`
 
@@ -30,6 +26,8 @@ These values are placed in the first byte of requests sent to the MiP (and appea
 
 ---
 
+## Public Functions
+
 ### `read`
 
 **Signature:** `bool read()`
@@ -41,6 +39,20 @@ These values are placed in the first byte of requests sent to the MiP (and appea
 Uses cached data from status events. The shake flag is cleared after returning true (one-shot detection).
 
 **Returns:** true if a shake was detected since the last call to this function.
+
+---
+
+## Public Variables
+
+### `MIP_CMD_SHAKE_RESPONSE`
+
+**Signature:** `constexpr uint8_t MIP_CMD_SHAKE_RESPONSE`
+
+**Summary:** MiP protocol command bytes used by the shake-detection subsystem.
+
+**Details:**
+
+These values are placed in the first byte of requests sent to the MiP (and appear in the corresponding responses). See the official MiP BLE Protocol for the complete list.
 
 ---
 

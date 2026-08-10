@@ -2,7 +2,14 @@
 
 MiP_Battery provides one function only, to report MiP's cached battery voltage.
 
-## Public Elements
+## Table of Contents
+
+- [Constructors & Destructors](#constructors--destructors)
+- [Public Functions](#public-functions)
+
+---
+
+## Constructors & Destructors
 
 ### `MiP_Battery`
 
@@ -17,6 +24,8 @@ MiP_Battery provides one function only, to report MiP's cached battery voltage.
 | `mip` | A reference to the main MiP object to access core services. |
 
 ---
+
+## Public Functions
 
 ### `readVoltage`
 

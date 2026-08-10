@@ -2,31 +2,15 @@
 
 MiP_ChestLED provides functions to read from and write to MiP's chest LED, allowing the setting of color and flash time.
 
-## Public Elements
+## Table of Contents
 
-### `MIP_CMD_GET_CHEST_LED`
-
-**Signature:** `constexpr uint8_t MIP_CMD_GET_CHEST_LED`
-
-**Summary:** The MiP protocol command to read the chest LED color.
+- [Constructors & Destructors](#constructors--destructors)
+- [Public Functions](#public-functions)
+- [Public Variables & Constants](#public-variables)
 
 ---
 
-### `MIP_CMD_SET_CHEST_LED`
-
-**Signature:** `constexpr uint8_t MIP_CMD_SET_CHEST_LED`
-
-**Summary:** The MiP protocol command to set the chest LED color.
-
----
-
-### `MIP_CMD_FLASH_CHEST_LED`
-
-**Signature:** `constexpr uint8_t MIP_CMD_FLASH_CHEST_LED`
-
-**Summary:** The MiP protocol command to flash the chest LED.
-
----
+## Constructors & Destructors
 
 ### `MiP_ChestLED`
 
@@ -41,6 +25,8 @@ MiP_ChestLED provides functions to read from and write to MiP's chest LED, allow
 | `mip` | A reference to the main MiP object to access core services. |
 
 ---
+
+## Public Functions
 
 ### `read`
 
@@ -306,6 +292,32 @@ An instance of MiPChestLED.
 | Parameter | Description |
 |:---|:---|
 | `chestLED` | An instance of MiPChestLED. |
+
+---
+
+## Public Variables
+
+### `MIP_CMD_GET_CHEST_LED`
+
+**Signature:** `constexpr uint8_t MIP_CMD_GET_CHEST_LED`
+
+**Summary:** The MiP protocol command to read the chest LED color.
+
+---
+
+### `MIP_CMD_SET_CHEST_LED`
+
+**Signature:** `constexpr uint8_t MIP_CMD_SET_CHEST_LED`
+
+**Summary:** The MiP protocol command to set the chest LED color.
+
+---
+
+### `MIP_CMD_FLASH_CHEST_LED`
+
+**Signature:** `constexpr uint8_t MIP_CMD_FLASH_CHEST_LED`
+
+**Summary:** The MiP protocol command to flash the chest LED.
 
 ---
 

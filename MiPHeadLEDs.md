@@ -2,7 +2,31 @@
 
 State of all four head LEDs.
 
-## Public Elements
+## Table of Contents
+
+- [Constructors & Destructors](#constructors--destructors)
+- [Public Functions](#public-functions)
+- [Public Variables & Constants](#public-variables)
+
+---
+
+## Constructors & Destructors
+
+### `MiPHeadLEDs`
+
+**Signature:** `MiPHeadLEDs()`
+
+---
+
+## Public Functions
+
+### `clear`
+
+**Signature:** `void clear()`
+
+---
+
+## Public Variables
 
 ### `led1`
 
@@ -25,18 +49,6 @@ State of all four head LEDs.
 ### `led4`
 
 **Signature:** `MiPHeadLED led4`
-
----
-
-### `MiPHeadLEDs`
-
-**Signature:** `MiPHeadLEDs()`
-
----
-
-### `clear`
-
-**Signature:** `void clear()`
 
 ---
 

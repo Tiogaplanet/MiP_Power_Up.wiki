@@ -2,69 +2,15 @@
 
 Manages MiP's infrared system.
 
-## Public Elements
+## Table of Contents
 
-### `MIP_CMD_RECEIVE_IR_DONGLE_CODE`
-
-**Signature:** `constexpr uint8_t MIP_CMD_RECEIVE_IR_DONGLE_CODE`
-
-**Summary:** MiP protocol command bytes used by the infrared subsystem.
-
-**Details:**
-
-These values are placed in the first byte of requests sent to the MiP (and appear in the corresponding responses). See the official MiP BLE Protocol for the complete list.
+- [Constructors & Destructors](#constructors--destructors)
+- [Public Functions](#public-functions)
+- [Public Variables & Constants](#public-variables)
 
 ---
 
-### `MIP_CMD_GET_DETECTED_MIP`
-
-**Signature:** `constexpr uint8_t MIP_CMD_GET_DETECTED_MIP`
-
----
-
-### `MIP_CMD_SET_DETECTION_MODE`
-
-**Signature:** `constexpr uint8_t MIP_CMD_SET_DETECTION_MODE`
-
----
-
-### `MIP_CMD_SET_IR_REMOTE_CONTROL`
-
-**Signature:** `constexpr uint8_t MIP_CMD_SET_IR_REMOTE_CONTROL`
-
----
-
-### `MIP_CMD_GET_IR_REMOTE_CONTROL`
-
-**Signature:** `constexpr uint8_t MIP_CMD_GET_IR_REMOTE_CONTROL`
-
----
-
-### `MIP_CMD_SEND_IR_DONGLE_CODE`
-
-**Signature:** `constexpr uint8_t MIP_CMD_SEND_IR_DONGLE_CODE`
-
----
-
-### `MIP_IR_DETECTION_MODE_DISABLE`
-
-**Signature:** `constexpr uint8_t MIP_IR_DETECTION_MODE_DISABLE`
-
-**Summary:** Infrared mode definitions.
-
----
-
-### `MIP_IR_REMOTE_CONTROL_DISABLE`
-
-**Signature:** `constexpr uint8_t MIP_IR_REMOTE_CONTROL_DISABLE`
-
----
-
-### `MIP_IR_REMOTE_CONTROL_ENABLE`
-
-**Signature:** `constexpr uint8_t MIP_IR_REMOTE_CONTROL_ENABLE`
-
----
+## Constructors & Destructors
 
 ### `MiP_Infrared`
 
@@ -79,6 +25,8 @@ These values are placed in the first byte of requests sent to the MiP (and appea
 | `mip` | A reference to the main MiP object to access core services. |
 
 ---
+
+## Public Functions
 
 ### `enableMiPDetectionMode`
 
@@ -237,6 +185,70 @@ Processes pending serial data first.
 ### `processEvent`
 
 **Signature:** `void processEvent(uint8_t command, const uint8_t *payload, size_t length)`
+
+---
+
+## Public Variables
+
+### `MIP_CMD_RECEIVE_IR_DONGLE_CODE`
+
+**Signature:** `constexpr uint8_t MIP_CMD_RECEIVE_IR_DONGLE_CODE`
+
+**Summary:** MiP protocol command bytes used by the infrared subsystem.
+
+**Details:**
+
+These values are placed in the first byte of requests sent to the MiP (and appear in the corresponding responses). See the official MiP BLE Protocol for the complete list.
+
+---
+
+### `MIP_CMD_GET_DETECTED_MIP`
+
+**Signature:** `constexpr uint8_t MIP_CMD_GET_DETECTED_MIP`
+
+---
+
+### `MIP_CMD_SET_DETECTION_MODE`
+
+**Signature:** `constexpr uint8_t MIP_CMD_SET_DETECTION_MODE`
+
+---
+
+### `MIP_CMD_SET_IR_REMOTE_CONTROL`
+
+**Signature:** `constexpr uint8_t MIP_CMD_SET_IR_REMOTE_CONTROL`
+
+---
+
+### `MIP_CMD_GET_IR_REMOTE_CONTROL`
+
+**Signature:** `constexpr uint8_t MIP_CMD_GET_IR_REMOTE_CONTROL`
+
+---
+
+### `MIP_CMD_SEND_IR_DONGLE_CODE`
+
+**Signature:** `constexpr uint8_t MIP_CMD_SEND_IR_DONGLE_CODE`
+
+---
+
+### `MIP_IR_DETECTION_MODE_DISABLE`
+
+**Signature:** `constexpr uint8_t MIP_IR_DETECTION_MODE_DISABLE`
+
+**Summary:** Infrared mode definitions.
+
+---
+
+### `MIP_IR_REMOTE_CONTROL_DISABLE`
+
+**Signature:** `constexpr uint8_t MIP_IR_REMOTE_CONTROL_DISABLE`
+
+---
+
+### `MIP_IR_REMOTE_CONTROL_ENABLE`
+
+**Signature:** `constexpr uint8_t MIP_IR_REMOTE_CONTROL_ENABLE`
 
 ---
 

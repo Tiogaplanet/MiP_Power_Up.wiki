@@ -2,7 +2,31 @@
 
 Stores the MiP's hardware and voice chip revision numbers.
 
-## Public Elements
+## Table of Contents
+
+- [Constructors & Destructors](#constructors--destructors)
+- [Public Functions](#public-functions)
+- [Public Variables & Constants](#public-variables)
+
+---
+
+## Constructors & Destructors
+
+### `MiPHardwareInfo`
+
+**Signature:** `MiPHardwareInfo()`
+
+---
+
+## Public Functions
+
+### `clear`
+
+**Signature:** `void clear()`
+
+---
+
+## Public Variables
 
 ### `voiceChip`
 
@@ -13,18 +37,6 @@ Stores the MiP's hardware and voice chip revision numbers.
 ### `hardware`
 
 **Signature:** `uint8_t hardware`
-
----
-
-### `MiPHardwareInfo`
-
-**Signature:** `MiPHardwareInfo()`
-
----
-
-### `clear`
-
-**Signature:** `void clear()`
 
 ---
 

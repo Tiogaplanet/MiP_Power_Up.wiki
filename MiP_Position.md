@@ -2,7 +2,14 @@
 
 Manages reporitng of MiP's position.
 
-## Public Elements
+## Table of Contents
+
+- [Constructors & Destructors](#constructors--destructors)
+- [Public Functions](#public-functions)
+
+---
+
+## Constructors & Destructors
 
 ### `MiP_Position`
 
@@ -17,6 +24,8 @@ Manages reporitng of MiP's position.
 | `mip` | A reference to the main MiP object to access core services. |
 
 ---
+
+## Public Functions
 
 ### `read`
 

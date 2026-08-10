@@ -2,7 +2,14 @@
 
 Manages MiP's wifi capability.
 
-## Public Elements
+## Table of Contents
+
+- [Constructors & Destructors](#constructors--destructors)
+- [Public Functions](#public-functions)
+
+---
+
+## Constructors & Destructors
 
 ### `MiP_Wifi`
 
@@ -17,6 +24,8 @@ Manages MiP's wifi capability.
 | `mip` | A reference to the main MiP object to access core services. |
 
 ---
+
+## Public Functions
 
 ### `begin`
 

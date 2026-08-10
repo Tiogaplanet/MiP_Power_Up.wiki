@@ -2,25 +2,15 @@
 
 Manages MiP's modes.
 
-## Public Elements
+## Table of Contents
 
-### `MIP_CMD_SET_GAME_MODE`
-
-**Signature:** `constexpr uint8_t MIP_CMD_SET_GAME_MODE`
-
-**Summary:** MiP protocol command bytes used by the mode subsystem.
-
-**Details:**
-
-These values are placed in the first byte of requests sent to the MiP (and appear in the corresponding responses). See the official MiP BLE Protocol for the complete list.
+- [Constructors & Destructors](#constructors--destructors)
+- [Public Functions](#public-functions)
+- [Public Variables & Constants](#public-variables)
 
 ---
 
-### `MIP_CMD_GET_GAME_MODE`
-
-**Signature:** `constexpr uint8_t MIP_CMD_GET_GAME_MODE`
-
----
+## Constructors & Destructors
 
 ### `MiP_Mode`
 
@@ -35,6 +25,8 @@ These values are placed in the first byte of requests sent to the MiP (and appea
 | `mip` | A reference to the main MiP object to access core services. |
 
 ---
+
+## Public Functions
 
 ### `enableApp`
 
@@ -165,6 +157,26 @@ Verified operation (command sent + state read back with retry).
 **Summary:** Checks if Roam Mode is currently active.
 
 **Returns:** true if in Roam Mode.
+
+---
+
+## Public Variables
+
+### `MIP_CMD_SET_GAME_MODE`
+
+**Signature:** `constexpr uint8_t MIP_CMD_SET_GAME_MODE`
+
+**Summary:** MiP protocol command bytes used by the mode subsystem.
+
+**Details:**
+
+These values are placed in the first byte of requests sent to the MiP (and appear in the corresponding responses). See the official MiP BLE Protocol for the complete list.
+
+---
+
+### `MIP_CMD_GET_GAME_MODE`
+
+**Signature:** `constexpr uint8_t MIP_CMD_GET_GAME_MODE`
 
 ---
 

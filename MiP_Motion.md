@@ -2,73 +2,15 @@
 
 Manages MiP's drive system.
 
-## Public Elements
+## Table of Contents
 
-### `MIP_CMD_CONTINUOUS_DRIVE`
-
-**Signature:** `constexpr uint8_t MIP_CMD_CONTINUOUS_DRIVE`
-
-**Summary:** MiP protocol command bytes used by the motion subsystem.
-
-**Details:**
-
-These values are placed in the first byte of requests sent to the MiP (and appear in the corresponding responses). See the official MiP BLE Protocol for the complete list.
+- [Constructors & Destructors](#constructors--destructors)
+- [Public Functions](#public-functions)
+- [Public Variables & Constants](#public-variables)
 
 ---
 
-### `MIP_CMD_DISTANCE_DRIVE`
-
-**Signature:** `constexpr uint8_t MIP_CMD_DISTANCE_DRIVE`
-
----
-
-### `MIP_CMD_TURN_LEFT`
-
-**Signature:** `constexpr uint8_t MIP_CMD_TURN_LEFT`
-
----
-
-### `MIP_CMD_TURN_RIGHT`
-
-**Signature:** `constexpr uint8_t MIP_CMD_TURN_RIGHT`
-
----
-
-### `MIP_CMD_DRIVE_FORWARD`
-
-**Signature:** `constexpr uint8_t MIP_CMD_DRIVE_FORWARD`
-
----
-
-### `MIP_CMD_DRIVE_BACKWARD`
-
-**Signature:** `constexpr uint8_t MIP_CMD_DRIVE_BACKWARD`
-
----
-
-### `MIP_CMD_STOP`
-
-**Signature:** `constexpr uint8_t MIP_CMD_STOP`
-
----
-
-### `MIP_CMD_SET_POSITION`
-
-**Signature:** `constexpr uint8_t MIP_CMD_SET_POSITION`
-
----
-
-### `MIP_CMD_GET_UP`
-
-**Signature:** `constexpr uint8_t MIP_CMD_GET_UP`
-
----
-
-### `MIP_CONTINUOUS_DRIVE_DELAY`
-
-**Signature:** `constexpr uint8_t MIP_CONTINUOUS_DRIVE_DELAY`
-
----
+## Constructors & Destructors
 
 ### `MiP_Motion`
 
@@ -83,6 +25,8 @@ These values are placed in the first byte of requests sent to the MiP (and appea
 | `mip` | A reference to the main MiP object to access core services. |
 
 ---
+
+## Public Functions
 
 ### `continuousDrive`
 
@@ -239,6 +183,74 @@ Fire-and-forget.
 | Parameter | Description |
 |:---|:---|
 | `getup` | Which way to attempt getting up (default = either side). |
+
+---
+
+## Public Variables
+
+### `MIP_CMD_CONTINUOUS_DRIVE`
+
+**Signature:** `constexpr uint8_t MIP_CMD_CONTINUOUS_DRIVE`
+
+**Summary:** MiP protocol command bytes used by the motion subsystem.
+
+**Details:**
+
+These values are placed in the first byte of requests sent to the MiP (and appear in the corresponding responses). See the official MiP BLE Protocol for the complete list.
+
+---
+
+### `MIP_CMD_DISTANCE_DRIVE`
+
+**Signature:** `constexpr uint8_t MIP_CMD_DISTANCE_DRIVE`
+
+---
+
+### `MIP_CMD_TURN_LEFT`
+
+**Signature:** `constexpr uint8_t MIP_CMD_TURN_LEFT`
+
+---
+
+### `MIP_CMD_TURN_RIGHT`
+
+**Signature:** `constexpr uint8_t MIP_CMD_TURN_RIGHT`
+
+---
+
+### `MIP_CMD_DRIVE_FORWARD`
+
+**Signature:** `constexpr uint8_t MIP_CMD_DRIVE_FORWARD`
+
+---
+
+### `MIP_CMD_DRIVE_BACKWARD`
+
+**Signature:** `constexpr uint8_t MIP_CMD_DRIVE_BACKWARD`
+
+---
+
+### `MIP_CMD_STOP`
+
+**Signature:** `constexpr uint8_t MIP_CMD_STOP`
+
+---
+
+### `MIP_CMD_SET_POSITION`
+
+**Signature:** `constexpr uint8_t MIP_CMD_SET_POSITION`
+
+---
+
+### `MIP_CMD_GET_UP`
+
+**Signature:** `constexpr uint8_t MIP_CMD_GET_UP`
+
+---
+
+### `MIP_CONTINUOUS_DRIVE_DELAY`
+
+**Signature:** `constexpr uint8_t MIP_CONTINUOUS_DRIVE_DELAY`
 
 ---
 
