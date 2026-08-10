@@ -6,18 +6,18 @@ Manages MiP's drive system.
 
 | Type | Signature | Description |
 |:---|:---|:---|
-| `variable` | `constexpr uint8_t MIP_CMD_CONTINUOUS_DRIVENone` | MiP protocol command bytes used by the motion subsystem. |
-| `variable` | `constexpr uint8_t MIP_CMD_DISTANCE_DRIVENone` |  |
-| `variable` | `constexpr uint8_t MIP_CMD_TURN_LEFTNone` |  |
-| `variable` | `constexpr uint8_t MIP_CMD_TURN_RIGHTNone` |  |
-| `variable` | `constexpr uint8_t MIP_CMD_DRIVE_FORWARDNone` |  |
-| `variable` | `constexpr uint8_t MIP_CMD_DRIVE_BACKWARDNone` |  |
-| `variable` | `constexpr uint8_t MIP_CMD_STOPNone` |  |
-| `variable` | `constexpr uint8_t MIP_CMD_SET_POSITIONNone` |  |
-| `variable` | `constexpr uint8_t MIP_CMD_GET_UPNone` |  |
-| `variable` | `constexpr uint8_t MIP_CONTINUOUS_DRIVE_DELAYNone` |  |
-| `variable` | `MiP & m_mipNone` |  |
-| `variable` | `uint32_t m_lastContinuousDriveTimeNone` |  |
+| `variable` | `constexpr uint8_t MIP_CMD_CONTINUOUS_DRIVE` | MiP protocol command bytes used by the motion subsystem. |
+| `variable` | `constexpr uint8_t MIP_CMD_DISTANCE_DRIVE` |  |
+| `variable` | `constexpr uint8_t MIP_CMD_TURN_LEFT` |  |
+| `variable` | `constexpr uint8_t MIP_CMD_TURN_RIGHT` |  |
+| `variable` | `constexpr uint8_t MIP_CMD_DRIVE_FORWARD` |  |
+| `variable` | `constexpr uint8_t MIP_CMD_DRIVE_BACKWARD` |  |
+| `variable` | `constexpr uint8_t MIP_CMD_STOP` |  |
+| `variable` | `constexpr uint8_t MIP_CMD_SET_POSITION` |  |
+| `variable` | `constexpr uint8_t MIP_CMD_GET_UP` |  |
+| `variable` | `constexpr uint8_t MIP_CONTINUOUS_DRIVE_DELAY` |  |
+| `variable` | `MiP & m_mip` |  |
+| `variable` | `uint32_t m_lastContinuousDriveTime` |  |
 | `function` | `MiP_Motion(MiP &mip)` | Constructs the drive system manager. |
 | `function` | `void continuousDrive(int8_t velocity, int8_t turnRate)` | Sends continuous drive command (velocity + turn rate). |
 | `function` | `void distanceDrive(MiPDriveDirection driveDirection, uint8_t cm, MiPTurnDirection turnDirection, uint16_t degrees)` | Drives a specific distance then optionally turns. |

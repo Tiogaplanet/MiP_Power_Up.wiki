@@ -6,12 +6,12 @@ Manages MiP's gesture subsystem.
 
 | Type | Signature | Description |
 |:---|:---|:---|
-| `variable` | `constexpr uint8_t MIP_CMD_GET_GESTURE_RADAR_MODENone` | MiP protocol command bytes used by the gesture subsystem. |
-| `variable` | `constexpr uint8_t MIP_CMD_SET_GESTURE_RADAR_MODENone` |  |
-| `variable` | `constexpr uint8_t MIP_CMD_GET_GESTURE_RESPONSENone` |  |
-| `variable` | `MiP & m_mipNone` |  |
-| `variable` | `CircularQueue< MiPGesture, 8 > m_gestureEventsNone` |  |
-| `friend` | `class MiPNone` |  |
+| `variable` | `constexpr uint8_t MIP_CMD_GET_GESTURE_RADAR_MODE` | MiP protocol command bytes used by the gesture subsystem. |
+| `variable` | `constexpr uint8_t MIP_CMD_SET_GESTURE_RADAR_MODE` |  |
+| `variable` | `constexpr uint8_t MIP_CMD_GET_GESTURE_RESPONSE` |  |
+| `variable` | `MiP & m_mip` |  |
+| `variable` | `CircularQueue< MiPGesture, 8 > m_gestureEvents` |  |
+| `friend` | `class MiP` |  |
 | `function` | `MiP_Gesture(MiP &mip)` | Constructs the gesture subsystem manager. |
 | `function` | `void enable()` | Enables gesture detection mode on the MiP. |
 | `function` | `void disable()` | Disables gesture detection mode. |

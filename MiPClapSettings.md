@@ -6,7 +6,7 @@ Current clap detection settings.
 
 | Type | Signature | Description |
 |:---|:---|:---|
-| `variable` | `MiPClapEnabled enabledNone` |  |
-| `variable` | `uint16_t delayNone` |  |
+| `variable` | `MiPClapEnabled enabled` |  |
+| `variable` | `uint16_t delay` |  |
 | `function` | `MiPClapSettings()` |  |
 | `function` | `void clear()` |  |

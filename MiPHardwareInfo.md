@@ -6,7 +6,7 @@ Stores the MiP's hardware and voice chip revision numbers.
 
 | Type | Signature | Description |
 |:---|:---|:---|
-| `variable` | `uint8_t voiceChipNone` |  |
-| `variable` | `uint8_t hardwareNone` |  |
+| `variable` | `uint8_t voiceChip` |  |
+| `variable` | `uint8_t hardware` |  |
 | `function` | `MiPHardwareInfo()` |  |
 | `function` | `void clear()` |  |

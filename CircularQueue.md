@@ -25,9 +25,9 @@ Maximum number of elements the queue can hold.
 | Type | Signature | Description |
 |:---|:---|:---|
 | `variable` | `ElementType m_elements[Size]` |  |
-| `variable` | `uint8_t m_countNone` |  |
-| `variable` | `uint8_t m_readIndexNone` |  |
-| `variable` | `uint8_t m_writeIndexNone` |  |
+| `variable` | `uint8_t m_count` |  |
+| `variable` | `uint8_t m_readIndex` |  |
+| `variable` | `uint8_t m_writeIndex` |  |
 | `function` | `CircularQueue()` |  |
 | `function` | `void clear()` |  |
 | `function` | `bool isEmpty()` |  |

@@ -6,9 +6,9 @@ Manages MiP's eye LEDs.
 
 | Type | Signature | Description |
 |:---|:---|:---|
-| `variable` | `constexpr uint8_t MIP_CMD_SET_HEAD_LEDSNone` | MiP protocol command bytes used by the head LED subsystem. |
-| `variable` | `constexpr uint8_t MIP_CMD_GET_HEAD_LEDSNone` |  |
-| `variable` | `MiP & m_mipNone` |  |
+| `variable` | `constexpr uint8_t MIP_CMD_SET_HEAD_LEDS` | MiP protocol command bytes used by the head LED subsystem. |
+| `variable` | `constexpr uint8_t MIP_CMD_GET_HEAD_LEDS` |  |
+| `variable` | `MiP & m_mip` |  |
 | `function` | `MiP_HeadLEDs(MiP &mip)` | Constructs the eye LED manager. |
 | `function` | `void read(MiPHeadLEDs &headLEDs)` | Reads the current state of all four head LEDs. |
 | `function` | `void write(MiPHeadLED led1, MiPHeadLED led2, MiPHeadLED led3, MiPHeadLED led4)` | Sets all four head LEDs and verifies the change. |

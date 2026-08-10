@@ -6,9 +6,9 @@ State of all four head LEDs.
 
 | Type | Signature | Description |
 |:---|:---|:---|
-| `variable` | `MiPHeadLED led1None` |  |
-| `variable` | `MiPHeadLED led2None` |  |
-| `variable` | `MiPHeadLED led3None` |  |
-| `variable` | `MiPHeadLED led4None` |  |
+| `variable` | `MiPHeadLED led1` |  |
+| `variable` | `MiPHeadLED led2` |  |
+| `variable` | `MiPHeadLED led3` |  |
+| `variable` | `MiPHeadLED led4` |  |
 | `function` | `MiPHeadLEDs()` |  |
 | `function` | `void clear()` |  |

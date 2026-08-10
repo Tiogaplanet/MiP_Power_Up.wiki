@@ -6,13 +6,13 @@ Manages MiP's clap detection system.
 
 | Type | Signature | Description |
 |:---|:---|:---|
-| `variable` | `constexpr uint8_t MIP_CMD_ENABLE_CLAPNone` | MiP protocol command bytes used by the clap detection subsystem. |
-| `variable` | `constexpr uint8_t MIP_CMD_CLAP_RESPONSENone` |  |
-| `variable` | `constexpr uint8_t MIP_CMD_SET_CLAP_DELAYNone` |  |
-| `variable` | `constexpr uint8_t MIP_CMD_GET_CLAP_SETTINGSNone` |  |
-| `variable` | `MiP & m_mipNone` |  |
-| `variable` | `CircularQueue< uint8_t, 8 > m_clapEventsNone` |  |
-| `friend` | `class MiPNone` |  |
+| `variable` | `constexpr uint8_t MIP_CMD_ENABLE_CLAP` | MiP protocol command bytes used by the clap detection subsystem. |
+| `variable` | `constexpr uint8_t MIP_CMD_CLAP_RESPONSE` |  |
+| `variable` | `constexpr uint8_t MIP_CMD_SET_CLAP_DELAY` |  |
+| `variable` | `constexpr uint8_t MIP_CMD_GET_CLAP_SETTINGS` |  |
+| `variable` | `MiP & m_mip` |  |
+| `variable` | `CircularQueue< uint8_t, 8 > m_clapEvents` |  |
+| `friend` | `class MiP` |  |
 | `function` | `MiP_Clap(MiP &mip)` | Constructs the Clap system manager. |
 | `function` | `void processEvent(uint8_t clapCode)` |  |
 | `function` | `void enableEvents()` | Enables clap event reporting from the MiP robot. |

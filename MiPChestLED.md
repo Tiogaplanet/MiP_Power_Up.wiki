@@ -6,10 +6,10 @@ Chest LED color and flash timing configuration.
 
 | Type | Signature | Description |
 |:---|:---|:---|
-| `variable` | `uint16_t onTimeNone` |  |
-| `variable` | `uint16_t offTimeNone` |  |
-| `variable` | `uint8_t redNone` |  |
-| `variable` | `uint8_t greenNone` |  |
-| `variable` | `uint8_t blueNone` |  |
+| `variable` | `uint16_t onTime` |  |
+| `variable` | `uint16_t offTime` |  |
+| `variable` | `uint8_t red` |  |
+| `variable` | `uint8_t green` |  |
+| `variable` | `uint8_t blue` |  |
 | `function` | `MiPChestLED()` |  |
 | `function` | `void clear()` |  |

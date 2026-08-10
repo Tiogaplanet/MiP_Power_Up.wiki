@@ -6,7 +6,7 @@ Manages reporitng of MiP's position.
 
 | Type | Signature | Description |
 |:---|:---|:---|
-| `variable` | `MiP & m_mipNone` |  |
+| `variable` | `MiP & m_mip` |  |
 | `function` | `MiP_Position(MiP &mip)` | Constructs the position manager. |
 | `function` | `MiPPosition read()` | Reads the current physical position or orientation of the MiP. |
 | `function` | `bool isOnBack()` | Checks if the MiP is lying on its back. |

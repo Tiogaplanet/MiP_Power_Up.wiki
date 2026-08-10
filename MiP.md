@@ -5,53 +5,53 @@
 | Type | Signature | Description |
 |:---|:---|:---|
 | `enum` | `uint8_t FlagBits` |  |
-| `variable` | `constexpr uint8_t MIP_CMD_DISCONNECT_APPNone` | MiP protocol command bytes related to core functions. |
-| `variable` | `constexpr uint8_t MIP_CMD_SLEEPNone` |  |
-| `variable` | `constexpr uint8_t MIP_CMD_GET_STATUSNone` |  |
-| `variable` | `constexpr uint8_t MIP_ERROR_NONENone` | Integer error codes that can be encountered by the MiP library. |
-| `variable` | `constexpr uint8_t MIP_ERROR_TIMEOUTNone` |  |
-| `variable` | `constexpr uint8_t MIP_ERROR_NO_EVENTNone` |  |
-| `variable` | `constexpr uint8_t MIP_ERROR_BAD_RESPONSENone` |  |
-| `variable` | `constexpr uint8_t MIP_ERROR_MAX_RETRIESNone` |  |
-| `variable` | `MiP_Battery batteryNone` |  |
-| `variable` | `MiP_ChestLED chestLEDNone` |  |
-| `variable` | `MiP_Clap clapNone` |  |
-| `variable` | `MiP_EEPROM eepromNone` |  |
-| `variable` | `MiP_Gesture gestureNone` |  |
-| `variable` | `MiP_HeadLEDs headLEDsNone` |  |
-| `variable` | `MiP_Infrared infraredNone` |  |
-| `variable` | `MiP_Mode modeNone` |  |
-| `variable` | `MiP_Motion motionNone` |  |
-| `variable` | `MiP_Odometer odometerNone` |  |
-| `variable` | `MiP_Position positionNone` |  |
-| `variable` | `MiP_Radar radarNone` |  |
-| `variable` | `MiP_Serial serialNone` |  |
-| `variable` | `MiP_Shake shakeNone` |  |
-| `variable` | `MiP_Sound soundNone` |  |
-| `variable` | `MiP_Version versionNone` |  |
-| `variable` | `MiP_Weight weightNone` |  |
-| `variable` | `MiP_Wifi wifiNone` |  |
-| `friend` | `class MiP_BatteryNone` |  |
-| `friend` | `class MiP_ChestLEDNone` |  |
-| `friend` | `class MiP_ClapNone` |  |
-| `friend` | `class MiP_EEPROMNone` |  |
-| `friend` | `class MiP_GestureNone` |  |
-| `friend` | `class MiP_HeadLEDsNone` |  |
-| `friend` | `class MiP_InfraredNone` |  |
-| `friend` | `class MiP_ModeNone` |  |
-| `friend` | `class MiP_MotionNone` |  |
-| `friend` | `class MiP_WifiNone` |  |
-| `friend` | `class MiP_OdometerNone` |  |
-| `friend` | `class MiP_PositionNone` |  |
-| `friend` | `class MiP_RadarNone` |  |
-| `friend` | `class MiP_SerialNone` |  |
-| `friend` | `class MiP_ShakeNone` |  |
-| `friend` | `class MiP_SoundNone` |  |
-| `friend` | `class MiP_VersionNone` |  |
-| `friend` | `class MiP_WeightNone` |  |
-| `variable` | `uint8_t m_flagsNone` |  |
-| `variable` | `int8_t m_lastErrorNone` |  |
-| `variable` | `MiPStatus m_lastStatusNone` |  |
+| `variable` | `constexpr uint8_t MIP_CMD_DISCONNECT_APP` | MiP protocol command bytes related to core functions. |
+| `variable` | `constexpr uint8_t MIP_CMD_SLEEP` |  |
+| `variable` | `constexpr uint8_t MIP_CMD_GET_STATUS` |  |
+| `variable` | `constexpr uint8_t MIP_ERROR_NONE` | Integer error codes that can be encountered by the MiP library. |
+| `variable` | `constexpr uint8_t MIP_ERROR_TIMEOUT` |  |
+| `variable` | `constexpr uint8_t MIP_ERROR_NO_EVENT` |  |
+| `variable` | `constexpr uint8_t MIP_ERROR_BAD_RESPONSE` |  |
+| `variable` | `constexpr uint8_t MIP_ERROR_MAX_RETRIES` |  |
+| `variable` | `MiP_Battery battery` |  |
+| `variable` | `MiP_ChestLED chestLED` |  |
+| `variable` | `MiP_Clap clap` |  |
+| `variable` | `MiP_EEPROM eeprom` |  |
+| `variable` | `MiP_Gesture gesture` |  |
+| `variable` | `MiP_HeadLEDs headLEDs` |  |
+| `variable` | `MiP_Infrared infrared` |  |
+| `variable` | `MiP_Mode mode` |  |
+| `variable` | `MiP_Motion motion` |  |
+| `variable` | `MiP_Odometer odometer` |  |
+| `variable` | `MiP_Position position` |  |
+| `variable` | `MiP_Radar radar` |  |
+| `variable` | `MiP_Serial serial` |  |
+| `variable` | `MiP_Shake shake` |  |
+| `variable` | `MiP_Sound sound` |  |
+| `variable` | `MiP_Version version` |  |
+| `variable` | `MiP_Weight weight` |  |
+| `variable` | `MiP_Wifi wifi` |  |
+| `friend` | `class MiP_Battery` |  |
+| `friend` | `class MiP_ChestLED` |  |
+| `friend` | `class MiP_Clap` |  |
+| `friend` | `class MiP_EEPROM` |  |
+| `friend` | `class MiP_Gesture` |  |
+| `friend` | `class MiP_HeadLEDs` |  |
+| `friend` | `class MiP_Infrared` |  |
+| `friend` | `class MiP_Mode` |  |
+| `friend` | `class MiP_Motion` |  |
+| `friend` | `class MiP_Wifi` |  |
+| `friend` | `class MiP_Odometer` |  |
+| `friend` | `class MiP_Position` |  |
+| `friend` | `class MiP_Radar` |  |
+| `friend` | `class MiP_Serial` |  |
+| `friend` | `class MiP_Shake` |  |
+| `friend` | `class MiP_Sound` |  |
+| `friend` | `class MiP_Version` |  |
+| `friend` | `class MiP_Weight` |  |
+| `variable` | `uint8_t m_flags` |  |
+| `variable` | `int8_t m_lastError` |  |
+| `variable` | `MiPStatus m_lastStatus` |  |
 | `function` | `MiP()` |  |
 | `function` | `~MiP()` |  |
 | `function` | `bool begin()` | Initializes the core UART connection to the MiP robot. |

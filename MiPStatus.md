@@ -6,7 +6,7 @@ MiP's current position and battery voltage.
 
 | Type | Signature | Description |
 |:---|:---|:---|
-| `variable` | `float batteryNone` |  |
-| `variable` | `MiPPosition positionNone` |  |
+| `variable` | `float battery` |  |
+| `variable` | `MiPPosition position` |  |
 | `function` | `MiPStatus()` |  |
 | `function` | `void clear()` |  |

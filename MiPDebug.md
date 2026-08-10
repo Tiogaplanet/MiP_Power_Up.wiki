@@ -4,37 +4,37 @@
 
 | Type | Signature | Description |
 |:---|:---|:---|
-| `variable` | `const uint8_t PROFILERNone` |  |
-| `variable` | `const uint8_t VERBOSENone` |  |
-| `variable` | `const uint8_t DEBUGNone` |  |
-| `variable` | `const uint8_t INFONone` |  |
-| `variable` | `const uint8_t WARNINGNone` |  |
-| `variable` | `const uint8_t ERRORNone` |  |
-| `variable` | `const uint8_t ANYNone` |  |
-| `variable` | `String m_hostnameNone` |  |
-| `variable` | `bool m_connectedNone` |  |
-| `variable` | `uint8_t m_clientDebugLevelNone` |  |
-| `variable` | `uint8_t m_lastDebugLevelNone` |  |
-| `variable` | `uint32_t m_lastTimePrintNone` |  |
-| `variable` | `uint8_t m_levelBeforeProfilerNone` |  |
-| `variable` | `uint32_t m_levelProfilerDisableNone` |  |
-| `variable` | `uint32_t m_autoLevelProfilerNone` |  |
-| `variable` | `bool m_showTimeNone` |  |
-| `variable` | `bool m_showProfilerNone` |  |
-| `variable` | `uint32_t m_minTimeShowProfilerNone` |  |
-| `variable` | `bool m_showDebugLevelNone` |  |
-| `variable` | `bool m_showColorsNone` |  |
-| `variable` | `bool m_serialEnabledNone` |  |
-| `variable` | `bool m_resetCommandEnabledNone` |  |
-| `variable` | `bool m_newLineNone` |  |
-| `variable` | `String m_commandNone` |  |
-| `variable` | `String m_lastCommandNone` |  |
-| `variable` | `uint32_t m_lastTimeCommandNone` |  |
-| `variable` | `String m_helpProjectCmdsNone` |  |
+| `variable` | `const uint8_t PROFILER` |  |
+| `variable` | `const uint8_t VERBOSE` |  |
+| `variable` | `const uint8_t DEBUG` |  |
+| `variable` | `const uint8_t INFO` |  |
+| `variable` | `const uint8_t WARNING` |  |
+| `variable` | `const uint8_t ERROR` |  |
+| `variable` | `const uint8_t ANY` |  |
+| `variable` | `String m_hostname` |  |
+| `variable` | `bool m_connected` |  |
+| `variable` | `uint8_t m_clientDebugLevel` |  |
+| `variable` | `uint8_t m_lastDebugLevel` |  |
+| `variable` | `uint32_t m_lastTimePrint` |  |
+| `variable` | `uint8_t m_levelBeforeProfiler` |  |
+| `variable` | `uint32_t m_levelProfilerDisable` |  |
+| `variable` | `uint32_t m_autoLevelProfiler` |  |
+| `variable` | `bool m_showTime` |  |
+| `variable` | `bool m_showProfiler` |  |
+| `variable` | `uint32_t m_minTimeShowProfiler` |  |
+| `variable` | `bool m_showDebugLevel` |  |
+| `variable` | `bool m_showColors` |  |
+| `variable` | `bool m_serialEnabled` |  |
+| `variable` | `bool m_resetCommandEnabled` |  |
+| `variable` | `bool m_newLine` |  |
+| `variable` | `String m_command` |  |
+| `variable` | `String m_lastCommand` |  |
+| `variable` | `uint32_t m_lastTimeCommand` |  |
+| `variable` | `String m_helpProjectCmds` |  |
 | `variable` | `void(* m_callbackProjectCmds)()` |  |
-| `variable` | `String m_filterNone` |  |
-| `variable` | `bool m_filterActiveNone` |  |
-| `variable` | `String m_bufferPrintNone` |  |
+| `variable` | `String m_filter` |  |
+| `variable` | `bool m_filterActive` |  |
+| `variable` | `String m_bufferPrint` |  |
 | `function` | `void begin(String hostname, uint8_t startingDebugLevel=VERBOSE)` |  |
 | `function` | `void stop()` |  |
 | `function` | `void handle()` |  |

@@ -6,12 +6,12 @@ Manages MiP's radar system.
 
 | Type | Signature | Description |
 |:---|:---|:---|
-| `variable` | `constexpr uint8_t MIP_CMD_GET_GESTURE_RADAR_MODENone` | MiP protocol command bytes used by the radar subsystem. |
-| `variable` | `constexpr uint8_t MIP_CMD_SET_GESTURE_RADAR_MODENone` |  |
-| `variable` | `constexpr uint8_t MIP_CMD_GET_RADAR_RESPONSENone` |  |
-| `variable` | `MiP & m_mipNone` |  |
-| `variable` | `MiPRadar m_lastRadarNone` |  |
-| `friend` | `class MiPNone` |  |
+| `variable` | `constexpr uint8_t MIP_CMD_GET_GESTURE_RADAR_MODE` | MiP protocol command bytes used by the radar subsystem. |
+| `variable` | `constexpr uint8_t MIP_CMD_SET_GESTURE_RADAR_MODE` |  |
+| `variable` | `constexpr uint8_t MIP_CMD_GET_RADAR_RESPONSE` |  |
+| `variable` | `MiP & m_mip` |  |
+| `variable` | `MiPRadar m_lastRadar` |  |
+| `friend` | `class MiP` |  |
 | `function` | `MiP_Radar(MiP &mip)` | Constructs the radar manager. |
 | `function` | `void clear()` |  |
 | `function` | `void enable()` | Enables radar tracking mode on the MiP. |

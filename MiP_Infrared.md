@@ -6,20 +6,20 @@ Manages MiP's infrared system.
 
 | Type | Signature | Description |
 |:---|:---|:---|
-| `variable` | `constexpr uint8_t MIP_CMD_RECEIVE_IR_DONGLE_CODENone` | MiP protocol command bytes used by the infrared subsystem. |
-| `variable` | `constexpr uint8_t MIP_CMD_GET_DETECTED_MIPNone` |  |
-| `variable` | `constexpr uint8_t MIP_CMD_SET_DETECTION_MODENone` |  |
-| `variable` | `constexpr uint8_t MIP_CMD_SET_IR_REMOTE_CONTROLNone` |  |
-| `variable` | `constexpr uint8_t MIP_CMD_GET_IR_REMOTE_CONTROLNone` |  |
-| `variable` | `constexpr uint8_t MIP_CMD_SEND_IR_DONGLE_CODENone` |  |
-| `variable` | `constexpr uint8_t MIP_IR_DETECTION_MODE_DISABLENone` | Infrared mode definitions. |
-| `variable` | `constexpr uint8_t MIP_IR_REMOTE_CONTROL_DISABLENone` |  |
-| `variable` | `constexpr uint8_t MIP_IR_REMOTE_CONTROL_ENABLENone` |  |
-| `variable` | `MiP & m_mipNone` |  |
-| `variable` | `uint8_t m_irIdNone` |  |
-| `variable` | `CircularQueue< MiPIRDongleCode, 8 > m_irCodeEventsNone` |  |
-| `variable` | `CircularQueue< uint8_t, 8 > m_detectedMiPEventsNone` |  |
-| `friend` | `class MiPNone` |  |
+| `variable` | `constexpr uint8_t MIP_CMD_RECEIVE_IR_DONGLE_CODE` | MiP protocol command bytes used by the infrared subsystem. |
+| `variable` | `constexpr uint8_t MIP_CMD_GET_DETECTED_MIP` |  |
+| `variable` | `constexpr uint8_t MIP_CMD_SET_DETECTION_MODE` |  |
+| `variable` | `constexpr uint8_t MIP_CMD_SET_IR_REMOTE_CONTROL` |  |
+| `variable` | `constexpr uint8_t MIP_CMD_GET_IR_REMOTE_CONTROL` |  |
+| `variable` | `constexpr uint8_t MIP_CMD_SEND_IR_DONGLE_CODE` |  |
+| `variable` | `constexpr uint8_t MIP_IR_DETECTION_MODE_DISABLE` | Infrared mode definitions. |
+| `variable` | `constexpr uint8_t MIP_IR_REMOTE_CONTROL_DISABLE` |  |
+| `variable` | `constexpr uint8_t MIP_IR_REMOTE_CONTROL_ENABLE` |  |
+| `variable` | `MiP & m_mip` |  |
+| `variable` | `uint8_t m_irId` |  |
+| `variable` | `CircularQueue< MiPIRDongleCode, 8 > m_irCodeEvents` |  |
+| `variable` | `CircularQueue< uint8_t, 8 > m_detectedMiPEvents` |  |
+| `friend` | `class MiP` |  |
 | `function` | `MiP_Infrared(MiP &mip)` | Constructs the infrared manager. |
 | `function` | `void enableMiPDetectionMode(uint8_t id, uint8_t txPower)` | Enables MiP detection mode (allows detecting other MiPs via IR). |
 | `function` | `void disableMiPDetectionMode()` | Disables MiP detection mode. |

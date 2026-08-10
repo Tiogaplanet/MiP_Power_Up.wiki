@@ -6,20 +6,20 @@ Manages low-level UART transport and OOB event demux.
 
 | Type | Signature | Description |
 |:---|:---|:---|
-| `variable` | `constexpr uint8_t MIP_REQUEST_DELAYNone` |  |
-| `variable` | `constexpr uint8_t MIP_RESPONSE_TIMEOUTNone` |  |
-| `variable` | `constexpr uint8_t MIP_EXPECT_NO_RESPONSENone` |  |
-| `variable` | `constexpr uint8_t MIP_EXPECT_RESPONSENone` |  |
-| `variable` | `constexpr size_t MIP_REQUEST_MAX_LENNone` |  |
-| `variable` | `constexpr size_t MIP_RESPONSE_MAX_LENNone` |  |
-| `variable` | `constexpr uint8_t MIP_MAX_RETRIESNone` |  |
-| `variable` | `constexpr uint16_t MIP_RETRY_WAITNone` |  |
-| `variable` | `MiP & m_mipNone` |  |
-| `variable` | `uint32_t m_lastRequestTimeNone` |  |
-| `variable` | `uint8_t m_expectedResponseSizeNone` |  |
-| `variable` | `uint8_t m_expectedResponseCommandNone` |  |
+| `variable` | `constexpr uint8_t MIP_REQUEST_DELAY` |  |
+| `variable` | `constexpr uint8_t MIP_RESPONSE_TIMEOUT` |  |
+| `variable` | `constexpr uint8_t MIP_EXPECT_NO_RESPONSE` |  |
+| `variable` | `constexpr uint8_t MIP_EXPECT_RESPONSE` |  |
+| `variable` | `constexpr size_t MIP_REQUEST_MAX_LEN` |  |
+| `variable` | `constexpr size_t MIP_RESPONSE_MAX_LEN` |  |
+| `variable` | `constexpr uint8_t MIP_MAX_RETRIES` |  |
+| `variable` | `constexpr uint16_t MIP_RETRY_WAIT` |  |
+| `variable` | `MiP & m_mip` |  |
+| `variable` | `uint32_t m_lastRequestTime` |  |
+| `variable` | `uint8_t m_expectedResponseSize` |  |
+| `variable` | `uint8_t m_expectedResponseCommand` |  |
 | `variable` | `uint8_t m_responseBuffer[MIP_RESPONSE_MAX_LEN]` |  |
-| `friend` | `class MiPNone` |  |
+| `friend` | `class MiP` |  |
 | `function` | `MiP_Serial(MiP &mip)` | Constructs the serial port manager. |
 | `function` | `void rawSend(const uint8_t request[], size_t requestLength)` | Sends a raw command to the MiP (fire-and-forget). |
 | `function` | `uint8_t rawReceive(const uint8_t request[], size_t requestLength, uint8_t responseBuffer[], size_t responseBufferSize, size_t &responseLength)` | Sends a raw command and waits for the expected response. |

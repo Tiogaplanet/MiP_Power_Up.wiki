@@ -6,13 +6,13 @@ Manages MiP's sounds.
 
 | Type | Signature | Description |
 |:---|:---|:---|
-| `variable` | `constexpr uint8_t MIP_CMD_PLAY_SOUNDNone` | MiP protocol command bytes used by the sound subsystem. |
-| `variable` | `constexpr uint8_t MIP_CMD_SET_VOLUMENone` |  |
-| `variable` | `constexpr uint8_t MIP_CMD_GET_VOLUMENone` |  |
-| `variable` | `MiP & m_mipNone` |  |
+| `variable` | `constexpr uint8_t MIP_CMD_PLAY_SOUND` | MiP protocol command bytes used by the sound subsystem. |
+| `variable` | `constexpr uint8_t MIP_CMD_SET_VOLUME` |  |
+| `variable` | `constexpr uint8_t MIP_CMD_GET_VOLUME` |  |
+| `variable` | `MiP & m_mip` |  |
 | `variable` | `uint8_t m_playCommand[1+18]` |  |
-| `variable` | `int8_t m_soundIndexNone` |  |
-| `variable` | `uint8_t m_playVolumeNone` |  |
+| `variable` | `int8_t m_soundIndex` |  |
+| `variable` | `uint8_t m_playVolume` |  |
 | `function` | `MiP_Sound(MiP &mip)` | Constructs the sound manager. |
 | `function` | `void beginList()` | Starts a new sound list sequence. |
 | `function` | `void addEntryToList(MiPSoundIndex sound, uint16_t delay=0, MiPVolume volume=MIP_VOLUME_DEFAULT)` | Adds a sound (with optional delay and volume change) to the current sound list. |

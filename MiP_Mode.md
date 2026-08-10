@@ -6,9 +6,9 @@ Manages MiP's modes.
 
 | Type | Signature | Description |
 |:---|:---|:---|
-| `variable` | `constexpr uint8_t MIP_CMD_SET_GAME_MODENone` | MiP protocol command bytes used by the mode subsystem. |
-| `variable` | `constexpr uint8_t MIP_CMD_GET_GAME_MODENone` |  |
-| `variable` | `MiP & m_mipNone` |  |
+| `variable` | `constexpr uint8_t MIP_CMD_SET_GAME_MODE` | MiP protocol command bytes used by the mode subsystem. |
+| `variable` | `constexpr uint8_t MIP_CMD_GET_GAME_MODE` |  |
+| `variable` | `MiP & m_mip` |  |
 | `function` | `MiP_Mode(MiP &mip)` | Constructs the mode manager. |
 | `function` | `void enableApp()` | Switches MiP into App Mode. |
 | `function` | `void enableCage()` | Switches MiP into Cage Mode. |
