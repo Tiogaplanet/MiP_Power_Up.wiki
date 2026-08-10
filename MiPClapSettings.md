@@ -2,11 +2,29 @@
 
 Current clap detection settings.
 
-## Members & Functions
+## Public Members & Functions
 
-| Type | Signature | Description |
-|:---|:---|:---|
-| `variable` | `MiPClapEnabled enabled` |  |
-| `variable` | `uint16_t delay` |  |
-| `function` | `MiPClapSettings()` |  |
-| `function` | `void clear()` |  |
+### enabled
+
+**Signature:** `MiPClapEnabled enabled`
+
+---
+
+### delay
+
+**Signature:** `uint16_t delay`
+
+---
+
+### MiPClapSettings
+
+**Signature:** `MiPClapSettings()`
+
+---
+
+### clear
+
+**Signature:** `void clear()`
+
+---
+

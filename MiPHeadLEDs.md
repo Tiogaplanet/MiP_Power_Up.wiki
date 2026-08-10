@@ -2,13 +2,41 @@
 
 State of all four head LEDs.
 
-## Members & Functions
+## Public Members & Functions
 
-| Type | Signature | Description |
-|:---|:---|:---|
-| `variable` | `MiPHeadLED led1` |  |
-| `variable` | `MiPHeadLED led2` |  |
-| `variable` | `MiPHeadLED led3` |  |
-| `variable` | `MiPHeadLED led4` |  |
-| `function` | `MiPHeadLEDs()` |  |
-| `function` | `void clear()` |  |
+### led1
+
+**Signature:** `MiPHeadLED led1`
+
+---
+
+### led2
+
+**Signature:** `MiPHeadLED led2`
+
+---
+
+### led3
+
+**Signature:** `MiPHeadLED led3`
+
+---
+
+### led4
+
+**Signature:** `MiPHeadLED led4`
+
+---
+
+### MiPHeadLEDs
+
+**Signature:** `MiPHeadLEDs()`
+
+---
+
+### clear
+
+**Signature:** `void clear()`
+
+---
+

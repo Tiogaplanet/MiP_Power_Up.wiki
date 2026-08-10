@@ -2,11 +2,29 @@
 
 Stores the MiP's hardware and voice chip revision numbers.
 
-## Members & Functions
+## Public Members & Functions
 
-| Type | Signature | Description |
-|:---|:---|:---|
-| `variable` | `uint8_t voiceChip` |  |
-| `variable` | `uint8_t hardware` |  |
-| `function` | `MiPHardwareInfo()` |  |
-| `function` | `void clear()` |  |
+### voiceChip
+
+**Signature:** `uint8_t voiceChip`
+
+---
+
+### hardware
+
+**Signature:** `uint8_t hardware`
+
+---
+
+### MiPHardwareInfo
+
+**Signature:** `MiPHardwareInfo()`
+
+---
+
+### clear
+
+**Signature:** `void clear()`
+
+---
+

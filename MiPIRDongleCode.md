@@ -2,12 +2,39 @@
 
 Represents a 2-, 3-, or 4-byte IR dongle code.
 
-## Members & Functions
+## Public Members & Functions
 
-| Type | Signature | Description |
-|:---|:---|:---|
-| `variable` | `uint32_t code` | Up to 32-bit IR code value. |
-| `variable` | `uint8_t length` | Number of code bytes (2, 3, or 4) |
-| `function` | `MiPIRDongleCode()` |  |
-| `function` | `MiPIRDongleCode(uint32_t c, uint8_t l)` |  |
-| `function` | `bool isValid() const` |  |
+### code
+
+**Signature:** `uint32_t code`
+
+Up to 32-bit IR code value.
+
+---
+
+### length
+
+**Signature:** `uint8_t length`
+
+Number of code bytes (2, 3, or 4)
+
+---
+
+### MiPIRDongleCode
+
+**Signature:** `MiPIRDongleCode()`
+
+---
+
+### MiPIRDongleCode
+
+**Signature:** `MiPIRDongleCode(uint32_t c, uint8_t l)`
+
+---
+
+### isValid
+
+**Signature:** `bool isValid() const`
+
+---
+

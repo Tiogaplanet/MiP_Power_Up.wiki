@@ -1,39 +1,334 @@
 # Class `MiPDebug`
 
-Telnet and Serial debug server for real-time remote diagnostics.
+## Public Members & Functions
 
-## Detailed Description
+### PROFILER
 
-Inherits from Arduino's Print class to support formatted output methods (print, println, printf) over telnet network connections and optional hardware Serial.
+**Signature:** `const uint8_t PROFILER`
 
-## Members & Functions
+---
 
-| Type | Signature | Description |
-|:---|:---|:---|
-| `variable` | `const uint8_t PROFILER` |  |
-| `variable` | `const uint8_t VERBOSE` |  |
-| `variable` | `const uint8_t DEBUG` |  |
-| `variable` | `const uint8_t INFO` |  |
-| `variable` | `const uint8_t WARNING` |  |
-| `variable` | `const uint8_t ERROR` |  |
-| `variable` | `const uint8_t ANY` |  |
-| `function` | `void begin(String hostname, uint8_t startingDebugLevel=VERBOSE)` | Initializes and starts the telnet debug server. |
-| `function` | `void stop()` | Stops the telnet debug server and disconnects active clients. |
-| `function` | `void handle()` | Service loop handler for maintaining telnet client connections and processing commands. |
-| `function` | `void setSerialEnabled(bool enable)` | Configures whether debug messages are echoed to HardwareSerial. |
-| `function` | `void setResetCmdEnabled(bool enable)` | Configures whether the telnet server allows remote system reset commands. |
-| `function` | `void setHelpProjectsCmds(String help)` | Sets custom project help text displayed when a telnet client sends the help command. |
-| `function` | `void setCallBackProjectCmds(void(*callback)())` | Registers a callback handler for custom sketch/project telnet commands. |
-| `function` | `String getLastCommand()` | Retrieves the last command string received from the connected telnet client. |
-| `function` | `void clearLastCommand()` | Clears the internal last-command buffer string. |
-| `function` | `void showTime(bool show)` | Configures whether timestamps (in milliseconds) are prepended to log outputs. |
-| `function` | `void showProfiler(bool show, uint32_t minTime=0)` | Configures execution profiler logging between consecutive prints. |
-| `function` | `void showDebugLevel(bool show)` | Configures whether debug severity tags ([INFO], [DEBUG], etc.) are prepended to messages. |
-| `function` | `void showColors(bool show)` | Configures whether ANSI color codes are included in telnet log output. |
-| `function` | `void autoProfilerLevel(uint32_t millisElapsed)` | Automatically switches logging level to PROFILER if elapsed time exceeds threshold. |
-| `function` | `void setFilter(String filter)` | Applies a text filter string to debug outputs. |
-| `function` | `void setNoFilter()` | Removes any active text filter string. |
-| `function` | `bool isActive(uint8_t debugLevel=DEBUG)` | Checks if logging output is active for the specified debug level. |
-| `function` | `size_t write(uint8_t byte) override` | Writes a single byte to active debug channels (Stream/Print override). |
-| `function` | `size_t write(const uint8_t *buffer, size_t size) override` | Writes a byte buffer to active debug channels (Stream/Print override). |
-| `function` | `String expand(String string)` | Helper method to expand CR/LF control characters into literal "\\r" and "\\n" strings. |
+### VERBOSE
+
+**Signature:** `const uint8_t VERBOSE`
+
+---
+
+### DEBUG
+
+**Signature:** `const uint8_t DEBUG`
+
+---
+
+### INFO
+
+**Signature:** `const uint8_t INFO`
+
+---
+
+### WARNING
+
+**Signature:** `const uint8_t WARNING`
+
+---
+
+### ERROR
+
+**Signature:** `const uint8_t ERROR`
+
+---
+
+### ANY
+
+**Signature:** `const uint8_t ANY`
+
+---
+
+### m_hostname
+
+**Signature:** `String m_hostname`
+
+---
+
+### m_connected
+
+**Signature:** `bool m_connected`
+
+---
+
+### m_clientDebugLevel
+
+**Signature:** `uint8_t m_clientDebugLevel`
+
+---
+
+### m_lastDebugLevel
+
+**Signature:** `uint8_t m_lastDebugLevel`
+
+---
+
+### m_lastTimePrint
+
+**Signature:** `uint32_t m_lastTimePrint`
+
+---
+
+### m_levelBeforeProfiler
+
+**Signature:** `uint8_t m_levelBeforeProfiler`
+
+---
+
+### m_levelProfilerDisable
+
+**Signature:** `uint32_t m_levelProfilerDisable`
+
+---
+
+### m_autoLevelProfiler
+
+**Signature:** `uint32_t m_autoLevelProfiler`
+
+---
+
+### m_showTime
+
+**Signature:** `bool m_showTime`
+
+---
+
+### m_showProfiler
+
+**Signature:** `bool m_showProfiler`
+
+---
+
+### m_minTimeShowProfiler
+
+**Signature:** `uint32_t m_minTimeShowProfiler`
+
+---
+
+### m_showDebugLevel
+
+**Signature:** `bool m_showDebugLevel`
+
+---
+
+### m_showColors
+
+**Signature:** `bool m_showColors`
+
+---
+
+### m_serialEnabled
+
+**Signature:** `bool m_serialEnabled`
+
+---
+
+### m_resetCommandEnabled
+
+**Signature:** `bool m_resetCommandEnabled`
+
+---
+
+### m_newLine
+
+**Signature:** `bool m_newLine`
+
+---
+
+### m_command
+
+**Signature:** `String m_command`
+
+---
+
+### m_lastCommand
+
+**Signature:** `String m_lastCommand`
+
+---
+
+### m_lastTimeCommand
+
+**Signature:** `uint32_t m_lastTimeCommand`
+
+---
+
+### m_helpProjectCmds
+
+**Signature:** `String m_helpProjectCmds`
+
+---
+
+### m_callbackProjectCmds
+
+**Signature:** `void(* m_callbackProjectCmds)()`
+
+---
+
+### m_filter
+
+**Signature:** `String m_filter`
+
+---
+
+### m_filterActive
+
+**Signature:** `bool m_filterActive`
+
+---
+
+### m_bufferPrint
+
+**Signature:** `String m_bufferPrint`
+
+---
+
+### begin
+
+**Signature:** `void begin(String hostname, uint8_t startingDebugLevel=VERBOSE)`
+
+---
+
+### stop
+
+**Signature:** `void stop()`
+
+---
+
+### handle
+
+**Signature:** `void handle()`
+
+---
+
+### setSerialEnabled
+
+**Signature:** `void setSerialEnabled(bool enable)`
+
+---
+
+### setResetCmdEnabled
+
+**Signature:** `void setResetCmdEnabled(bool enable)`
+
+---
+
+### setHelpProjectsCmds
+
+**Signature:** `void setHelpProjectsCmds(String help)`
+
+---
+
+### setCallBackProjectCmds
+
+**Signature:** `void setCallBackProjectCmds(void(*callback)())`
+
+---
+
+### getLastCommand
+
+**Signature:** `String getLastCommand()`
+
+---
+
+### clearLastCommand
+
+**Signature:** `void clearLastCommand()`
+
+---
+
+### showTime
+
+**Signature:** `void showTime(bool show)`
+
+---
+
+### showProfiler
+
+**Signature:** `void showProfiler(bool show, uint32_t minTime=0)`
+
+---
+
+### showDebugLevel
+
+**Signature:** `void showDebugLevel(bool show)`
+
+---
+
+### showColors
+
+**Signature:** `void showColors(bool show)`
+
+---
+
+### autoProfilerLevel
+
+**Signature:** `void autoProfilerLevel(uint32_t millisElapsed)`
+
+---
+
+### setFilter
+
+**Signature:** `void setFilter(String filter)`
+
+---
+
+### setNoFilter
+
+**Signature:** `void setNoFilter()`
+
+---
+
+### isActive
+
+**Signature:** `bool isActive(uint8_t debugLevel=DEBUG)`
+
+---
+
+### write
+
+**Signature:** `size_t write(uint8_t)`
+
+---
+
+### write
+
+**Signature:** `size_t write(const uint8_t *buffer, size_t size)`
+
+---
+
+### expand
+
+**Signature:** `String expand(String string)`
+
+---
+
+### showHelp
+
+**Signature:** `void showHelp()`
+
+---
+
+### processCommand
+
+**Signature:** `void processCommand()`
+
+---
+
+### formatNumber
+
+**Signature:** `String formatNumber(uint32_t value, uint8_t size, char insert='0')`
+
+---
+
+### isCRLF
+
+**Signature:** `bool isCRLF(char character)`
+
+---
+
