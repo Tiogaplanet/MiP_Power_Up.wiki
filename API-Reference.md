@@ -1,6 +1,6 @@
 # API Reference Index
 
-List of all library classes:
+List of all public library classes:
 
 - **[MiP](MiP)**
 - **[MiPChestLED](MiPChestLED)**
@@ -29,4 +29,3 @@ List of all library classes:
 - **[MiP_Version](MiP_Version)**
 - **[MiP_Weight](MiP_Weight)**
 - **[MiP_Wifi](MiP_Wifi)**
-- **[mip_detail::CircularQueue](mip_detail__CircularQueue)**
