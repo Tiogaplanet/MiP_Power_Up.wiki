@@ -15,11 +15,6 @@ Manages MiP's infrared system.
 | `variable` | `constexpr uint8_t MIP_IR_DETECTION_MODE_DISABLE` | Infrared mode definitions. |
 | `variable` | `constexpr uint8_t MIP_IR_REMOTE_CONTROL_DISABLE` |  |
 | `variable` | `constexpr uint8_t MIP_IR_REMOTE_CONTROL_ENABLE` |  |
-| `variable` | `MiP & m_mip` |  |
-| `variable` | `uint8_t m_irId` |  |
-| `variable` | `CircularQueue< MiPIRDongleCode, 8 > m_irCodeEvents` |  |
-| `variable` | `CircularQueue< uint8_t, 8 > m_detectedMiPEvents` |  |
-| `friend` | `class MiP` |  |
 | `function` | `MiP_Infrared(MiP &mip)` | Constructs the infrared manager. |
 | `function` | `void enableMiPDetectionMode(uint8_t id, uint8_t txPower)` | Enables MiP detection mode (allows detecting other MiPs via IR). |
 | `function` | `void disableMiPDetectionMode()` | Disables MiP detection mode. |
@@ -34,8 +29,3 @@ Manages MiP's infrared system.
 | `function` | `MiPIRDongleCode readDongleCode()` | Reads the next received IR dongle code from the queue. |
 | `function` | `uint8_t availableCodeEvents()` | Returns the number of unread IR dongle code events. |
 | `function` | `void processEvent(uint8_t command, const uint8_t *payload, size_t length)` |  |
-| `function` | `void clear()` |  |
-| `function` | `void rawSetMiPDetectionMode(uint8_t id, uint8_t txPower)` |  |
-| `function` | `void verifiedRemoteControl(uint8_t desiredRemoteControlMode)` |  |
-| `function` | `int8_t rawGetRemoteControl(uint8_t &remoteControl)` |  |
-| `function` | `void rawSetRemoteControl(uint8_t remoteControl)` |  |

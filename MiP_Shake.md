@@ -7,6 +7,5 @@ Manages whether MiP has been shaken.
 | Type | Signature | Description |
 |:---|:---|:---|
 | `variable` | `constexpr uint8_t MIP_CMD_SHAKE_RESPONSE` | MiP protocol command bytes used by the shake-detection subsystem. |
-| `variable` | `MiP & m_mip` |  |
 | `function` | `MiP_Shake(MiP &mip)` | Constructs the shake manager. |
 | `function` | `bool read()` | Checks whether the MiP has been shaken since the last call. |

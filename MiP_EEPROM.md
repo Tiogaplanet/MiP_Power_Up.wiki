@@ -10,9 +10,6 @@ Manages access to MiP's EEPROM for reading and writing.
 | `variable` | `constexpr uint8_t MIP_CMD_GET_USER_DATA` |  |
 | `variable` | `constexpr uint8_t BASE_EEPROM_ADDRESS` | The EEPROM boundaries. Attempts to write outside these addresses will fail. |
 | `variable` | `constexpr uint8_t LAST_EEPROM_ADDRESS` |  |
-| `variable` | `MiP & m_mip` |  |
 | `function` | `MiP_EEPROM(MiP &mip)` | Constructs the EEPROM manager. |
 | `function` | `uint8_t read(uint8_t addressOffset)` | Reads a byte from the MiP's user EEPROM area. |
 | `function` | `void write(uint8_t addressOffset, uint8_t userData)` | Writes a byte to the MiP's user EEPROM area and verifies it. |
-| `function` | `int8_t rawRead(uint8_t address, uint8_t &userData)` |  |
-| `function` | `void rawWrite(uint8_t address, uint8_t userData)` |  |

@@ -8,7 +8,6 @@ Manages MiP's modes.
 |:---|:---|:---|
 | `variable` | `constexpr uint8_t MIP_CMD_SET_GAME_MODE` | MiP protocol command bytes used by the mode subsystem. |
 | `variable` | `constexpr uint8_t MIP_CMD_GET_GAME_MODE` |  |
-| `variable` | `MiP & m_mip` |  |
 | `function` | `MiP_Mode(MiP &mip)` | Constructs the mode manager. |
 | `function` | `void enableApp()` | Switches MiP into App Mode. |
 | `function` | `void enableCage()` | Switches MiP into Cage Mode. |
@@ -22,7 +21,3 @@ Manages MiP's modes.
 | `function` | `bool isStackEnabled()` | Checks if Stack Mode is currently active. |
 | `function` | `bool isTrickEnabled()` | Checks if Trick Mode is currently active. |
 | `function` | `bool isRoamEnabled()` | Checks if Roam Mode is currently active. |
-| `function` | `void verifiedSet(MiPGameMode desiredMode)` |  |
-| `function` | `bool check(MiPGameMode expectedMode)` |  |
-| `function` | `void rawSet(MiPGameMode mode)` |  |
-| `function` | `int8_t rawGet(MiPGameMode &mode)` |  |

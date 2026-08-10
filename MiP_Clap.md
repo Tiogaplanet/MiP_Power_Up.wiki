@@ -10,9 +10,6 @@ Manages MiP's clap detection system.
 | `variable` | `constexpr uint8_t MIP_CMD_CLAP_RESPONSE` |  |
 | `variable` | `constexpr uint8_t MIP_CMD_SET_CLAP_DELAY` |  |
 | `variable` | `constexpr uint8_t MIP_CMD_GET_CLAP_SETTINGS` |  |
-| `variable` | `MiP & m_mip` |  |
-| `variable` | `CircularQueue< uint8_t, 8 > m_clapEvents` |  |
-| `friend` | `class MiP` |  |
 | `function` | `MiP_Clap(MiP &mip)` | Constructs the Clap system manager. |
 | `function` | `void processEvent(uint8_t clapCode)` |  |
 | `function` | `void enableEvents()` | Enables clap event reporting from the MiP robot. |
@@ -22,9 +19,3 @@ Manages MiP's clap detection system.
 | `function` | `uint8_t readEvent()` | Reads the next available clap event from the queue. |
 | `function` | `uint16_t readDelay()` | Reads the current clap delay setting. |
 | `function` | `void writeDelay(uint16_t delay)` | Sets the minimum delay between clap events. |
-| `function` | `void clear()` |  |
-| `function` | `void checkedEnableEvents(MiPClapEnabled enabled)` |  |
-| `function` | `int8_t readSettings(MiPClapSettings &settings)` |  |
-| `function` | `void rawEnable(MiPClapEnabled enabled)` |  |
-| `function` | `void rawSetDelay(uint16_t delay)` |  |
-| `function` | `int8_t rawGetSettings(MiPClapSettings &settings)` |  |

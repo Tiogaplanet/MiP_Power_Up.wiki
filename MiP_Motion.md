@@ -16,8 +16,6 @@ Manages MiP's drive system.
 | `variable` | `constexpr uint8_t MIP_CMD_SET_POSITION` |  |
 | `variable` | `constexpr uint8_t MIP_CMD_GET_UP` |  |
 | `variable` | `constexpr uint8_t MIP_CONTINUOUS_DRIVE_DELAY` |  |
-| `variable` | `MiP & m_mip` |  |
-| `variable` | `uint32_t m_lastContinuousDriveTime` |  |
 | `function` | `MiP_Motion(MiP &mip)` | Constructs the drive system manager. |
 | `function` | `void continuousDrive(int8_t velocity, int8_t turnRate)` | Sends continuous drive command (velocity + turn rate). |
 | `function` | `void distanceDrive(MiPDriveDirection driveDirection, uint8_t cm, MiPTurnDirection turnDirection, uint16_t degrees)` | Drives a specific distance then optionally turns. |
@@ -29,4 +27,3 @@ Manages MiP's drive system.
 | `function` | `void fallForward()` | Commands MiP to fall forward (face down). |
 | `function` | `void fallBackward()` | Commands MiP to fall backward (on its back). |
 | `function` | `void getUp(MiPGetUp getup=MIP_GETUP_FROM_EITHER)` | Commands MiP to get up from a fallen position. |
-| `function` | `void fallDown(MiPFallDirection direction)` |  |

@@ -9,10 +9,6 @@ Manages MiP's sounds.
 | `variable` | `constexpr uint8_t MIP_CMD_PLAY_SOUND` | MiP protocol command bytes used by the sound subsystem. |
 | `variable` | `constexpr uint8_t MIP_CMD_SET_VOLUME` |  |
 | `variable` | `constexpr uint8_t MIP_CMD_GET_VOLUME` |  |
-| `variable` | `MiP & m_mip` |  |
-| `variable` | `uint8_t m_playCommand[1+18]` |  |
-| `variable` | `int8_t m_soundIndex` |  |
-| `variable` | `uint8_t m_playVolume` |  |
 | `function` | `MiP_Sound(MiP &mip)` | Constructs the sound manager. |
 | `function` | `void beginList()` | Starts a new sound list sequence. |
 | `function` | `void addEntryToList(MiPSoundIndex sound, uint16_t delay=0, MiPVolume volume=MIP_VOLUME_DEFAULT)` | Adds a sound (with optional delay and volume change) to the current sound list. |
@@ -21,5 +17,3 @@ Manages MiP's sounds.
 | `function` | `void writeVolume(uint8_t volume)` | Sets the MiP speaker volume and verifies the change. |
 | `function` | `uint8_t readVolume()` | Reads the current speaker volume. |
 | `function` | `void end()` | Cleans up the sound subsystem upon end. |
-| `function` | `int8_t rawGetVolume(uint8_t &volume)` |  |
-| `function` | `void rawSetVolume(uint8_t volume)` |  |
