@@ -4,25 +4,8 @@ MiP_ChestLED provides functions to read from and write to MiP's chest LED, allow
 
 ## Table of Contents
 
-- [Constructors & Destructors](#constructors--destructors)
 - [Public Functions](#public-functions)
 - [Public Variables & Constants](#public-variables)
-
----
-
-## Constructors & Destructors
-
-### `MiP_ChestLED`
-
-**Signature:** `MiP_ChestLED(MiP &mip)`
-
-**Summary:** Constructs the chest LED manager.
-
-**Parameters:**
-
-| Parameter | Description |
-|:---|:---|
-| `mip` | A reference to the main MiP object to access core services. |
 
 ---
 
