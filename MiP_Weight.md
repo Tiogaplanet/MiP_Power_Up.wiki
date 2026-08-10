@@ -11,24 +11,6 @@ Manages reading weight data measured by MiP.
 
 ## Public Functions
 
-### `processEvent`
-
-**Signature:** `void processEvent(int8_t weightValue)`
-
-**Summary:** Handles an incoming weight event notification from the transport layer.
-
-**Details:**
-
-Called by MiP::dispatchEvent() when a MIP_CMD_GET_WEIGHT notification arrives over UART. Caches the weight value and marks the weight data as valid.
-
-**Parameters:**
-
-| Parameter | Description |
-|:---|:---|
-| `weightValue` | Raw payload weight value in grams reported by MiP. |
-
----
-
 ### `read`
 
 **Signature:** `int8_t read()`
