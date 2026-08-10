@@ -1,28 +1,11 @@
 # Class `MiP_Version`
 
-Manages reading the MiP robot's hardware and software versions.
+Manages reading the MiP robot's hardware/software versions and library versioning.
 
 ## Table of Contents
 
-- [Constructors & Destructors](#constructors--destructors)
 - [Public Functions](#public-functions)
 - [Public Variables & Constants](#public-variables)
-
----
-
-## Constructors & Destructors
-
-### `MiP_Version`
-
-**Signature:** `MiP_Version(MiP &mip)`
-
-**Summary:** Constructs the Version manager.
-
-**Parameters:**
-
-| Parameter | Description |
-|:---|:---|
-| `mip` | A reference to the main MiP object for core services. |
 
 ---
 
@@ -32,13 +15,17 @@ Manages reading the MiP robot's hardware and software versions.
 
 **Signature:** `void readSoftware(MiPSoftwareVersion &software)`
 
-**Summary:** Reads the MiP's software version information.
+**Summary:** Reads MiP's software/firmware version details.
+
+**Details:**
+
+Sends the get software version request over UART and populates software with the year, month, day, and unique version identifier. Performs retries automatically if communication errors occur.
 
 **Parameters:**
 
 | Parameter | Description |
 |:---|:---|
-| `software` | Reference to a struct to be filled with version data. |
+| `software` | Reference to a MiPSoftwareVersion object to populate. |
 
 ---
 
@@ -46,13 +33,17 @@ Manages reading the MiP robot's hardware and software versions.
 
 **Signature:** `void readHardware(MiPHardwareInfo &hardware)`
 
-**Summary:** Reads the MiP's hardware information.
+**Summary:** Reads MiP's hardware and voice chip revision numbers.
+
+**Details:**
+
+Sends the get hardware info request over UART and populates hardware with the voice chip and main body hardware revision numbers. Performs retries automatically if communication errors occur.
 
 **Parameters:**
 
 | Parameter | Description |
 |:---|:---|
-| `hardware` | Reference to a struct to be filled with hardware data. |
+| `hardware` | Reference to a MiPHardwareInfo object to populate. |
 
 ---
 
@@ -60,7 +51,9 @@ Manages reading the MiP robot's hardware and software versions.
 
 **Signature:** `const char * readMPUString() const`
 
-**Summary:** Returns the semver string of this Arduino library (e.g. "2.0.1").
+**Summary:** Returns the Semantic Version string of this Arduino library.
+
+**Returns:** const char* Static C-string representation of the library version (e.g. "2.0.1").
 
 ---
 
@@ -68,7 +61,13 @@ Manages reading the MiP robot's hardware and software versions.
 
 **Signature:** `uint32_t readMPUNumber() const`
 
-**Summary:** Returns the encoded integer version number (e.g. 20001 for 2.0.1).
+**Summary:** Returns the encoded integer version number of this Arduino library.
+
+**Details:**
+
+Encodes major, minor, and patch numbers into a single integer suitable for preprocessor checks (e.g., version 2.0.1 is encoded as 20001).
+
+**Returns:** uint32_t Encoded library version number.
 
 ---
 
@@ -78,17 +77,15 @@ Manages reading the MiP robot's hardware and software versions.
 
 **Signature:** `constexpr uint8_t MIP_CMD_GET_SOFTWARE_VERSION`
 
-**Summary:** MiP protocol command bytes used by the version tracking subsystem.
-
-**Details:**
-
-These values are placed in the first byte of requests sent to the MiP (and appear in the corresponding responses). See the official MiP BLE Protocol for the complete list.
+**Summary:** Protocol command byte to query MiP's firmware software version date.
 
 ---
 
 ### `MIP_CMD_GET_HARDWARE_INFO`
 
 **Signature:** `constexpr uint8_t MIP_CMD_GET_HARDWARE_INFO`
+
+**Summary:** Protocol command byte to query MiP's hardware and voice chip revisions.
 
 ---
 
