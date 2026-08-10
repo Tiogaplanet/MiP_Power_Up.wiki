@@ -60,21 +60,27 @@ Sets red, green, blue, onTime, and offTime variables back to 0.
 
 ---
 
+### `red`
+
+**Signature:** `uint8_t red`
+
+**Summary:** Red channel intensity (0-255).
+
+---
+
+### `green`
+
+**Signature:** `uint8_t green`
+
+**Summary:** Green channel intensity (0-255).
+
+---
+
 ### `blue`
 
 **Signature:** `uint8_t blue`
 
-**Summary:** Red channel intensity (0-255). /* uint8_t red;.
-
-**Details:**
-
-/**
-
-Green channel intensity (0-255). uint8_t green;
-
-/**
-
-Blue channel intensity (0-255; hardware truncates lower 2 bits).
+**Summary:** Blue channel intensity (0-255; hardware truncates lower 2 bits).
 
 ---
 
