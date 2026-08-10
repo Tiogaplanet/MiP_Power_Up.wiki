@@ -1,6 +1,8 @@
 # API Reference Index
 
-List of all public library classes:
+List of all public library classes and enumerations:
+
+## Classes
 
 - **[MiP](MiP)**
 - **[MiPChestLED](MiPChestLED)**
@@ -29,3 +31,20 @@ List of all public library classes:
 - **[MiP_Version](MiP_Version)**
 - **[MiP_Weight](MiP_Weight)**
 - **[MiP_Wifi](MiP_Wifi)**
+
+## Enumerations
+
+- **[MiPClapEnabled](MiPClapEnabled)**
+- **[MiPDriveDirection](MiPDriveDirection)**
+- **[MiPFallDirection](MiPFallDirection)**
+- **[MiPGameMode](MiPGameMode)**
+- **[MiPGesture](MiPGesture)**
+- **[MiPGestureMode](MiPGestureMode)**
+- **[MiPGetUp](MiPGetUp)**
+- **[MiPHeadLED](MiPHeadLED)**
+- **[MiPPosition](MiPPosition)**
+- **[MiPRadar](MiPRadar)**
+- **[MiPRadarMode](MiPRadarMode)**
+- **[MiPSoundIndex](MiPSoundIndex)**
+- **[MiPTurnDirection](MiPTurnDirection)**
+- **[MiPVolume](MiPVolume)**
