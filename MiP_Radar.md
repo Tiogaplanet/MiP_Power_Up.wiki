@@ -67,24 +67,6 @@ Uses cached value from the latest Out-Of-Band status event. Processes pending se
 
 ---
 
-### `processEvent`
-
-**Signature:** `void processEvent(uint8_t radarCode)`
-
-**Summary:** Handles an incoming radar OOB event from the transport layer.
-
-**Details:**
-
-Called by MiP::dispatchEvent() when a MIP_CMD_GET_RADAR_RESPONSE notification is received. Updates the cached distance and marks the radar data as valid.
-
-**Parameters:**
-
-| Parameter | Description |
-|:---|:---|
-| `radarCode` | Raw distance code from the MiP (MIP_RADAR_NONE .. MIP_RADAR_0CM_10CM). |
-
----
-
 ## Public Variables
 
 ### `MIP_CMD_GET_GESTURE_RADAR_MODE`
