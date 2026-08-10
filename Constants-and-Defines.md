@@ -41,34 +41,34 @@ Global macros, constants, and enumerations across header files.
 | `define` | `mDebug` | `{                                \
     if (debug.isActive(debug.ANY)) \
       debug.printf(__VA_ARGS__);   \
-  }` |  |
+  }` | Logs formatted text at ANY debug level (always output if debugging active). |
 | `define` | `mDebugP` | `{                                     \
     if (debug.isActive(debug.PROFILER)) \
       debug.printf(__VA_ARGS__);        \
-  }` |  |
+  }` | Logs formatted text at the PROFILER debug level. |
 | `define` | `mDebugV` | `{                                    \
     if (debug.isActive(debug.VERBOSE)) \
       debug.printf(__VA_ARGS__);       \
-  }` |  |
+  }` | Logs formatted text at the VERBOSE debug level. |
 | `define` | `mDebugD` | `{                                  \
     if (debug.isActive(debug.DEBUG)) \
       debug.printf(__VA_ARGS__);     \
-  }` |  |
+  }` | Logs formatted text at the DEBUG debug level. |
 | `define` | `mDebugI` | `{                                 \
     if (debug.isActive(debug.INFO)) \
       debug.printf(__VA_ARGS__);    \
-  }` |  |
+  }` | Logs formatted text at the INFO debug level. |
 | `define` | `mDebugW` | `{                                    \
     if (debug.isActive(debug.WARNING)) \
       debug.printf(__VA_ARGS__);       \
-  }` |  |
+  }` | Logs formatted text at the WARNING debug level. |
 | `define` | `mDebugE` | `{                                  \
     if (debug.isActive(debug.ERROR)) \
       debug.printf(__VA_ARGS__);     \
-  }` |  |
-| `define` | `TELNET_PORT` | `23` |  |
-| `define` | `MAX_TIME_INACTIVE` | `3600000` |  |
-| `define` | `BUFFER_PRINT` | `150` |  |
+  }` | Logs formatted text at the ERROR debug level. |
+| `define` | `TELNET_PORT` | `23` | Default TCP port for the telnet debug server. |
+| `define` | `MAX_TIME_INACTIVE` | `3600000` | Maximum client inactivity duration before disconnect (in milliseconds). Default: 1 hour (3600000 ms). Set to 0 to disable. |
+| `define` | `BUFFER_PRINT` | `150` | Size of internal character buffer used for formatted telnet printing. |
 | `define` | `COLOR_RESET` | `"\x1B[0m"` |  |
 | `define` | `COLOR_BLACK` | `"\x1B[0;30m"` |  |
 | `define` | `COLOR_RED` | `"\x1B[0;31m"` |  |
@@ -91,7 +91,7 @@ Global macros, constants, and enumerations across header files.
 | `define` | `COLOR_BACKGROUND_GREEN` | `"\x1B[42m"` |  |
 | `define` | `COLOR_BACKGROUND_YELLOW` | `"\x1B[43m"` |  |
 | `define` | `COLOR_BACKGROUND_BLUE` | `"\x1B[44m"` |  |
-| `define` | `COLOR_BACKGROUND_MAGENTA` | `"\x1B[45m"` |  |
+| `define` | `COLOR_BACKGROUND_MAGENTA` | `"\x1B[45m` |  |
 | `define` | `COLOR_BACKGROUND_CYAN` | `"\x1B[46m"` |  |
 | `define` | `COLOR_BACKGROUND_WHITE` | `"\x1B[47m"` |  |
 
