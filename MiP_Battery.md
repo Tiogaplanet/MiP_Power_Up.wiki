@@ -4,24 +4,7 @@ MiP_Battery provides one function only, to report MiP's cached battery voltage.
 
 ## Table of Contents
 
-- [Constructors & Destructors](#constructors--destructors)
 - [Public Functions](#public-functions)
-
----
-
-## Constructors & Destructors
-
-### `MiP_Battery`
-
-**Signature:** `MiP_Battery(MiP &mip)`
-
-**Summary:** Constructs the battery manager.
-
-**Parameters:**
-
-| Parameter | Description |
-|:---|:---|
-| `mip` | A reference to the main MiP object to access core services. |
 
 ---
 
