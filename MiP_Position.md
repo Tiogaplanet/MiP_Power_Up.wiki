@@ -1,27 +1,10 @@
 # Class `MiP_Position`
 
-Manages reporitng of MiP's position.
+Manages reporting of MiP's physical orientation and stance position.
 
 ## Table of Contents
 
-- [Constructors & Destructors](#constructors--destructors)
 - [Public Functions](#public-functions)
-
----
-
-## Constructors & Destructors
-
-### `MiP_Position`
-
-**Signature:** `MiP_Position(MiP &mip)`
-
-**Summary:** Constructs the position manager.
-
-**Parameters:**
-
-| Parameter | Description |
-|:---|:---|
-| `mip` | A reference to the main MiP object to access core services. |
 
 ---
 
@@ -35,9 +18,9 @@ Manages reporitng of MiP's position.
 
 **Details:**
 
-Uses cached status data (updated automatically from OOB events). No new serial request is sent to the robot.
+Uses cached status data (updated automatically from Out-Of-Band status events). No new serial request is sent to the robot hardware.
 
-**Returns:** Current position as a MiPPosition enum value.
+**Returns:** MiPPosition Current physical position as a MiPPosition enum value.
 
 ---
 
@@ -47,7 +30,7 @@ Uses cached status data (updated automatically from OOB events). No new serial r
 
 **Summary:** Checks if the MiP is lying on its back.
 
-**Returns:** true if on its back.
+**Returns:** true if MiP is lying on its back, false otherwise.
 
 ---
 
@@ -57,7 +40,7 @@ Uses cached status data (updated automatically from OOB events). No new serial r
 
 **Summary:** Checks if the MiP is face down.
 
-**Returns:** true if face down.
+**Returns:** true if MiP is lying face down, false otherwise.
 
 ---
 
@@ -67,7 +50,7 @@ Uses cached status data (updated automatically from OOB events). No new serial r
 
 **Summary:** Checks if the MiP is upright.
 
-**Returns:** true if upright.
+**Returns:** true if MiP is standing upright, false otherwise.
 
 ---
 
@@ -77,7 +60,7 @@ Uses cached status data (updated automatically from OOB events). No new serial r
 
 **Summary:** Checks if the MiP has been picked up.
 
-**Returns:** true if picked up.
+**Returns:** true if MiP is currently picked up off the surface, false otherwise.
 
 ---
 
@@ -87,7 +70,7 @@ Uses cached status data (updated automatically from OOB events). No new serial r
 
 **Summary:** Checks if the MiP is in a hand-standing position.
 
-**Returns:** true if hand-standing.
+**Returns:** true if MiP is in a hand-stand position, false otherwise.
 
 ---
 
@@ -97,7 +80,7 @@ Uses cached status data (updated automatically from OOB events). No new serial r
 
 **Summary:** Checks if the MiP is face down on its tray.
 
-**Returns:** true if face down on tray.
+**Returns:** true if MiP is face down on its tray, false otherwise.
 
 ---
 
@@ -107,7 +90,7 @@ Uses cached status data (updated automatically from OOB events). No new serial r
 
 **Summary:** Checks if the MiP is on its back with the kickstand deployed.
 
-**Returns:** true if on back with kickstand.
+**Returns:** true if MiP is on its back with kickstand deployed, false otherwise.
 
 ---
 
