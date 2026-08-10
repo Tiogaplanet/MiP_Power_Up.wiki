@@ -1,27 +1,10 @@
 # Class `MiP_Wifi`
 
-Manages MiP's wifi capability.
+Manages WiFi network connections, mDNS hostname broadcasting, Over-The-Air (OTA) updates, and telnet debug streaming for MiP.
 
 ## Table of Contents
 
-- [Constructors & Destructors](#constructors--destructors)
 - [Public Functions](#public-functions)
-
----
-
-## Constructors & Destructors
-
-### `MiP_Wifi`
-
-**Signature:** `MiP_Wifi(MiP &mip)`
-
-**Summary:** Constructs the wifi manager.
-
-**Parameters:**
-
-| Parameter | Description |
-|:---|:---|
-| `mip` | A reference to the main MiP object to access core services. |
 
 ---
 
@@ -29,47 +12,65 @@ Manages MiP's wifi capability.
 
 ### `begin`
 
-**Signature:** `uint8_t begin(const char *ssid, const char *password, const char *hostname)`
+**Signature:** `void begin(const char *ssid, const char *password, const char *hostname="MiP")`
 
-**Summary:** Wraps WiFi.begin(). Connects to a wireless access point and loads the MPU:D1 mini with OTA programming support.
+**Summary:** Initializes WiFi network connection and starts network background services.
+
+**Details:**
+
+Connects to the specified Access Point using ssid and password, configures mDNS host broadcasting using hostname, initializes ArduinoOTA handlers for wireless firmware flashing, and starts the telnet debug server.
 
 **Parameters:**
 
 | Parameter | Description |
 |:---|:---|
-| `ssid` | The station ID. |
-| `password` | The access point's connection password. |
-| `hostname` | MiP's hostname on the wireless network. |
-
-**Returns:** WL_CONNECTED if the connection attempt was successful, else it returns the error code from WiFi.connect().
+| `ssid` | Name of the target WiFi Access Point network. |
+| `password` | Password for the target WiFi network. |
+| `hostname` | Hostname broadcast on the network via mDNS and telnet (default: "MiP"). |
 
 ---
 
-### `connect`
+### `end`
 
-**Signature:** `uint8_t connect()`
+**Signature:** `void end()`
 
-**Summary:** Wraps WiFi.connect(). While attempting to connect, MiP's eyes light up in a Knight Rider-style back-and-forth animation.
+**Summary:** Disconnects from the WiFi network and shuts down network services.
 
-**Returns:** WL_CONNECTED if the connection attempt was successful, else it returns the error code from WiFi.connect().
+**Details:**
 
----
-
-### `enableAirplaneMode`
-
-**Signature:** `void enableAirplaneMode()`
-
-**Summary:** Turns off WiFi and Bluetooth. If MiP is in app mode, which requires Bluetooth, MiP is switched to its default gesture mode.
+Stops the telnet debug server, terminates active connections, and shuts down the ESP8266 WiFi radio hardware.
 
 ---
 
-### `disableAirplaneMode`
+### `handle`
 
-**Signature:** `uint8_t disableAirplaneMode()`
+**Signature:** `void handle()`
 
-**Summary:** Turns the WiFi radio on and attempts to connect to the last access point to which MiP was connected.
+**Summary:** Processes pending network events, OTA updates, and telnet communications.
 
-**Returns:** WL_CONNECTED if the connection attempt was successful, else it returns the error code from WiFi.connect().
+**Details:**
+
+Must be called periodically inside the sketch loop() function to maintain network background tasks, process incoming OTA flash requests, and handle telnet client input.
+
+---
+
+### `isConnected`
+
+**Signature:** `bool isConnected() const`
+
+**Summary:** Checks whether MiP's network controller is currently connected to a WiFi Access Point.
+
+**Returns:** true if connected and assigned an IP address, false otherwise.
+
+---
+
+### `localIP`
+
+**Signature:** `IPAddress localIP() const`
+
+**Summary:** Returns the local IP address assigned to MiP's network controller.
+
+**Returns:** IPAddress Local network IP address.
 
 ---
 
