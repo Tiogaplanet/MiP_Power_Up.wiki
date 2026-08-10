@@ -4,25 +4,8 @@ MiP_Clap manages MiP's clap detection system, from enabling to disabling, config
 
 ## Table of Contents
 
-- [Constructors & Destructors](#constructors--destructors)
 - [Public Functions](#public-functions)
 - [Public Variables & Constants](#public-variables)
-
----
-
-## Constructors & Destructors
-
-### `MiP_Clap`
-
-**Signature:** `MiP_Clap(MiP &mip)`
-
-**Summary:** Constructs the clap system manager.
-
-**Parameters:**
-
-| Parameter | Description |
-|:---|:---|
-| `mip` | A reference to the main MiP object to access core services. |
 
 ---
 
