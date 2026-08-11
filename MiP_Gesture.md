@@ -5,7 +5,6 @@ Manages MiP's gesture detection subsystem and event queue.
 ## Table of Contents
 
 - [Public Functions](#public-functions)
-- [Public Variables & Constants](#public-variables)
 
 ---
 
@@ -15,7 +14,7 @@ Manages MiP's gesture detection subsystem and event queue.
 
 **Signature:** `void enable()`
 
-**Summary:** Enables MiP's gesture detection mode.
+**Summary:** Enables gesture detection mode on MiP.
 
 **Details:**
 
@@ -80,32 +79,6 @@ Processes pending serial data first. Pops the oldest gesture event from the queu
 **Summary:** Checks whether both gesture detection and radar tracking modes are disabled.
 
 **Returns:** true if both modes are off (in MIP_GESTURE_RADAR_DISABLED state), false otherwise.
-
----
-
-## Public Variables
-
-### `MIP_CMD_GET_GESTURE_RADAR_MODE`
-
-**Signature:** `constexpr uint8_t MIP_CMD_GET_GESTURE_RADAR_MODE`
-
-**Summary:** MiP protocol command byte to query the current gesture/radar operating mode.
-
----
-
-### `MIP_CMD_SET_GESTURE_RADAR_MODE`
-
-**Signature:** `constexpr uint8_t MIP_CMD_SET_GESTURE_RADAR_MODE`
-
-**Summary:** MiP protocol command byte to configure the gesture/radar operating mode.
-
----
-
-### `MIP_CMD_GET_GESTURE_RESPONSE`
-
-**Signature:** `constexpr uint8_t MIP_CMD_GET_GESTURE_RESPONSE`
-
-**Summary:** MiP protocol notification byte received when a gesture is recognized.
 
 ---
 
