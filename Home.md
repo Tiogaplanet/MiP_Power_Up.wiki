@@ -6,7 +6,7 @@ Table of contents
 3. [Setup](#setup)
 4. [Blink](#blink)
 5. [Next steps](#next-steps)
-6. [Functions](#functions)
+6. [API Reference Index](https://github.com/Tiogaplanet/MPU_D1_mini_lib/wiki/API-Reference)
 7. [Examples](#examples)
    1. [Offline examples](#offline-examples)
    2. [Online examples](#online-examples)
