@@ -5,7 +5,6 @@ Manages MiP's odometer tracking and distance measurement.
 ## Table of Contents
 
 - [Public Functions](#public-functions)
-- [Public Variables & Constants](#public-variables)
 
 ---
 
@@ -33,25 +32,7 @@ Queries MiP's wheel encoder ticks and converts the result to centimeters (at 48.
 
 **Details:**
 
-Sends the reset command to MiP to zero out its internal wheel tick registers.
-
----
-
-## Public Variables
-
-### `MIP_CMD_READ_ODOMETER`
-
-**Signature:** `constexpr uint8_t MIP_CMD_READ_ODOMETER`
-
-**Summary:** MiP protocol command byte to read the accumulated wheel tick odometer count.
-
----
-
-### `MIP_CMD_RESET_ODOMETER`
-
-**Signature:** `constexpr uint8_t MIP_CMD_RESET_ODOMETER`
-
-**Summary:** MiP protocol command byte to reset the odometer wheel tick counter to zero.
+Sends the reset command to MiP to zero out internal wheel tick registers.
 
 ---
 
