@@ -5,7 +5,6 @@ Manages MiP's radar proximity tracking system.
 ## Table of Contents
 
 - [Public Functions](#public-functions)
-- [Public Variables & Constants](#public-variables)
 
 ---
 
@@ -64,32 +63,6 @@ Uses verified mode switching (sends disable command + read-back confirmation wit
 Uses cached value from the latest Out-Of-Band status event. Processes pending serial data first.
 
 **Returns:** MiPRadar Current radar proximity range, or MIP_RADAR_INVALID if no data received yet.
-
----
-
-## Public Variables
-
-### `MIP_CMD_GET_GESTURE_RADAR_MODE`
-
-**Signature:** `constexpr uint8_t MIP_CMD_GET_GESTURE_RADAR_MODE`
-
-**Summary:** MiP protocol command byte to query the current gesture/radar operating mode.
-
----
-
-### `MIP_CMD_SET_GESTURE_RADAR_MODE`
-
-**Signature:** `constexpr uint8_t MIP_CMD_SET_GESTURE_RADAR_MODE`
-
-**Summary:** MiP protocol command byte to configure the gesture/radar operating mode.
-
----
-
-### `MIP_CMD_GET_RADAR_RESPONSE`
-
-**Signature:** `constexpr uint8_t MIP_CMD_GET_RADAR_RESPONSE`
-
-**Summary:** MiP protocol notification byte received when a radar distance update arrives.
 
 ---
 
