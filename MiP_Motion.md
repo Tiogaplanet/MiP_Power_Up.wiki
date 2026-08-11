@@ -5,7 +5,6 @@ Manages MiP's drive, turn, posture, and balance systems.
 ## Table of Contents
 
 - [Public Functions](#public-functions)
-- [Public Variables & Constants](#public-variables)
 
 ---
 
@@ -143,7 +142,7 @@ Fire-and-forget command.
 
 **Signature:** `void fallForward()`
 
-**Summary:** Commands MiP to fall forward onto its face.
+**Summary:** Commands MiP to fall forward onto face position.
 
 ---
 
@@ -151,7 +150,7 @@ Fire-and-forget command.
 
 **Signature:** `void fallBackward()`
 
-**Summary:** Commands MiP to fall backward onto its back.
+**Summary:** Commands MiP to fall backward onto back position.
 
 ---
 
@@ -166,88 +165,6 @@ Fire-and-forget command.
 | Parameter | Description |
 |:---|:---|
 | `getup` | Which direction/side to attempt getting up from (default = MIP_GETUP_FROM_EITHER). |
-
----
-
-## Public Variables
-
-### `MIP_CMD_CONTINUOUS_DRIVE`
-
-**Signature:** `constexpr uint8_t MIP_CMD_CONTINUOUS_DRIVE`
-
-**Summary:** MiP protocol command byte for continuous drive (velocity + turn rate).
-
----
-
-### `MIP_CMD_DISTANCE_DRIVE`
-
-**Signature:** `constexpr uint8_t MIP_CMD_DISTANCE_DRIVE`
-
-**Summary:** MiP protocol command byte to drive a specific distance and angle.
-
----
-
-### `MIP_CMD_TURN_LEFT`
-
-**Signature:** `constexpr uint8_t MIP_CMD_TURN_LEFT`
-
-**Summary:** MiP protocol command byte to turn left by a specific angle and speed.
-
----
-
-### `MIP_CMD_TURN_RIGHT`
-
-**Signature:** `constexpr uint8_t MIP_CMD_TURN_RIGHT`
-
-**Summary:** MiP protocol command byte to turn right by a specific angle and speed.
-
----
-
-### `MIP_CMD_DRIVE_FORWARD`
-
-**Signature:** `constexpr uint8_t MIP_CMD_DRIVE_FORWARD`
-
-**Summary:** MiP protocol command byte to drive forward for a timed duration.
-
----
-
-### `MIP_CMD_DRIVE_BACKWARD`
-
-**Signature:** `constexpr uint8_t MIP_CMD_DRIVE_BACKWARD`
-
-**Summary:** MiP protocol command byte to drive backward for a timed duration.
-
----
-
-### `MIP_CMD_STOP`
-
-**Signature:** `constexpr uint8_t MIP_CMD_STOP`
-
-**Summary:** MiP protocol command byte to immediately stop all motor motion.
-
----
-
-### `MIP_CMD_SET_POSITION`
-
-**Signature:** `constexpr uint8_t MIP_CMD_SET_POSITION`
-
-**Summary:** MiP protocol command byte to force MiP to fall down in a specified direction.
-
----
-
-### `MIP_CMD_GET_UP`
-
-**Signature:** `constexpr uint8_t MIP_CMD_GET_UP`
-
-**Summary:** MiP protocol command byte to command MiP to stand up from a fallen position.
-
----
-
-### `MIP_CONTINUOUS_DRIVE_DELAY`
-
-**Signature:** `constexpr uint8_t MIP_CONTINUOUS_DRIVE_DELAY`
-
-**Summary:** Minimum inter-command delay in milliseconds for continuous drive commands (~20 Hz).
 
 ---
 
