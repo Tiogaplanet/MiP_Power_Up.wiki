@@ -49,3 +49,7 @@
 - [MiPSoundIndex](MiPSoundIndex)
 - [MiPTurnDirection](MiPTurnDirection)
 - [MiPVolume](MiPVolume)
+
+#### Constants
+
+- [Constants and Defines](Constants-and-Defines)

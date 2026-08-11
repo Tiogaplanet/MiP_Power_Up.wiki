@@ -1,6 +1,6 @@
 # API Reference Index
 
-List of all public library classes and enumerations:
+List of all public library classes, enumerations, and constants:
 
 ## Classes
 
@@ -48,3 +48,7 @@ List of all public library classes and enumerations:
 - **[MiPSoundIndex](MiPSoundIndex)**
 - **[MiPTurnDirection](MiPTurnDirection)**
 - **[MiPVolume](MiPVolume)**
+
+## Constants and Defines
+
+- **[Constants and Defines](Constants-and-Defines)**
