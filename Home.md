@@ -14,7 +14,7 @@ Table of contents
 ## Requirements
 
 ### Hardware
-* The [MPU: D1 mini](https://github.com/Tiogaplanet/MPU_D1_mini).
+* The [MPU-D1 mini](https://github.com/Tiogaplanet/MPU_D1_mini).
 * An optional FTDI adapter to enable debugging over serial port.
 
 ### Software
