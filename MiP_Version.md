@@ -5,7 +5,6 @@ Manages reading MiP's hardware and software versions and library versioning.
 ## Table of Contents
 
 - [Public Functions](#public-functions)
-- [Public Variables & Constants](#public-variables)
 
 ---
 
@@ -68,24 +67,6 @@ Sends the get hardware info request over UART and populates hardware with the vo
 Encodes major, minor, and patch numbers into a single integer suitable for preprocessor checks (e.g., version 2.0.1 is encoded as 20001).
 
 **Returns:** uint32_t Encoded library version number.
-
----
-
-## Public Variables
-
-### `MIP_CMD_GET_SOFTWARE_VERSION`
-
-**Signature:** `constexpr uint8_t MIP_CMD_GET_SOFTWARE_VERSION`
-
-**Summary:** Protocol command byte to query MiP's firmware software version date.
-
----
-
-### `MIP_CMD_GET_HARDWARE_INFO`
-
-**Signature:** `constexpr uint8_t MIP_CMD_GET_HARDWARE_INFO`
-
-**Summary:** Protocol command byte to query MiP's hardware and voice chip revisions.
 
 ---
 
