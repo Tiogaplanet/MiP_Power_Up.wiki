@@ -36,10 +36,6 @@ Automatically calls clear() to set all color intensity values and flash timing d
 
 **Summary:** Resets all RGB channel intensities and flash timing durations to zero.
 
-**Details:**
-
-Sets red, green, blue, onTime, and offTime variables back to 0.
-
 ---
 
 ## Public Variables
@@ -48,7 +44,7 @@ Sets red, green, blue, onTime, and offTime variables back to 0.
 
 **Signature:** `uint16_t onTime`
 
-**Summary:** Duration in milliseconds the chest LED remains illuminated during flashing.
+**Summary:** Flash ON duration in milliseconds.
 
 ---
 
@@ -56,7 +52,7 @@ Sets red, green, blue, onTime, and offTime variables back to 0.
 
 **Signature:** `uint16_t offTime`
 
-**Summary:** Duration in milliseconds the chest LED remains extinguished during flashing.
+**Summary:** Flash OFF duration in milliseconds.
 
 ---
 
