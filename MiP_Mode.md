@@ -5,7 +5,6 @@ Manages MiP's built-in game and application operating modes.
 ## Table of Contents
 
 - [Public Functions](#public-functions)
-- [Public Variables & Constants](#public-variables)
 
 ---
 
@@ -140,24 +139,6 @@ Verified operation: sends the set game mode command and reads back state with re
 **Summary:** Checks if Roam Mode is currently active.
 
 **Returns:** true if MiP is in Roam Mode, false otherwise.
-
----
-
-## Public Variables
-
-### `MIP_CMD_SET_GAME_MODE`
-
-**Signature:** `constexpr uint8_t MIP_CMD_SET_GAME_MODE`
-
-**Summary:** MiP protocol command byte to configure MiP's active game/app operating mode.
-
----
-
-### `MIP_CMD_GET_GAME_MODE`
-
-**Signature:** `constexpr uint8_t MIP_CMD_GET_GAME_MODE`
-
-**Summary:** MiP protocol command byte to query MiP's active game/app operating mode.
 
 ---
 
