@@ -5,7 +5,6 @@ Manages MiP's infrared subsystem for robot detection and remote control.
 ## Table of Contents
 
 - [Public Functions](#public-functions)
-- [Public Variables & Constants](#public-variables)
 
 ---
 
@@ -19,7 +18,7 @@ Manages MiP's infrared subsystem for robot detection and remote control.
 
 **Details:**
 
-Configures the robot to broadcast its unique ID over IR and listen for other nearby MiP robots.
+Configures MiP to broadcast a unique ID over IR and listen for other nearby MiPs.
 
 **Parameters:**
 
@@ -38,7 +37,7 @@ Configures the robot to broadcast its unique ID over IR and listen for other nea
 
 **Details:**
 
-Stops broadcasting the robot's ID over IR.
+Stops broadcasting MiP's ID over IR.
 
 ---
 
@@ -198,80 +197,6 @@ Called by MiP::dispatchEvent() when an IR detection or received dongle code even
 | `command` | Command byte indicating the specific IR notification type. |
 | `payload` | Pointer to the raw response buffer. |
 | `length` | Length of the payload in bytes. |
-
----
-
-## Public Variables
-
-### `MIP_CMD_RECEIVE_IR_DONGLE_CODE`
-
-**Signature:** `constexpr uint8_t MIP_CMD_RECEIVE_IR_DONGLE_CODE`
-
-**Summary:** Protocol command byte received when an IR dongle code is detected.
-
----
-
-### `MIP_CMD_GET_DETECTED_MIP`
-
-**Signature:** `constexpr uint8_t MIP_CMD_GET_DETECTED_MIP`
-
-**Summary:** Protocol command byte received when a nearby MiP is detected via IR.
-
----
-
-### `MIP_CMD_SET_DETECTION_MODE`
-
-**Signature:** `constexpr uint8_t MIP_CMD_SET_DETECTION_MODE`
-
-**Summary:** Protocol command byte to configure MiP detection transmission and power.
-
----
-
-### `MIP_CMD_SET_IR_REMOTE_CONTROL`
-
-**Signature:** `constexpr uint8_t MIP_CMD_SET_IR_REMOTE_CONTROL`
-
-**Summary:** Protocol command byte to enable or disable IR remote control mode.
-
----
-
-### `MIP_CMD_GET_IR_REMOTE_CONTROL`
-
-**Signature:** `constexpr uint8_t MIP_CMD_GET_IR_REMOTE_CONTROL`
-
-**Summary:** Protocol command byte to query if IR remote control mode is active.
-
----
-
-### `MIP_CMD_SEND_IR_DONGLE_CODE`
-
-**Signature:** `constexpr uint8_t MIP_CMD_SEND_IR_DONGLE_CODE`
-
-**Summary:** Protocol command byte to transmit an IR dongle code.
-
----
-
-### `MIP_IR_DETECTION_MODE_DISABLE`
-
-**Signature:** `constexpr uint8_t MIP_IR_DETECTION_MODE_DISABLE`
-
-**Summary:** Special ID value used to disable MiP detection mode.
-
----
-
-### `MIP_IR_REMOTE_CONTROL_DISABLE`
-
-**Signature:** `constexpr uint8_t MIP_IR_REMOTE_CONTROL_DISABLE`
-
-**Summary:** State value representing disabled IR remote control mode.
-
----
-
-### `MIP_IR_REMOTE_CONTROL_ENABLE`
-
-**Signature:** `constexpr uint8_t MIP_IR_REMOTE_CONTROL_ENABLE`
-
-**Summary:** State value representing enabled IR remote control mode.
 
 ---
 
