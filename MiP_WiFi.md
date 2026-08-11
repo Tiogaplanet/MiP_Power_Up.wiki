@@ -12,19 +12,19 @@ Manages MiP's WiFi capability.
 
 ### `begin`
 
-**Signature:** `uint8_t begin(const char *ssid, const char *password, const char *hostname)`
+**Signature:** `uint8_t begin(const char *ssid, const char *password, const char *hostname="MiP")`
 
-**Summary:** Wraps WiFi.begin(). Connects to a wireless access point and loads the MPU-D1 mini with OTA programming support.
+**Summary:** Connects to a wireless access point and configures MiP with OTA programming support.
 
 **Parameters:**
 
 | Parameter | Description |
 |:---|:---|
-| `ssid` | The station ID. |
+| `ssid` | The station SSID. |
 | `password` | The access point's connection password. |
-| `hostname` | MiP's hostname on the wireless network. |
+| `hostname` | MiP's hostname on the wireless network (default: "MiP"). |
 
-**Returns:** WL_CONNECTED if the connection attempt was successful, else it returns the error code from WiFi.connect().
+**Returns:** uint8_t WL_CONNECTED if successful, otherwise returns WiFi error status code.
 
 ---
 
@@ -32,9 +32,13 @@ Manages MiP's WiFi capability.
 
 **Signature:** `uint8_t connect()`
 
-**Summary:** Wraps WiFi.connect(). While attempting to connect, MiP's eyes light up in a Knight Rider-style back-and-forth animation.
+**Summary:** Connects to the configured WiFi access point.
 
-**Returns:** WL_CONNECTED if the connection attempt was successful, else it returns the error code from WiFi.connect().
+**Details:**
+
+While attempting to connect, MiP's eyes light up in a Knight Rider-style back-and-forth scanning animation.
+
+**Returns:** uint8_t WL_CONNECTED if successful, otherwise returns WiFi error status code.
 
 ---
 
@@ -42,7 +46,11 @@ Manages MiP's WiFi capability.
 
 **Signature:** `void enableAirplaneMode()`
 
-**Summary:** Turns off WiFi and Bluetooth. If MiP is in app mode, which requires Bluetooth, MiP is switched to its default gesture mode.
+**Summary:** Turns off WiFi and Bluetooth.
+
+**Details:**
+
+Disconnects from WiFi, turns off the modem, and if MiP is in app mode, switches MiP to default gesture mode.
 
 ---
 
@@ -50,9 +58,9 @@ Manages MiP's WiFi capability.
 
 **Signature:** `uint8_t disableAirplaneMode()`
 
-**Summary:** Turns the WiFi radio on and attempts to connect to the last access point to which MiP was connected.
+**Summary:** Wakes the WiFi radio and attempts to reconnect to the access point.
 
-**Returns:** WL_CONNECTED if the connection attempt was successful, else it returns the error code from WiFi.connect().
+**Returns:** uint8_t WL_CONNECTED if successful, otherwise returns WiFi error status code.
 
 ---
 
