@@ -1,6 +1,6 @@
 # Class `MiPStatus`
 
-MiP's current position and battery voltage.
+MiP's current stance position and battery voltage.
 
 ## Table of Contents
 

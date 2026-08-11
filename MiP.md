@@ -30,7 +30,7 @@ Initializes internal flags and resets error tracking states.
 
 **Details:**
 
-Calls end() to restore robot defaults and close transport services.
+Calls end() to restore defaults and close transport services.
 
 ---
 
@@ -40,7 +40,7 @@ Calls end() to restore robot defaults and close transport services.
 
 **Signature:** `bool begin()`
 
-**Summary:** Initializes the core UART connection to the MiP robot.
+**Summary:** Initializes the core UART connection to MiP.
 
 **Details:**
 
@@ -58,7 +58,7 @@ Attempts connection at both 115200 and 9600 baud rates with retries. Sets up deb
 
 **Details:**
 
-Restores default volume, sends disconnect command, and ends Serial/WiFi/OTA.
+Restores default volume, sends disconnect command to MiP, and ends Serial/WiFi/OTA services.
 
 ---
 
@@ -66,11 +66,11 @@ Restores default volume, sends disconnect command, and ends Serial/WiFi/OTA.
 
 **Signature:** `void sleep()`
 
-**Summary:** Puts the MiP robot to sleep.
+**Summary:** Puts MiP to sleep.
 
 **Details:**
 
-The robot will need to be physically reset before another begin() call.
+MiP will need to be physically reset before another begin() call.
 
 ---
 
@@ -84,7 +84,7 @@ The robot will need to be physically reset before another begin() call.
 
 Returns true when the internal initialization flag (MIP_FLAG_INITIALIZED) is set, indicating that begin() completed successfully and the MiP instance is ready for use. Returns false if initialization failed or has not yet been performed.
 
-This accessor does not modify object state and has no side effects. Consider calling this before invoking API methods that require an active connection to the robot.
+This accessor does not modify object state and has no side effects. Consider calling this before invoking API methods that require an active connection to MiP.
 
 **Returns:** true if the MiP instance is initialized and ready; false otherwise.
 
@@ -130,11 +130,11 @@ A quick convenience method to determine if a command was successful without need
 
 **Signature:** `uint32_t getBaudRate() const`
 
-**Summary:** Returns the UART baud rate currently in use with the MiP.
+**Summary:** Returns the UART baud rate currently in use with MiP.
 
 **Details:**
 
-After a successful begin(), this reports either 115200 or 9600 depending on which rate the library negotiated with the robot. Returns 0 if the connection has not been established (or after end() / a failed begin()).
+After a successful begin(), this reports either 115200 or 9600 depending on which rate the library negotiated with MiP. Returns 0 if the connection has not been established (or after end() / a failed begin()).
 
 Useful for diagnostics and for sketches that need to know the link speed of the connected MiP hardware revision.
 
@@ -148,11 +148,7 @@ Useful for diagnostics and for sketches that need to know the link speed of the 
 
 **Signature:** `constexpr uint8_t MIP_CMD_DISCONNECT_APP`
 
-**Summary:** MiP protocol command bytes related to core functions.
-
-**Details:**
-
-These values are placed in the first byte of requests sent to the MiP (and appear in the corresponding responses). See the official MiP BLE Protocol for the complete list.
+**Summary:** MiP protocol command byte to request app disconnect.
 
 ---
 
@@ -160,11 +156,15 @@ These values are placed in the first byte of requests sent to the MiP (and appea
 
 **Signature:** `constexpr uint8_t MIP_CMD_SLEEP`
 
+**Summary:** MiP protocol command byte to put MiP to sleep.
+
 ---
 
 ### `MIP_CMD_GET_STATUS`
 
 **Signature:** `constexpr uint8_t MIP_CMD_GET_STATUS`
+
+**Summary:** MiP protocol command byte to query status (battery voltage and stance).
 
 ---
 
@@ -172,7 +172,7 @@ These values are placed in the first byte of requests sent to the MiP (and appea
 
 **Signature:** `constexpr uint8_t MIP_ERROR_NONE`
 
-**Summary:** Integer error codes that can be encountered by the MiP library.
+**Summary:** Integer error codes encountered by the MiP library.
 
 **Details:**
 
@@ -184,7 +184,7 @@ Success.
 
 **Signature:** `constexpr uint8_t MIP_ERROR_TIMEOUT`
 
-**Summary:** Timed out waiting for response.
+**Summary:** Timed out waiting for response from MiP.
 
 ---
 
@@ -208,7 +208,7 @@ Success.
 
 **Signature:** `constexpr uint8_t MIP_ERROR_MAX_RETRIES`
 
-**Summary:** Exceeded maximum retries.
+**Summary:** Exceeded maximum retries communicating with MiP.
 
 ---
 
