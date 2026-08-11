@@ -14,6 +14,5 @@ Speaker volume levels (0 = mute to 7 = maximum volume).
 | `MIP_VOLUME_5` | `= 5` | Speaker volume level 5. |
 | `MIP_VOLUME_6` | `= 6` | Speaker volume level 6. |
 | `MIP_VOLUME_7` | `= 7` | Speaker volume level 7 (Maximum volume). |
-| `MIP_VOLUME_DEFAULT` | `=
-      0xFF` | Special flag to maintain current volume setting. |
+| `MIP_VOLUME_DEFAULT` | `= 0xFF` | Special flag to maintain current volume setting. |
 

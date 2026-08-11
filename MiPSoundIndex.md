@@ -119,6 +119,5 @@ Built-in sound effects, mood sound clips, and inline audio sequence volume comma
 | `MIP_SOUND_VOLUME_4` | `= 0xFB` | Sound sequence command: Set volume to 4. |
 | `MIP_SOUND_VOLUME_5` | `= 0xFC` | Sound sequence command: Set volume to 5. |
 | `MIP_SOUND_VOLUME_6` | `= 0xFD` | Sound sequence command: Set volume to 6. |
-| `MIP_SOUND_VOLUME_7` | `=
-      0xFE` | Sound sequence command: Set volume to 7 (maximum). |
+| `MIP_SOUND_VOLUME_7` | `= 0xFE` | Sound sequence command: Set volume to 7 (maximum). |
 
