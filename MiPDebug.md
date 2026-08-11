@@ -311,3 +311,11 @@ Telnet and Serial debug server for real-time remote diagnostics.
 
 ---
 
+### `TELNET_PORT`
+
+**Signature:** `constexpr uint16_t TELNET_PORT`
+
+**Summary:** Default TCP telnet port (23).
+
+---
+
