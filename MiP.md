@@ -144,39 +144,11 @@ Useful for diagnostics and for sketches that need to know the link speed of the 
 
 ## Public Variables
 
-### `MIP_CMD_DISCONNECT_APP`
-
-**Signature:** `constexpr uint8_t MIP_CMD_DISCONNECT_APP`
-
-**Summary:** MiP protocol command byte to request app disconnect.
-
----
-
-### `MIP_CMD_SLEEP`
-
-**Signature:** `constexpr uint8_t MIP_CMD_SLEEP`
-
-**Summary:** MiP protocol command byte to put MiP to sleep.
-
----
-
-### `MIP_CMD_GET_STATUS`
-
-**Signature:** `constexpr uint8_t MIP_CMD_GET_STATUS`
-
-**Summary:** MiP protocol command byte to query status (battery voltage and stance).
-
----
-
 ### `MIP_ERROR_NONE`
 
 **Signature:** `constexpr uint8_t MIP_ERROR_NONE`
 
-**Summary:** Integer error codes encountered by the MiP library.
-
-**Details:**
-
-Success.
+**Summary:** Operation succeeded.
 
 ---
 
@@ -200,7 +172,7 @@ Success.
 
 **Signature:** `constexpr uint8_t MIP_ERROR_BAD_RESPONSE`
 
-**Summary:** Unexpected response from MiP.
+**Summary:** Unexpected response received from MiP.
 
 ---
 
