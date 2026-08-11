@@ -5,7 +5,6 @@ Manages MiP's eye/head LEDs.
 ## Table of Contents
 
 - [Public Functions](#public-functions)
-- [Public Variables & Constants](#public-variables)
 
 ---
 
@@ -104,24 +103,6 @@ Faster than the verified version because it does not perform a read-back check, 
 | Parameter | Description |
 |:---|:---|
 | `headLEDs` | Struct containing the four LED patterns. |
-
----
-
-## Public Variables
-
-### `MIP_CMD_SET_HEAD_LEDS`
-
-**Signature:** `constexpr uint8_t MIP_CMD_SET_HEAD_LEDS`
-
-**Summary:** MiP protocol command byte to set the patterns of all four head LEDs.
-
----
-
-### `MIP_CMD_GET_HEAD_LEDS`
-
-**Signature:** `constexpr uint8_t MIP_CMD_GET_HEAD_LEDS`
-
-**Summary:** MiP protocol command byte to query the current patterns of all four head LEDs.
 
 ---
 
