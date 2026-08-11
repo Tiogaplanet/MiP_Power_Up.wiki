@@ -5,7 +5,6 @@ Manages MiP's sound playback, audio sequence building, and volume levels.
 ## Table of Contents
 
 - [Public Functions](#public-functions)
-- [Public Variables & Constants](#public-variables)
 
 ---
 
@@ -121,32 +120,6 @@ Performs a verified read query with automatic retries on communication failure.
 **Details:**
 
 Restores MiP's default speaker volume (level 7).
-
----
-
-## Public Variables
-
-### `MIP_CMD_PLAY_SOUND`
-
-**Signature:** `constexpr uint8_t MIP_CMD_PLAY_SOUND`
-
-**Summary:** MiP protocol command byte to play a sound effect or sound sequence.
-
----
-
-### `MIP_CMD_SET_VOLUME`
-
-**Signature:** `constexpr uint8_t MIP_CMD_SET_VOLUME`
-
-**Summary:** MiP protocol command byte to set the speaker volume level.
-
----
-
-### `MIP_CMD_GET_VOLUME`
-
-**Signature:** `constexpr uint8_t MIP_CMD_GET_VOLUME`
-
-**Summary:** MiP protocol command byte to query the active speaker volume level.
 
 ---
 
