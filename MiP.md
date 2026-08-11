@@ -76,13 +76,13 @@ The robot will need to be physically reset before another begin() call.
 
 ### `isInitialized`
 
-**Signature:** `bool isInitialized()`
+**Signature:** `bool isInitialized() const`
 
 **Summary:** Check whether the MiP library has completed initialization.
 
 **Details:**
 
-Returns true when the internal initialization flag (MRI_FLAG_INITIALIZED) is set, indicating that begin() completed successfully and the MiP instance is ready for use. Returns false if initialization failed or has not yet been performed.
+Returns true when the internal initialization flag (MIP_FLAG_INITIALIZED) is set, indicating that begin() completed successfully and the MiP instance is ready for use. Returns false if initialization failed or has not yet been performed.
 
 This accessor does not modify object state and has no side effects. Consider calling this before invoking API methods that require an active connection to the robot.
 
@@ -92,7 +92,7 @@ This accessor does not modify object state and has no side effects. Consider cal
 
 ### `lastCallResult`
 
-**Signature:** `int8_t lastCallResult()`
+**Signature:** `int8_t lastCallResult() const`
 
 **Summary:** Retrieves the error code from the most recently executed MiP API function.
 
@@ -106,7 +106,7 @@ The library automatically attempts to handle communication errors by retrying re
 
 ### `didLastCallFail`
 
-**Signature:** `bool didLastCallFail()`
+**Signature:** `bool didLastCallFail() const`
 
 **Summary:** Checks if the most recently executed MiP API function encountered a critical error.
 
@@ -118,23 +118,27 @@ A quick convenience method to determine if a command was successful without need
 
 ---
 
-### `dispatchEvent`
-
-**Signature:** `void dispatchEvent(uint8_t command, const uint8_t *payload, size_t length)`
-
-**Summary:** Central dispatcher for all Out-of-Band events from the transport layer.
-
-**Details:**
-
-This method receives raw event data and routes it to the appropriate subsystem component (Clap, Gesture, Status, etc.).
-
----
-
 ### `printLastCallResult`
 
 **Signature:** `void printLastCallResult()`
 
 **Summary:** Prints a human-readable description of the last error to the debug channel (Serial1).
+
+---
+
+### `getBaudRate`
+
+**Signature:** `uint32_t getBaudRate() const`
+
+**Summary:** Returns the UART baud rate currently in use with the MiP.
+
+**Details:**
+
+After a successful begin(), this reports either 115200 or 9600 depending on which rate the library negotiated with the robot. Returns 0 if the connection has not been established (or after end() / a failed begin()).
+
+Useful for diagnostics and for sketches that need to know the link speed of the connected MiP hardware revision.
+
+**Returns:** Baud rate in bits per second (115200, 9600, or 0).
 
 ---
 
