@@ -20,9 +20,9 @@ MiP_Battery provides one function only, to report MiP's cached battery voltage.
 
 Reads the most recent cached value of MiP's battery voltage.
 
-The voltage is read from MiP's periodic status updates and is never more than 30 seconds old.
+Processes any pending Out-Of-Band status events to update internal cached voltage data without transmitting a new request to MiP. The cached value is updated from periodic status updates.
 
-**Returns:** Battery voltage, typically 4.0V (low) to 6.4V (full).
+**Returns:** float Battery voltage in Volts, typically 4.0V (low) to 6.4V (fully charged). Returns 0.0f if MiP is uninitialized.
 
 ---
 
