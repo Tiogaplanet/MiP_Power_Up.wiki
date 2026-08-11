@@ -74,54 +74,6 @@ Decodes incoming hex-ASCII command pairs. If the command byte matches an expecte
 
 ## Public Variables
 
-### `MIP_REQUEST_DELAY`
-
-**Signature:** `constexpr uint8_t MIP_REQUEST_DELAY`
-
-**Summary:** Minimum inter-command delay in milliseconds required between consecutive UART transmissions.
-
----
-
-### `MIP_RESPONSE_TIMEOUT`
-
-**Signature:** `constexpr uint8_t MIP_RESPONSE_TIMEOUT`
-
-**Summary:** Maximum duration in milliseconds to wait for a synchronous command response from MiP.
-
----
-
-### `MIP_EXPECT_NO_RESPONSE`
-
-**Signature:** `constexpr uint8_t MIP_EXPECT_NO_RESPONSE`
-
-**Summary:** Flag passed to transportSendRequest() indicating no response is expected (fire-and-forget).
-
----
-
-### `MIP_EXPECT_RESPONSE`
-
-**Signature:** `constexpr uint8_t MIP_EXPECT_RESPONSE`
-
-**Summary:** Flag passed to transportSendRequest() indicating a synchronous response is expected.
-
----
-
-### `MIP_REQUEST_MAX_LEN`
-
-**Signature:** `constexpr size_t MIP_REQUEST_MAX_LEN`
-
-**Summary:** Maximum buffer size in bytes required to store the longest MiP protocol request.
-
----
-
-### `MIP_RESPONSE_MAX_LEN`
-
-**Signature:** `constexpr size_t MIP_RESPONSE_MAX_LEN`
-
-**Summary:** Maximum buffer size in bytes required to store the longest MiP protocol response.
-
----
-
 ### `MIP_MAX_RETRIES`
 
 **Signature:** `constexpr uint8_t MIP_MAX_RETRIES`
