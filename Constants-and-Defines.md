@@ -22,13 +22,13 @@ Global preprocessor macros and defines:
 | `MPU_D1_MINI_VERSION` | `"2.0.1"` |  |
 | `MPU_D1_MINI_VERSION_MAJOR` | `2` |  |
 | `MPU_D1_MINI_VERSION_MINOR` | `0` |  |
-| `MPU_D1_MINI_VERSION_NUMBER` | `(MPU_D1_MINI_VERSION_MAJOR * 10000 + MPU_D1_MINI_VERSION_MINOR * 100 + \ MPU_D1_MINI_VERSION_PATCH)` |  |
+| `MPU_D1_MINI_VERSION_NUMBER` | `(MPU_D1_MINI_VERSION_MAJOR * 10000 + MPU_D1_MINI_VERSION_MINOR * 100 + MPU_D1_MINI_VERSION_PATCH)` |  |
 | `MPU_D1_MINI_VERSION_PATCH` | `1` |  |
-| `mDebug` | `{ \ if (debug.isActive(debug.ANY)) \ debug.printf(__VA_ARGS__); \ }` |  |
-| `mDebugD` | `{ \ if (debug.isActive(debug.DEBUG)) \ debug.printf(__VA_ARGS__); \ }` |  |
-| `mDebugE` | `{ \ if (debug.isActive(debug.ERROR)) \ debug.printf(__VA_ARGS__); \ }` |  |
-| `mDebugI` | `{ \ if (debug.isActive(debug.INFO)) \ debug.printf(__VA_ARGS__); \ }` |  |
-| `mDebugP` | `{ \ if (debug.isActive(debug.PROFILER)) \ debug.printf(__VA_ARGS__); \ }` |  |
-| `mDebugV` | `{ \ if (debug.isActive(debug.VERBOSE)) \ debug.printf(__VA_ARGS__); \ }` |  |
-| `mDebugW` | `{ \ if (debug.isActive(debug.WARNING)) \ debug.printf(__VA_ARGS__); \ }` |  |
+| `mDebug` | `{ \ if (debug.isActive(debug.ANY)) debug.printf(__VA_ARGS__); \ }` |  |
+| `mDebugD` | `{ \ if (debug.isActive(debug.DEBUG)) debug.printf(__VA_ARGS__); \ }` |  |
+| `mDebugE` | `{ \ if (debug.isActive(debug.ERROR)) debug.printf(__VA_ARGS__); \ }` |  |
+| `mDebugI` | `{ \ if (debug.isActive(debug.INFO)) debug.printf(__VA_ARGS__); \ }` |  |
+| `mDebugP` | `{ \ if (debug.isActive(debug.PROFILER)) debug.printf(__VA_ARGS__); \ }` |  |
+| `mDebugV` | `{ \ if (debug.isActive(debug.VERBOSE)) debug.printf(__VA_ARGS__); \ }` |  |
+| `mDebugW` | `{ \ if (debug.isActive(debug.WARNING)) debug.printf(__VA_ARGS__); \ }` |  |
 

@@ -156,7 +156,9 @@ Useful for diagnostics and for sketches that need to know the link speed of the 
 
 **Signature:** `constexpr uint8_t MIP_ERROR_TIMEOUT`
 
-**Summary:** Timed out waiting for response from MiP.
+**Details:**
+
+Timed out waiting for response from MiP.
 
 ---
 
@@ -164,7 +166,9 @@ Useful for diagnostics and for sketches that need to know the link speed of the 
 
 **Signature:** `constexpr uint8_t MIP_ERROR_NO_EVENT`
 
-**Summary:** No event has arrived from MiP yet.
+**Details:**
+
+No event has arrived from MiP yet.
 
 ---
 
@@ -172,7 +176,9 @@ Useful for diagnostics and for sketches that need to know the link speed of the 
 
 **Signature:** `constexpr uint8_t MIP_ERROR_BAD_RESPONSE`
 
-**Summary:** Unexpected response received from MiP.
+**Details:**
+
+Unexpected response received from MiP.
 
 ---
 
@@ -180,7 +186,9 @@ Useful for diagnostics and for sketches that need to know the link speed of the 
 
 **Signature:** `constexpr uint8_t MIP_ERROR_MAX_RETRIES`
 
-**Summary:** Exceeded maximum retries communicating with MiP.
+**Details:**
+
+Exceeded maximum retries communicating with MiP.
 
 ---
 
@@ -188,7 +196,9 @@ Useful for diagnostics and for sketches that need to know the link speed of the 
 
 **Signature:** `MiP_Battery battery`
 
-**Summary:** Interface for battery voltage queries (see MPU_Battery.h).
+**Details:**
+
+Interface for battery voltage queries (see MPU_Battery.h).
 
 ---
 
@@ -256,7 +266,9 @@ Interface for IR remote control and MiP detection (see MPU_Infrared.h).
 
 **Signature:** `MiP_Mode mode`
 
-**Summary:** Interface for game and app mode selection (see MPU_Mode.h).
+**Details:**
+
+Interface for game and app mode selection (see MPU_Mode.h).
 
 ---
 
@@ -294,7 +306,9 @@ Interface for position and orientation state checks (see MPU_Position.h).
 
 **Signature:** `MiP_Radar radar`
 
-**Summary:** Interface for IR radar proximity tracking (see MPU_Radar.h).
+**Details:**
+
+Interface for IR radar proximity tracking (see MPU_Radar.h).
 
 ---
 

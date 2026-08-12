@@ -259,7 +259,9 @@ Telnet and Serial debug server for real-time remote diagnostics.
 
 **Signature:** `constexpr uint8_t PROFILER`
 
-**Summary:** Execution timing section profiling.
+**Details:**
+
+Execution timing section profiling.
 
 ---
 
@@ -315,7 +317,9 @@ Telnet and Serial debug server for real-time remote diagnostics.
 
 **Signature:** `constexpr uint16_t TELNET_PORT`
 
-**Summary:** Default TCP telnet port (23).
+**Details:**
+
+Default TCP telnet port (23).
 
 ---
 

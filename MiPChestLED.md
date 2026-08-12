@@ -76,7 +76,9 @@ Automatically calls clear() to set all color intensity values and flash timing d
 
 **Signature:** `uint8_t blue`
 
-**Summary:** Blue channel intensity (0-255; hardware truncates lower 2 bits).
+**Details:**
+
+Blue channel intensity (0-255; hardware truncates lower 2 bits).
 
 ---
 
