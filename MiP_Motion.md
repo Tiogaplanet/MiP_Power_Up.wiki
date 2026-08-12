@@ -1,10 +1,28 @@
 # Class `MiP_Motion`
 
-Manages MiP's drive, turn, posture, and balance systems.
+Manages MiP's drive system.
 
 ## Table of Contents
 
+- [Constructors & Destructors](#constructors--destructors)
 - [Public Functions](#public-functions)
+- [Public Variables & Constants](#public-variables)
+
+---
+
+## Constructors & Destructors
+
+### `MiP_Motion`
+
+**Signature:** `MiP_Motion(MiP &mip)`
+
+**Summary:** Constructs the drive system manager.
+
+**Parameters:**
+
+| Parameter | Description |
+|:---|:---|
+| `mip` | A reference to the main MiP object to access core services. |
 
 ---
 
@@ -18,14 +36,14 @@ Manages MiP's drive, turn, posture, and balance systems.
 
 **Details:**
 
-Rate-limited internally to avoid overwhelming MiP's UART interface (~20 Hz max). Fire-and-forget command (no read-back verification possible).
+Rate-limited internally to avoid overwhelming the MiP (~20 Hz max). Fire-and-forget (no verification possible).
 
 **Parameters:**
 
 | Parameter | Description |
 |:---|:---|
-| `velocity` | Speed/direction (-32 to +32; negative = backward, positive = forward). |
-| `turnRate` | Turn rate/direction (-32 to +32; negative = left, positive = right). |
+| `velocity` | -32 to +32 (negative = backward). |
+| `turnRate` | -32 to +32 (negative = left). |
 
 ---
 
@@ -43,10 +61,10 @@ Fire-and-forget command.
 
 | Parameter | Description |
 |:---|:---|
-| `driveDirection` | Direction to drive (MIP_DRIVE_FORWARD or MIP_DRIVE_BACKWARD). |
-| `cm` | Distance to travel in centimeters (0-255 cm). |
-| `turnDirection` | Turn direction after driving (MIP_TURN_LEFT or MIP_TURN_RIGHT). |
-| `degrees` | Turn angle in degrees (0-360 degrees). |
+| `driveDirection` | Forward or backward. |
+| `cm` | Distance in centimeters. |
+| `turnDirection` | Turn direction after driving. |
+| `degrees` | Turn angle in degrees (0-360). |
 
 ---
 
@@ -58,14 +76,14 @@ Fire-and-forget command.
 
 **Details:**
 
-Fire-and-forget command. Duration parameter is internally converted to 7ms hardware ticks (max duration ~1.78 seconds / 1785 ms).
+Fire-and-forget. Time is internally converted to 7ms units.
 
 **Parameters:**
 
 | Parameter | Description |
 |:---|:---|
 | `speed` | Drive speed (0-30). |
-| `time` | Duration in milliseconds (max 1785 ms). |
+| `time` | Duration in milliseconds (max ~1.78 seconds). |
 
 ---
 
@@ -77,14 +95,14 @@ Fire-and-forget command. Duration parameter is internally converted to 7ms hardw
 
 **Details:**
 
-Fire-and-forget command. Duration parameter is internally converted to 7ms hardware ticks (max duration ~1.78 seconds / 1785 ms).
+Fire-and-forget. Time is internally converted to 7ms units.
 
 **Parameters:**
 
 | Parameter | Description |
 |:---|:---|
 | `speed` | Drive speed (0-30). |
-| `time` | Duration in milliseconds (max 1785 ms). |
+| `time` | Duration in milliseconds (max ~1.78 seconds). |
 
 ---
 
@@ -96,13 +114,13 @@ Fire-and-forget command. Duration parameter is internally converted to 7ms hardw
 
 **Details:**
 
-Fire-and-forget command. Angle parameter is internally converted to 5° hardware units (max angle 1275°).
+Fire-and-forget. Angle is internally converted to 5° units.
 
 **Parameters:**
 
 | Parameter | Description |
 |:---|:---|
-| `degrees` | Turn angle in degrees (max 1275°). |
+| `degrees` | Turn angle (max 1275°). |
 | `speed` | Turn speed (0-24). |
 
 ---
@@ -115,13 +133,13 @@ Fire-and-forget command. Angle parameter is internally converted to 5° hardware
 
 **Details:**
 
-Fire-and-forget command. Angle parameter is internally converted to 5° hardware units (max angle 1275°).
+Fire-and-forget. Angle is internally converted to 5° units.
 
 **Parameters:**
 
 | Parameter | Description |
 |:---|:---|
-| `degrees` | Turn angle in degrees (max 1275°). |
+| `degrees` | Turn angle (max 1275°). |
 | `speed` | Turn speed (0-24). |
 
 ---
@@ -130,11 +148,11 @@ Fire-and-forget command. Angle parameter is internally converted to 5° hardware
 
 **Signature:** `void stop()`
 
-**Summary:** Stops all motor motion immediately.
+**Summary:** Stops all motion.
 
 **Details:**
 
-Fire-and-forget command.
+Fire-and-forget.
 
 ---
 
@@ -142,7 +160,7 @@ Fire-and-forget command.
 
 **Signature:** `void fallForward()`
 
-**Summary:** Commands MiP to fall forward onto face position.
+**Summary:** Commands MiP to fall forward (face down).
 
 ---
 
@@ -150,7 +168,7 @@ Fire-and-forget command.
 
 **Signature:** `void fallBackward()`
 
-**Summary:** Commands MiP to fall backward onto back position.
+**Summary:** Commands MiP to fall backward (on its back).
 
 ---
 
@@ -158,13 +176,81 @@ Fire-and-forget command.
 
 **Signature:** `void getUp(MiPGetUp getup=MIP_GETUP_FROM_EITHER)`
 
-**Summary:** Commands MiP to stand up from a fallen position.
+**Summary:** Commands MiP to get up from a fallen position.
 
 **Parameters:**
 
 | Parameter | Description |
 |:---|:---|
-| `getup` | Which direction/side to attempt getting up from (default = MIP_GETUP_FROM_EITHER). |
+| `getup` | Which way to attempt getting up (default = either side). |
+
+---
+
+## Public Variables
+
+### `MIP_CMD_CONTINUOUS_DRIVE`
+
+**Signature:** `constexpr uint8_t MIP_CMD_CONTINUOUS_DRIVE`
+
+**Summary:** MiP protocol command bytes used by the motion subsystem.
+
+**Details:**
+
+These values are placed in the first byte of requests sent to the MiP (and appear in the corresponding responses). See the official MiP BLE Protocol for the complete list.
+
+---
+
+### `MIP_CMD_DISTANCE_DRIVE`
+
+**Signature:** `constexpr uint8_t MIP_CMD_DISTANCE_DRIVE`
+
+---
+
+### `MIP_CMD_TURN_LEFT`
+
+**Signature:** `constexpr uint8_t MIP_CMD_TURN_LEFT`
+
+---
+
+### `MIP_CMD_TURN_RIGHT`
+
+**Signature:** `constexpr uint8_t MIP_CMD_TURN_RIGHT`
+
+---
+
+### `MIP_CMD_DRIVE_FORWARD`
+
+**Signature:** `constexpr uint8_t MIP_CMD_DRIVE_FORWARD`
+
+---
+
+### `MIP_CMD_DRIVE_BACKWARD`
+
+**Signature:** `constexpr uint8_t MIP_CMD_DRIVE_BACKWARD`
+
+---
+
+### `MIP_CMD_STOP`
+
+**Signature:** `constexpr uint8_t MIP_CMD_STOP`
+
+---
+
+### `MIP_CMD_SET_POSITION`
+
+**Signature:** `constexpr uint8_t MIP_CMD_SET_POSITION`
+
+---
+
+### `MIP_CMD_GET_UP`
+
+**Signature:** `constexpr uint8_t MIP_CMD_GET_UP`
+
+---
+
+### `MIP_CONTINUOUS_DRIVE_DELAY`
+
+**Signature:** `constexpr uint8_t MIP_CONTINUOUS_DRIVE_DELAY`
 
 ---
 

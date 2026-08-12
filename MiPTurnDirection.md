@@ -6,6 +6,6 @@ Turn direction for distanceDrive().
 
 | Enumerator | Value | Description |
 |:---|:---|:---|
-| `MIP_TURN_LEFT` | `= 0x00` | Turn toward the left. |
-| `MIP_TURN_RIGHT` | `= 0x01` | Turn toward the right. |
+| `MIP_TURN_LEFT` | `= 0x00` |  |
+| `MIP_TURN_RIGHT` | `= 0x01` |  |
 

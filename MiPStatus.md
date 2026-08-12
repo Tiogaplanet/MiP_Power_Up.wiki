@@ -1,6 +1,6 @@
 # Class `MiPStatus`
 
-MiP's current stance position and battery voltage.
+MiP's current position and battery voltage.
 
 ## Table of Contents
 
@@ -16,8 +16,6 @@ MiP's current stance position and battery voltage.
 
 **Signature:** `MiPStatus()`
 
-**Summary:** Constructs a new MiPStatus object and resets values to default.
-
 ---
 
 ## Public Functions
@@ -25,8 +23,6 @@ MiP's current stance position and battery voltage.
 ### `clear`
 
 **Signature:** `void clear()`
-
-**Summary:** Resets battery voltage to 0.0V and position to default stance.
 
 ---
 
@@ -36,15 +32,11 @@ MiP's current stance position and battery voltage.
 
 **Signature:** `float battery`
 
-**Summary:** Cached battery voltage in Volts (4.0V - 6.4V).
-
 ---
 
 ### `position`
 
 **Signature:** `MiPPosition position`
-
-**Summary:** Cached physical orientation stance.
 
 ---
 

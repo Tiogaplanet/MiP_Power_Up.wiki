@@ -1,10 +1,6 @@
 # Class `MiPHardwareInfo`
 
-Stores MiP's hardware revision and voice chip hardware numbers.
-
-## Detailed Description
-
-Encapsulates the voice sound chip revision and robot body hardware revision numbers returned by MiP's hardware info query.
+Stores the MiP's hardware and voice chip revision numbers.
 
 ## Table of Contents
 
@@ -20,12 +16,6 @@ Encapsulates the voice sound chip revision and robot body hardware revision numb
 
 **Signature:** `MiPHardwareInfo()`
 
-**Summary:** Constructs a new MiPHardwareInfo instance.
-
-**Details:**
-
-Automatically calls clear() to set all revision fields to zero.
-
 ---
 
 ## Public Functions
@@ -33,8 +23,6 @@ Automatically calls clear() to set all revision fields to zero.
 ### `clear`
 
 **Signature:** `void clear()`
-
-**Summary:** Resets hardware revision fields to zero.
 
 ---
 
@@ -44,15 +32,11 @@ Automatically calls clear() to set all revision fields to zero.
 
 **Signature:** `uint8_t voiceChip`
 
-**Summary:** Voice chip hardware revision number.
-
 ---
 
 ### `hardware`
 
 **Signature:** `uint8_t hardware`
-
-**Summary:** Main body hardware revision number.
 
 ---
 

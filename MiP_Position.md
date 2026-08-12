@@ -1,10 +1,27 @@
 # Class `MiP_Position`
 
-Manages reporting of MiP's physical orientation and stance position.
+Manages reporitng of MiP's position.
 
 ## Table of Contents
 
+- [Constructors & Destructors](#constructors--destructors)
 - [Public Functions](#public-functions)
+
+---
+
+## Constructors & Destructors
+
+### `MiP_Position`
+
+**Signature:** `MiP_Position(MiP &mip)`
+
+**Summary:** Constructs the position manager.
+
+**Parameters:**
+
+| Parameter | Description |
+|:---|:---|
+| `mip` | A reference to the main MiP object to access core services. |
 
 ---
 
@@ -14,13 +31,13 @@ Manages reporting of MiP's physical orientation and stance position.
 
 **Signature:** `MiPPosition read()`
 
-**Summary:** Reads MiP's current physical position or orientation.
+**Summary:** Reads the current physical position or orientation of the MiP.
 
 **Details:**
 
-Uses cached status data (updated automatically from Out-Of-Band status events). No new serial request is sent to the robot hardware.
+Uses cached status data (updated automatically from OOB events). No new serial request is sent to the robot.
 
-**Returns:** MiPPosition Current physical position as a MiPPosition enum value. Returns MIP_POSITION_ON_BACK_WITH_KICKSTAND if uninitialized.
+**Returns:** Current position as a MiPPosition enum value.
 
 ---
 
@@ -28,9 +45,9 @@ Uses cached status data (updated automatically from Out-Of-Band status events). 
 
 **Signature:** `bool isOnBack()`
 
-**Summary:** Checks if MiP is lying on back position.
+**Summary:** Checks if the MiP is lying on its back.
 
-**Returns:** true if MiP is lying on back, false otherwise.
+**Returns:** true if on its back.
 
 ---
 
@@ -38,9 +55,9 @@ Uses cached status data (updated automatically from Out-Of-Band status events). 
 
 **Signature:** `bool isFaceDown()`
 
-**Summary:** Checks if MiP is face down.
+**Summary:** Checks if the MiP is face down.
 
-**Returns:** true if MiP is lying face down, false otherwise.
+**Returns:** true if face down.
 
 ---
 
@@ -48,9 +65,9 @@ Uses cached status data (updated automatically from Out-Of-Band status events). 
 
 **Signature:** `bool isUpright()`
 
-**Summary:** Checks if MiP is upright.
+**Summary:** Checks if the MiP is upright.
 
-**Returns:** true if MiP is standing upright, false otherwise.
+**Returns:** true if upright.
 
 ---
 
@@ -58,9 +75,9 @@ Uses cached status data (updated automatically from Out-Of-Band status events). 
 
 **Signature:** `bool isPickedUp()`
 
-**Summary:** Checks if MiP has been picked up.
+**Summary:** Checks if the MiP has been picked up.
 
-**Returns:** true if MiP is currently picked up off the surface, false otherwise.
+**Returns:** true if picked up.
 
 ---
 
@@ -68,9 +85,9 @@ Uses cached status data (updated automatically from Out-Of-Band status events). 
 
 **Signature:** `bool isHandStanding()`
 
-**Summary:** Checks if MiP is in a hand-standing position.
+**Summary:** Checks if the MiP is in a hand-standing position.
 
-**Returns:** true if MiP is in a hand-stand position, false otherwise.
+**Returns:** true if hand-standing.
 
 ---
 
@@ -78,9 +95,9 @@ Uses cached status data (updated automatically from Out-Of-Band status events). 
 
 **Signature:** `bool isFaceDownOnTray()`
 
-**Summary:** Checks if MiP is face down on tray position.
+**Summary:** Checks if the MiP is face down on its tray.
 
-**Returns:** true if MiP is face down on tray, false otherwise.
+**Returns:** true if face down on tray.
 
 ---
 
@@ -88,9 +105,9 @@ Uses cached status data (updated automatically from Out-Of-Band status events). 
 
 **Signature:** `bool isOnBackWithKickstand()`
 
-**Summary:** Checks if MiP is on back with the kickstand deployed.
+**Summary:** Checks if the MiP is on its back with the kickstand deployed.
 
-**Returns:** true if MiP is on back with kickstand deployed, false otherwise.
+**Returns:** true if on back with kickstand.
 
 ---
 
