@@ -1,28 +1,15 @@
 # Class `MiP_Serial`
 
-Manages low-level UART transport and OOB event demux.
+Manages low-level UART transport and Out-Of-Band (OOB) event demultiplexing.
+
+## Detailed Description
+
+Handles serial transmission delays, command-response pairing, hex-ASCII parsing, and dispatching asynchronous event notifications received from MiP.
 
 ## Table of Contents
 
-- [Constructors & Destructors](#constructors--destructors)
 - [Public Functions](#public-functions)
 - [Public Variables & Constants](#public-variables)
-
----
-
-## Constructors & Destructors
-
-### `MiP_Serial`
-
-**Signature:** `MiP_Serial(MiP &mip)`
-
-**Summary:** Constructs the serial port manager.
-
-**Parameters:**
-
-| Parameter | Description |
-|:---|:---|
-| `mip` | A reference to the main MiP object to access core services. |
 
 ---
 
@@ -32,11 +19,18 @@ Manages low-level UART transport and OOB event demux.
 
 **Signature:** `void rawSend(const uint8_t request[], size_t requestLength)`
 
-**Summary:** Sends a raw command to the MiP (fire-and-forget).
+**Summary:** Sends a raw command buffer to MiP without waiting for a response (fire-and-forget).
 
 **Details:**
 
-Used internally by higher-level verified methods.
+Used internally by non-verified commands and higher-level driver methods. Enforces the minimum MIP_REQUEST_DELAY before writing data to the hardware serial port.
+
+**Parameters:**
+
+| Parameter | Description |
+|:---|:---|
+| `request` | Pointer to the array of command bytes to transmit. |
+| `requestLength` | Number of bytes in the request array. |
 
 ---
 
@@ -44,19 +38,23 @@ Used internally by higher-level verified methods.
 
 **Signature:** `uint8_t rawReceive(const uint8_t request[], size_t requestLength, uint8_t responseBuffer[], size_t responseBufferSize, size_t &responseLength)`
 
-**Summary:** Sends a raw command and waits for the expected response.
+**Summary:** Sends a raw command and blocks until the expected response is received or times out.
+
+**Details:**
+
+Transmits the request buffer over UART, waits for the corresponding command response byte, converts incoming hex-ASCII payload characters to binary, and populates the response buffer.
 
 **Parameters:**
 
 | Parameter | Description |
 |:---|:---|
-| `request` | Command buffer to send. |
-| `requestLength` | Length of the command. |
-| `responseBuffer` | Buffer to store the response. |
-| `responseBufferSize` | Size of the response buffer. |
-| `responseLength` | Receives the actual number of bytes read. |
+| `request` | Pointer to the array of command bytes to transmit. |
+| `requestLength` | Number of bytes in the request array. |
+| `responseBuffer` | Pointer to the buffer where the received response will be stored. |
+| `responseBufferSize` | Maximum capacity of the response buffer in bytes. |
+| `responseLength` | Receives the actual number of bytes written into responseBuffer. |
 
-**Returns:** MIP_ERROR_NONE on success, or an error code.
+**Returns:** uint8_t MIP_ERROR_NONE on success, or MIP_ERROR_TIMEOUT on response timeout.
 
 ---
 
@@ -64,55 +62,31 @@ Used internally by higher-level verified methods.
 
 **Signature:** `bool processAllResponseData()`
 
+**Summary:** Reads and processes all incoming data available in the hardware serial receive buffer.
+
+**Details:**
+
+Decodes incoming hex-ASCII command pairs. If the command byte matches an expected synchronous response, it populates the response buffer. Otherwise, it treats the data as an Out-Of-Band (OOB) notification and dispatches it to MiP::dispatchEvent().
+
+**Returns:** true if the expected synchronous response was found during buffer processing, false otherwise.
+
 ---
 
 ## Public Variables
 
-### `MIP_REQUEST_DELAY`
-
-**Signature:** `constexpr uint8_t MIP_REQUEST_DELAY`
-
----
-
-### `MIP_RESPONSE_TIMEOUT`
-
-**Signature:** `constexpr uint8_t MIP_RESPONSE_TIMEOUT`
-
----
-
-### `MIP_EXPECT_NO_RESPONSE`
-
-**Signature:** `constexpr uint8_t MIP_EXPECT_NO_RESPONSE`
-
----
-
-### `MIP_EXPECT_RESPONSE`
-
-**Signature:** `constexpr uint8_t MIP_EXPECT_RESPONSE`
-
----
-
-### `MIP_REQUEST_MAX_LEN`
-
-**Signature:** `constexpr size_t MIP_REQUEST_MAX_LEN`
-
----
-
-### `MIP_RESPONSE_MAX_LEN`
-
-**Signature:** `constexpr size_t MIP_RESPONSE_MAX_LEN`
-
----
-
 ### `MIP_MAX_RETRIES`
 
 **Signature:** `constexpr uint8_t MIP_MAX_RETRIES`
+
+**Summary:** Maximum number of retry attempts for verified read and write operations.
 
 ---
 
 ### `MIP_RETRY_WAIT`
 
 **Signature:** `constexpr uint16_t MIP_RETRY_WAIT`
+
+**Summary:** Duration in milliseconds to wait between retry attempts.
 
 ---
 

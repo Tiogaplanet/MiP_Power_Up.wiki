@@ -5,7 +5,6 @@
 
 #### Classes
 
-- [CircularQueue](CircularQueue)
 - [MiP](MiP)
 - [MiPChestLED](MiPChestLED)
 - [MiPClapSettings](MiPClapSettings)
@@ -32,7 +31,7 @@
 - [MiP_Sound](MiP_Sound)
 - [MiP_Version](MiP_Version)
 - [MiP_Weight](MiP_Weight)
-- [MiP_Wifi](MiP_Wifi)
+- [MiP_WiFi](MiP_WiFi)
 
 #### Enumerations
 

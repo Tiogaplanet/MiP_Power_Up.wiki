@@ -1,28 +1,10 @@
 # Class `MiP_ChestLED`
 
-Manages MiP's chest LED.
+Manages MiP's three-color chest LED.
 
 ## Table of Contents
 
-- [Constructors & Destructors](#constructors--destructors)
 - [Public Functions](#public-functions)
-- [Public Variables & Constants](#public-variables)
-
----
-
-## Constructors & Destructors
-
-### `MiP_ChestLED`
-
-**Signature:** `MiP_ChestLED(MiP &mip)`
-
-**Summary:** Constructs the chest LED manager.
-
-**Parameters:**
-
-| Parameter | Description |
-|:---|:---|
-| `mip` | A reference to the main MiP object to access core services. |
 
 ---
 
@@ -32,20 +14,13 @@ Manages MiP's chest LED.
 
 **Signature:** `void read(MiPChestLED &chestLED)`
 
-**Summary:** Reads the current RGB state and flash timings of the chest LED.
-
-**Details:**
-
-chestLED
-
-
-A reference to a MiPChestLED object where the retrieved data will be stored.
+**Summary:** Reads the current RGB state and flash timings of MiP's chest LED.
 
 **Parameters:**
 
 | Parameter | Description |
 |:---|:---|
-| `chestLED` | A reference to a MiPChestLED object where the retrieved data will be stored. |
+| `chestLED` | Reference to a MiPChestLED object where retrieved data will be stored. |
 
 ---
 
@@ -53,41 +28,19 @@ A reference to a MiPChestLED object where the retrieved data will be stored.
 
 **Signature:** `void write(uint8_t red, uint8_t green, uint8_t blue)`
 
-**Summary:** Sets the chest LED to a solid RGB color and verifies the change.
+**Summary:** Sets MiP's chest LED to a solid RGB color and verifies the change.
 
 **Details:**
 
-Sends the set command and immediately reads the state back from the MiP to ensure the color was successfully updated. Retries upon failure.
-
-
-red
-
-
-Intensity for the red channel (0-255). 
-
-
-
-
-green
-
-
-Intensity for the green channel (0-255). 
-
-
-
-
-blue
-
-
-Intensity for the blue channel (0-255). Note: MiP truncates the lower 2 bits.
+Sends the set command and reads back the state from MiP to confirm the color was updated.
 
 **Parameters:**
 
 | Parameter | Description |
 |:---|:---|
-| `red` | Intensity for the red channel (0-255). |
-| `green` | Intensity for the green channel (0-255). |
-| `blue` | Intensity for the blue channel (0-255). Note: MiP truncates the lower 2 bits. |
+| `red` | Red channel intensity (0-255). |
+| `green` | Green channel intensity (0-255). |
+| `blue` | Blue channel intensity (0-255; lower 2 bits truncated by MiP). |
 
 ---
 
@@ -95,56 +48,17 @@ Intensity for the blue channel (0-255). Note: MiP truncates the lower 2 bits.
 
 **Signature:** `void write(uint8_t red, uint8_t green, uint8_t blue, uint16_t onTime, uint16_t offTime)`
 
-**Summary:** Sets the chest LED to flash an RGB color at a specific interval and verifies the change.
-
-**Details:**
-
-red
-
-
-Intensity for the red channel (0-255). 
-
-
-
-
-green
-
-
-Intensity for the green channel (0-255). 
-
-
-
-
-blue
-
-
-Intensity for the blue channel (0-255). 
-
-
-
-
-onTime
-
-
-Time in milliseconds the LED stays on. (Converted internally to 20ms ticks). 
-
-
-
-
-offTime
-
-
-Time in milliseconds the LED stays off. (Converted internally to 20ms ticks).
+**Summary:** Sets MiP's chest LED to flash an RGB color at a specific interval and verifies the change.
 
 **Parameters:**
 
 | Parameter | Description |
 |:---|:---|
-| `red` | Intensity for the red channel (0-255). |
-| `green` | Intensity for the green channel (0-255). |
-| `blue` | Intensity for the blue channel (0-255). |
-| `onTime` | Time in milliseconds the LED stays on. (Converted internally to 20ms ticks). |
-| `offTime` | Time in milliseconds the LED stays off. (Converted internally to 20ms ticks). |
+| `red` | Red channel intensity (0-255). |
+| `green` | Green channel intensity (0-255). |
+| `blue` | Blue channel intensity (0-255). |
+| `onTime` | Duration in milliseconds the LED stays on (converted to 20ms ticks). |
+| `offTime` | Duration in milliseconds the LED stays off (converted to 20ms ticks). |
 
 ---
 
@@ -152,20 +66,13 @@ Time in milliseconds the LED stays off. (Converted internally to 20ms ticks).
 
 **Signature:** `void write(const MiPChestLED &chestLED)`
 
-**Summary:** Sets the chest LED to flash an RGB color at a specific interval and verifies the change.
-
-**Details:**
-
-chestLED
-
-
-A MiPChestLED instance.
+**Summary:** Sets MiP's chest LED using a MiPChestLED object and verifies the change.
 
 **Parameters:**
 
 | Parameter | Description |
 |:---|:---|
-| `chestLED` | A MiPChestLED instance. |
+| `chestLED` | Reference to a MiPChestLED configuration object. |
 
 ---
 
@@ -173,41 +80,15 @@ A MiPChestLED instance.
 
 **Signature:** `void unverifiedWrite(uint8_t red, uint8_t green, uint8_t blue)`
 
-**Summary:** Sets the chest LED to a solid RGB color without verifying the change.
-
-**Details:**
-
-This is a "fire-and-forget" method. It sends the command but does not read back the state to check for success, making it faster but less reliable than writeChestLED().
-
-
-red
-
-
-Intensity for the red channel (0-255). 
-
-
-
-
-green
-
-
-Intensity for the green channel (0-255). 
-
-
-
-
-blue
-
-
-Intensity for the blue channel (0-255).
+**Summary:** Sets MiP's chest LED to a solid RGB color without verification (fire-and-forget).
 
 **Parameters:**
 
 | Parameter | Description |
 |:---|:---|
-| `red` | Intensity for the red channel (0-255). |
-| `green` | Intensity for the green channel (0-255). |
-| `blue` | Intensity for the blue channel (0-255). |
+| `red` | Red channel intensity (0-255). |
+| `green` | Green channel intensity (0-255). |
+| `blue` | Blue channel intensity (0-255). |
 
 ---
 
@@ -215,59 +96,17 @@ Intensity for the blue channel (0-255).
 
 **Signature:** `void unverifiedWrite(uint8_t red, uint8_t green, uint8_t blue, uint16_t onTime, uint16_t offTime)`
 
-**Summary:** Sets the chest LED to a solid RGB color without verifying the change.
-
-**Details:**
-
-This is a "fire-and-forget" method. It sends the command but does not read back the state to check for success, making it faster but less reliable than writeChestLED().
-
-
-red
-
-
-Intensity for the red channel (0-255). 
-
-
-
-
-green
-
-
-Intensity for the green channel (0-255). 
-
-
-
-
-blue
-
-
-Intensity for the blue channel (0-255). 
-
-
-
-
-onTime
-
-
-Time in milliseconds the LED stays on. (Converted internally to 20ms ticks). 
-
-
-
-
-offTime
-
-
-Time in milliseconds the LED stays off. (Converted internally to 20ms ticks).
+**Summary:** Sets MiP's chest LED to flash an RGB color without verification (fire-and-forget).
 
 **Parameters:**
 
 | Parameter | Description |
 |:---|:---|
-| `red` | Intensity for the red channel (0-255). |
-| `green` | Intensity for the green channel (0-255). |
-| `blue` | Intensity for the blue channel (0-255). |
-| `onTime` | Time in milliseconds the LED stays on. (Converted internally to 20ms ticks). |
-| `offTime` | Time in milliseconds the LED stays off. (Converted internally to 20ms ticks). |
+| `red` | Red channel intensity (0-255). |
+| `green` | Green channel intensity (0-255). |
+| `blue` | Blue channel intensity (0-255). |
+| `onTime` | Duration in milliseconds the LED stays on. |
+| `offTime` | Duration in milliseconds the LED stays off. |
 
 ---
 
@@ -275,49 +114,13 @@ Time in milliseconds the LED stays off. (Converted internally to 20ms ticks).
 
 **Signature:** `void unverifiedWrite(const MiPChestLED &chestLED)`
 
-**Summary:** Sets the chest LED to a solid RGB color without verifying the change.
-
-**Details:**
-
-This is a "fire-and-forget" method. It sends the command but does not read back the state to check for success, making it faster but less reliable than writeChestLED().
-
-
-chestLED
-
-
-An instance of MiPChestLED.
+**Summary:** Sets MiP's chest LED using a MiPChestLED object without verification (fire-and-forget).
 
 **Parameters:**
 
 | Parameter | Description |
 |:---|:---|
-| `chestLED` | An instance of MiPChestLED. |
-
----
-
-## Public Variables
-
-### `MIP_CMD_GET_CHEST_LED`
-
-**Signature:** `constexpr uint8_t MIP_CMD_GET_CHEST_LED`
-
-**Summary:** MiP protocol command bytes used by the chest LED subsystem.
-
-**Details:**
-
-These values are placed in the first byte of requests sent to the MiP (and appear in the corresponding responses). See the official MiP BLE Protocol for the complete list.
-
----
-
-### `MIP_CMD_SET_CHEST_LED`
-
-**Signature:** `constexpr uint8_t MIP_CMD_SET_CHEST_LED`
-
----
-
-### `MIP_CMD_FLASH_CHEST_LED`
-
-**Signature:** `constexpr uint8_t MIP_CMD_FLASH_CHEST_LED`
+| `chestLED` | Reference to a MiPChestLED configuration object. |
 
 ---
 

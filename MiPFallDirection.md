@@ -6,6 +6,6 @@ Fall direction for internal fall commands.
 
 | Enumerator | Value | Description |
 |:---|:---|:---|
-| `MIP_FALL_ON_BACK` | `= 0x00` |  |
-| `MIP_FALL_FACE_DOWN` | `= 0x01` |  |
+| `MIP_FALL_ON_BACK` | `= 0x00` | Command MiP to fall onto back position. |
+| `MIP_FALL_FACE_DOWN` | `= 0x01` | Command MiP to fall face down. |
 
