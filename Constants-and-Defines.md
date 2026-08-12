@@ -6,18 +6,18 @@ Global preprocessor macros and defines:
 |:---|:---|:---|
 | `MIP_ASSERT` | `mipAssert((EXPRESSION), __LINE__, __FILE__)` |  |
 | `MIP_DEBUG_ERROR` | `1` |  |
+| `MIP_DEBUG_ERROR_PREFIX` |  |  |
 | `MIP_DEBUG_ERROR_PRINT` |  |  |
-| `MIP_DEBUG_ERROR_PRINTF` |  |  |
 | `MIP_DEBUG_ERROR_PRINTLN` |  |  |
 | `MIP_DEBUG_INFO` | `3` |  |
+| `MIP_DEBUG_INFO_PREFIX` |  |  |
 | `MIP_DEBUG_INFO_PRINT` |  |  |
-| `MIP_DEBUG_INFO_PRINTF` |  |  |
 | `MIP_DEBUG_INFO_PRINTLN` |  |  |
 | `MIP_DEBUG_LEVEL` | `MIP_DEBUG_NONE` |  |
 | `MIP_DEBUG_NONE` | `0` |  |
 | `MIP_DEBUG_WARN` | `2` |  |
+| `MIP_DEBUG_WARN_PREFIX` |  |  |
 | `MIP_DEBUG_WARN_PRINT` |  |  |
-| `MIP_DEBUG_WARN_PRINTF` |  |  |
 | `MIP_DEBUG_WARN_PRINTLN` |  |  |
 | `MPU_D1_MINI_VERSION` | `"2.0.1"` |  |
 | `MPU_D1_MINI_VERSION_MAJOR` | `2` |  |
