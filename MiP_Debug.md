@@ -17,6 +17,7 @@ Dual Output Mode: Can route log output simultaneously over WiFi Telnet and Hardw
 
 
 Typical Usage Example:
+```
 #include<MiP_Power_Up_-_D1_mini.h>
 #include<MPU_Debug.h>
 
@@ -36,7 +37,7 @@ voidloop(){
 debug.handle();//Mustbecalledfrequentlyinloop()toprocessTelnetconnections
 mDebugD("Loopexecutionactive...\n");
 delay(1000);
-}
+}```
 
 ## Table of Contents
 
