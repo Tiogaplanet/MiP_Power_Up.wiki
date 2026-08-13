@@ -32,7 +32,7 @@ Queries MiP's wheel encoder ticks and converts the result to centimeters (at 48.
 
 **Details:**
 
-Sends the reset command to MiP to zero out internal wheel tick registers.
+Sends the reset command, then reads the odometer back and verifies that the reported distance is essentially zero. Retries on failure.
 
 ---
 
