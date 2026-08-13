@@ -13,32 +13,6 @@ Interactive Terminal Commands: Allows changing logging levels, viewing free heap
 Performance Profiling: Tracks execution time delta (in milliseconds) between log messages to identify slow code blocks or blocking loops.
 Dual Output Mode: Can route log output simultaneously over WiFi Telnet and Hardware Serial (Serial1).
 
-
-
-
-Typical Usage Example:
-```
-#include<MiP_Power_Up_-_D1_mini.h>
-#include<MPU_Debug.h>
-
-MiP_Debugdebug;
-
-voidsetup(){
-//ConnecttoWiFifirst,thenstartdebugserver
-WiFi.begin("SSID","PASSWORD");
-while(WiFi.status()!=WL_CONNECTED){delay(500);}
-
-debug.begin("MiP-DebugTerminal",MiP_Debug::INFO);
-debug.setResetCmdEnabled(true);
-mDebugI("SystemstartedsuccessfullyonIP:%s\n",WiFi.localIP().toString().c_str());
-}
-
-voidloop(){
-debug.handle();//Mustbecalledfrequentlyinloop()toprocessTelnetconnections
-mDebugD("Loopexecutionactive...\n");
-delay(1000);
-}```
-
 ## Table of Contents
 
 - [Public Functions](#public-functions)
