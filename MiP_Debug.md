@@ -1,4 +1,4 @@
-# Class `MiPDebug`
+# Class `MiP_Debug`
 
 Telnet and Serial debug server for real-time remote diagnostics.
 
