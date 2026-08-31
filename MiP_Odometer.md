@@ -36,3 +36,34 @@ Sends the reset command, then reads the odometer back and verifies that the repo
 
 ---
 
+### `readEncoders`
+
+**Signature:** `void readEncoders(uint16_t &leftTicks, uint16_t &rightTicks)`
+
+**Summary:** Reads MiP's raw left and right wheel encoder tick counts.
+
+**Details:**
+
+Undocumented command queries individual wheel encoder registers (command 0x87) over UART. Useful for custom dead-reckoning, differential steering, or turn tracking. Performs a verified read with automatic retries on communication error.
+
+**Parameters:**
+
+| Parameter | Description |
+|:---|:---|
+| `leftTicks` | Receives raw tick count for the left wheel encoder (16-bit). |
+| `rightTicks` | Receives raw tick count for the right wheel encoder (16-bit). |
+
+---
+
+### `resetEncoders`
+
+**Signature:** `void resetEncoders()`
+
+**Summary:** Undocumented command resets MiP's raw left and right wheel encoder tick counters to zero.
+
+**Details:**
+
+Sends command 0x88 over UART to zero out individual wheel encoder registers.
+
+---
+
