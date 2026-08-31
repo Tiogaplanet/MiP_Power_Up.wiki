@@ -16,7 +16,7 @@
 - [MiP_Battery](MiP_Battery)
 - [MiP_ChestLED](MiP_ChestLED)
 - [MiP_Clap](MiP_Clap)
-- [MiP_Debug](MiP_Debug)
+- [MiP_Console](MiP_Console)
 - [MiP_EEPROM](MiP_EEPROM)
 - [MiP_Gesture](MiP_Gesture)
 - [MiP_HeadLEDs](MiP_HeadLEDs)
@@ -31,7 +31,6 @@
 - [MiP_Sound](MiP_Sound)
 - [MiP_Version](MiP_Version)
 - [MiP_Weight](MiP_Weight)
-- [MiP_WiFi](MiP_WiFi)
 
 #### Enumerations
 

@@ -1,10 +1,6 @@
 # Class `MiP_Serial`
 
-Manages low-level UART transport and Out-Of-Band (OOB) event demultiplexing.
-
-## Detailed Description
-
-Handles serial transmission delays, command-response pairing, hex-ASCII parsing, and dispatching asynchronous event notifications received from MiP.
+Manages low-level UART transport and OOB event demuxing for MiP.
 
 ## Table of Contents
 
@@ -19,18 +15,14 @@ Handles serial transmission delays, command-response pairing, hex-ASCII parsing,
 
 **Signature:** `void rawSend(const uint8_t request[], size_t requestLength)`
 
-**Summary:** Sends a raw command buffer to MiP without waiting for a response (fire-and-forget).
-
-**Details:**
-
-Used internally by non-verified commands and higher-level driver methods. Enforces the minimum MIP_REQUEST_DELAY before writing data to the hardware serial port.
+**Summary:** Sends a raw command to MiP without waiting for a response (fire-and-forget).
 
 **Parameters:**
 
 | Parameter | Description |
 |:---|:---|
-| `request` | Pointer to the array of command bytes to transmit. |
-| `requestLength` | Number of bytes in the request array. |
+| `request` | Buffer containing the raw byte array command to send to MiP. |
+| `requestLength` | Number of bytes in the request buffer. |
 
 ---
 
@@ -38,23 +30,19 @@ Used internally by non-verified commands and higher-level driver methods. Enforc
 
 **Signature:** `uint8_t rawReceive(const uint8_t request[], size_t requestLength, uint8_t responseBuffer[], size_t responseBufferSize, size_t &responseLength)`
 
-**Summary:** Sends a raw command and blocks until the expected response is received or times out.
-
-**Details:**
-
-Transmits the request buffer over UART, waits for the corresponding command response byte, converts incoming hex-ASCII payload characters to binary, and populates the response buffer.
+**Summary:** Sends a raw command to MiP and blocks until the expected response is received or times out.
 
 **Parameters:**
 
 | Parameter | Description |
 |:---|:---|
-| `request` | Pointer to the array of command bytes to transmit. |
-| `requestLength` | Number of bytes in the request array. |
-| `responseBuffer` | Pointer to the buffer where the received response will be stored. |
-| `responseBufferSize` | Maximum capacity of the response buffer in bytes. |
-| `responseLength` | Receives the actual number of bytes written into responseBuffer. |
+| `request` | Buffer containing the raw byte command. |
+| `requestLength` | Number of bytes in the request buffer. |
+| `responseBuffer` | Buffer where received response data from MiP will be written. |
+| `responseBufferSize` | Maximum capacity of the response buffer. |
+| `responseLength` | Reference receiving the actual number of response bytes written. |
 
-**Returns:** uint8_t MIP_ERROR_NONE on success, or MIP_ERROR_TIMEOUT on response timeout.
+**Returns:** uint8_t Status code (returns MIP_ERROR_NONE on success).
 
 ---
 
@@ -62,13 +50,13 @@ Transmits the request buffer over UART, waits for the corresponding command resp
 
 **Signature:** `bool processAllResponseData()`
 
-**Summary:** Reads and processes all incoming data available in the hardware serial receive buffer.
+**Summary:** Processes all incoming UART data from MiP in the serial receive buffer.
 
 **Details:**
 
-Decodes incoming hex-ASCII command pairs. If the command byte matches an expected synchronous response, it populates the response buffer. Otherwise, it treats the data as an Out-Of-Band (OOB) notification and dispatches it to MiP::dispatchEvent().
+Parses incoming hex-ASCII character pairs into binary payload bytes, matching expected command responses or routing out-of-band events (e.g., radar, clap, gesture) to MiP.
 
-**Returns:** true if the expected synchronous response was found during buffer processing, false otherwise.
+**Returns:** true if an expected command response was successfully found and processed.
 
 ---
 
@@ -78,7 +66,7 @@ Decodes incoming hex-ASCII command pairs. If the command byte matches an expecte
 
 **Signature:** `constexpr uint8_t MIP_MAX_RETRIES`
 
-**Summary:** Maximum number of retry attempts for verified read and write operations.
+**Summary:** Maximum number of retry attempts for verified command operations.
 
 ---
 
@@ -86,7 +74,7 @@ Decodes incoming hex-ASCII command pairs. If the command byte matches an expecte
 
 **Signature:** `constexpr uint16_t MIP_RETRY_WAIT`
 
-**Summary:** Duration in milliseconds to wait between retry attempts.
+**Summary:** Delay in milliseconds to pause between command retries.
 
 ---
 
