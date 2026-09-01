@@ -43,7 +43,6 @@ List of all public library classes, enumerations, and constants:
 - **[MiPHeadLED](MiPHeadLED)**
 - **[MiPPosition](MiPPosition)**
 - **[MiPRadar](MiPRadar)**
-- **[MiPRadarMode](MiPRadarMode)**
 - **[MiPSoundIndex](MiPSoundIndex)**
 - **[MiPTurnDirection](MiPTurnDirection)**
 - **[MiPVolume](MiPVolume)**

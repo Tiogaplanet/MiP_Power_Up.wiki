@@ -1,6 +1,6 @@
 # Class `MiP_Radar`
 
-Manages MiP's radar proximity tracking system.
+Manages MiP's IR proximity radar sensor.
 
 ## Table of Contents
 
@@ -10,23 +10,15 @@ Manages MiP's radar proximity tracking system.
 
 ## Public Functions
 
-### `clear`
-
-**Signature:** `void clear()`
-
-**Summary:** Resets cached radar tracking data back to MIP_RADAR_INVALID.
-
----
-
 ### `enable`
 
 **Signature:** `void enable()`
 
-**Summary:** Enables radar tracking mode on MiP.
+**Summary:** Enables continuous radar proximity detection.
 
 **Details:**
 
-Uses verified mode switching (sends mode command + read-back confirmation with automatic retries on failure).
+When enabled, MiP will actively scan for objects and send Out-Of-Band (OOB) notifications over UART whenever the distance category changes.
 
 ---
 
@@ -34,11 +26,11 @@ Uses verified mode switching (sends mode command + read-back confirmation with a
 
 **Signature:** `void disable()`
 
-**Summary:** Disables radar tracking mode.
+**Summary:** Disables continuous radar proximity detection.
 
 **Details:**
 
-Uses verified mode switching (sends disable command + read-back confirmation with automatic retries on failure).
+Stops MiP from scanning and sending background OOB radar notifications.
 
 ---
 
@@ -46,9 +38,9 @@ Uses verified mode switching (sends disable command + read-back confirmation wit
 
 **Signature:** `bool isEnabled()`
 
-**Summary:** Checks whether radar tracking mode is currently active on MiP.
+**Summary:** Checks if continuous radar detection is currently enabled.
 
-**Returns:** true if radar mode is enabled (mode equals MIP_RADAR), false otherwise.
+**Returns:** true if enabled, false otherwise.
 
 ---
 
@@ -56,13 +48,27 @@ Uses verified mode switching (sends disable command + read-back confirmation wit
 
 **Signature:** `MiPRadar read()`
 
-**Summary:** Reads the most recent radar tracking distance data.
+**Summary:** Reads the last cached radar event from the background queue.
 
 **Details:**
 
-Uses cached value from the latest Out-Of-Band status event. Processes pending serial data first.
+Returns the most recent radar detection event received from MiP. This relies on enable() having been called previously. Once read, the cached event is cleared until a new one arrives.
 
-**Returns:** MiPRadar Current radar proximity range, or MIP_RADAR_INVALID if no data received yet.
+**Returns:** MiPRadar The detected distance category, or MIP_RADAR_INVALID if no new event exists.
+
+---
+
+### `ping`
+
+**Signature:** `MiPRadar ping()`
+
+**Summary:** Performs a one-shot radar ping to get the current distance instantly.
+
+**Details:**
+
+Undocumented command (0x0B). Forces an immediate IR proximity query and blocks until MiP returns the current distance category. This allows you to check the radar distance without enabling continuous background polling.
+
+**Returns:** MiPRadar The detected distance category, or MIP_RADAR_INVALID on communication failure.
 
 ---
 
