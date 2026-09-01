@@ -44,6 +44,7 @@
 - [MiPHeadLED](MiPHeadLED)
 - [MiPPosition](MiPPosition)
 - [MiPRadar](MiPRadar)
+- [MiPRadarMode](MiPRadarMode)
 - [MiPSoundIndex](MiPSoundIndex)
 - [MiPTurnDirection](MiPTurnDirection)
 - [MiPVolume](MiPVolume)
